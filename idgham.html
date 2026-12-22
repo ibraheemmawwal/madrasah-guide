@@ -36,7 +36,7 @@ h1{margin:0;font-size:clamp(32px,4.6vw,54px);line-height:1.06;font-weight:800;le
 .frame{fill:var(--deep)}.rim{fill:none;stroke:var(--sun);stroke-width:2.5}.shade{fill:light-dark(#c9d1e2,#070a14)}.face{fill:var(--plaster)}
 #show{position:relative;min-height:min(470px,92cqi);padding:74px 7.5% 24px;text-align:center;display:flex;flex-direction:column;justify-content:flex-end}
 #show .q{margin:auto 0;font-size:clamp(40px,13cqi,74px);line-height:1.6;font-weight:500}
-#show .q.long{font-size:clamp(27px,8.2cqi,46px);margin-top:44px}#show .q.longer{font-size:clamp(23px,6.6cqi,37px);margin-top:44px}
+#show .q.long{font-size:clamp(27px,8.2cqi,46px);margin-top:44px}#show .q.longer{font-size:clamp(23px,6.6cqi,37px);margin-top:86px}
 #show .r{margin:0 0 2px;font-weight:700;font-size:20px}#show .m{margin:0 0 14px;color:var(--soft)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .two button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;border-radius:12px;background:var(--tint);font-weight:700}
@@ -279,7 +279,7 @@ const RULES={
  jins:{n:'Same place',a:'إِدْغَامُ المُتَجَانِسَيْنِ',short:'one place, different qualities',
   p:14,def:'إِدْغَامُ المُتَجَانِسَيْنِ: هُوَ مَا اتَّحَدَ مَخْرَجًا وَاخْتَلَفَ صِفَةً.',
   say:'There are two jobs again: change the first letter into the second, then merge them. In أُجِيبَت دَّعْوَتُكُمَا the ت becomes د, so you hear only a doubled د.',
-  why:'Both letters are made in one place, so the tongue or the lips are already there. Only the qualities have to change.',
+  why:'Both letters are made in one place, so the tongue is already there. Only the qualities have to change.',
   care:'Do not bounce the د in قَد تَّبَيَّنَ. For ط into ت, start with the tongue raised and heavy as for ط, do not bounce it, then release a light ت. This one has to be learnt from a teacher.',
   mark:'The first letter has no sign, and the second has a shaddah. In أَحَطتُ the ت has no shaddah, because the merging is incomplete.',
   poem:[['وَإِنْ يَكُونَا مَخْرَجًا تَقَارَبَا','وَفِي الصِّفَاتِ اخْتَلَفَا يُلَقَّبَا'],['مُتَقَارِبَيْنِ أَوْ يَكُونَا اتَّفَقَا','فِي مَخْرَجٍ دُونَ الصِّفَاتِ حُقِّقَا'],['بِالمُتَجَانِسَيْنِ ثُمَّ إِنْ سَكَنْ','أَوَّلُ كُلٍّ فَالصَّغِيرَ سَمِّيَنْ']],
@@ -325,14 +325,15 @@ $('irab').addEventListener('change',e=>document.body.classList.toggle('noirab',!
 
 const bk=k=>BOOK[k]?`<div class="exh"><h3>${BOOK[k].length} examples from the book</h3></div><div class="bks">${BOOK[k].map(([a,t,m,s])=>`<button class="bk" data-a="${a}"><span class="ico">${PLAY}</span><span>${ar(t)}<small>“${m}”, ${s}</small></span></button>`).join('')}</div>`:'';
 const src=p=>p?`<p class="src"><a href="https://archive.org/details/20211029_20211029_1751">Hidāyat al-Mustafīd</a>, page ${p}</p>`:'<p class="src">Hidāyat al-Mustafīd has no separate section on this. It is added from al-Marṣafī’s Hidāyat al-Qārī.</p>';
+const other=x=>`Grouped as in the book. Many other books call it “${x.r==='jins'?'close letters':'same place'}”.`;
 const card=x=>`<article class="ex" style="--t:var(--${x.r})"><button class="say" data-a="${x.a}" aria-label="Play ${x.q.join(' ').trim()}"><span class="play">${PLAY}</span><span class="q" lang="ar">${q(x)}</span></button>
-  <div class="meta"><p class="why">${meets(x)}${x.say&&!x.y?`, said <i>${x.say}</i>`:''}</p><small>“${x.m}”, ${x.s}</small>${x.x?`<small>Grouped as in the book. Many other books call it “${x.r==='jins'?'close letters':'same place'}”.</small>`:''}<p class="err" data-err="${x.a}" role="status"></p></div>
+  <div class="meta"><p class="why">${meets(x)}${x.say&&!x.y?`, said <i>${x.say}</i>`:''}</p><small>“${x.m}”, ${x.s}</small>${x.x?`<small>${other(x)}</small>`:''}<p class="err" data-err="${x.a}" role="status"></p></div>
   <div class="irab">${x.i.map(([a,e],k)=>`<div><p lang="ar" dir="rtl"><b>${x.w[k]}:</b> ${a}</p><p>${mix(e[0].toUpperCase()+e.slice(1))}.</p></div>`).join('')}</div></article>`;
 const row=(p,where,note)=>`<tr><th>${ar(p[0])} into ${ar(p[1])}</th><td data-l="Made at">${where}</td><td data-l="In the Qurʼan">${places(TIMES[p])}</td><td data-l="Note">${mix(note)}</td></tr>`;
 const T1='Tip of the tongue, roots of the top front teeth',T2='Tip of the tongue, edges of the top front teeth';
 const EXTRA={
  jins:()=>`<h3 style="margin-top:22px">All the pairs</h3><table class="diff" style="margin-top:4px"><thead><tr><th>Pair</th><th>Made at</th><th>In the Qurʼan</th><th>Note</th></tr></thead><tbody>${row('دت',T1,'After قَدْ, and inside words such as أَرَدتُّمْ')}${row('تط',T1,'The tāʼ of the feminine before طَآئِفَة')}${row('تد',T1,'أُجِيبَت دَّعْوَتُكُمَا and أَثْقَلَت دَّعَوَا only')}${row('طت',T1,'Incomplete: بَسَطتَ, فَرَّطتُمْ, أَحَطتُ and فَرَّطتُ')}${row('ذظ',T2,'إِذ ظَّلَمْتُمْ and إِذ ظَّلَمُوٓا۟ only')}${row('لر','The tongue, near its tip','After قُلْ and بَلْ')}</tbody></table>
-  <p style="max-width:70ch;margin:16px 0 0">${mix('The book puts ل into ر here, in قُل رَّبِّ. Many other books, such as Hidāyat al-Qārī, call it close letters, because ل and ر have separate places. You read it the same way.')}</p>`,
+  <p style="max-width:70ch;margin:16px 0 0">${mix('The book puts ل into ر here, in قُل رَّبِّ. That fits the scholars who count ل ن ر as one place. Most scholars give each its own place, and so call this pair close letters. You read it the same way.')}</p>`,
  close:()=>`<h3 style="margin-top:22px">All the pairs</h3><ul style="max-width:72ch;margin:4px 0 0;padding-left:20px"><li>${mix('ث into ذ, in يَلْهَث ذَّٰلِكَ only.')}</li><li>${mix('ب into م, in ٱرْكَب مَّعَنَا only, with a hum.')}</li><li>${mix('ق into ك, in نَخْلُقكُّم only. The complete way, a full doubled ك, is preferred. An incomplete way, which keeps the heaviness of ق without a bounce, is also correct.')}</li><li>${mix('Noon or tanween into ل ر م و ي. Noon into noon is “same letter”. ')}<a href="tajweed.html#idgham" style="color:inherit">See the noon lesson.</a></li><li>${mix('The ل of “al-” into thirteen sun letters, as in ٱلشَّمْس. Its fourteenth, ل into ل as in ٱلَّيْل, is “same letter”.')}</li></ul><p style="max-width:70ch;margin:14px 0 0">${mix('The first three are the book’s examples of close letters. Many other books call ث into ذ and ب into م “same place”, because each pair is made in one place. You read them the same way.')}</p><p style="max-width:70ch;margin:10px 0 0">Readers differ on whether to merge those two. Ḥafṣ merges them by the way of al-Shāṭibiyyah, which this lesson follows. Another way from Ḥafṣ also allows reading them clearly, but only with its own set of rules. Meem before bāʼ is hidden, not merged: see <a href="meem.html#ikhfa" style="color:inherit">ikhfāʼ shafawī</a>.</p>`,
  clear:()=>`<h3 style="margin-top:26px">Ḥafṣ also reads these clearly</h3><p style="max-width:70ch;margin:0">Other readers merge these, and students often copy them by mistake. In Ḥafṣ, give the first letter its full sukūn.</p><ul class="chips">${APART.map(([w,s])=>`<li>${ar(w)}<small>${s}</small></li>`).join('')}</ul>
   <p class="more" style="margin:18px 0 0">For words like ${ar('ٱلدُّنْيَا')}, see <a href="tajweed.html#special">iẓhār muṭlaq in the noon lesson</a>.</p>`};
@@ -349,7 +350,7 @@ $('wall').innerHTML=TYPES.map(k=>{const seen=new Set(),xs=EX.filter(x=>x.r===k&&
 const size=x=>{const n=x.q.join('').replace(/[^\u0621-\u064A\u0671]/g,'').length;return n>22?' longer':n>9?' long':''};
 function arch(sound){const x=pick;document.querySelectorAll('.tiles button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===x.a));
   $('show').style.setProperty('--t',`var(--${x.r})`);
-  $('show').innerHTML=`<p class="q${size(x)}" lang="ar" dir="rtl">${q(x)}</p><p class="r">${NAME[x.r]}${x.say?`: <i>${x.say}</i>`:''}</p><p class="m">${meets(x)}. ${x.s}</p><button class="play1" data-a="${x.a}"><span class="ico" style="width:18px;height:18px;display:grid;fill:currentColor">${PLAY}</span>Listen</button><p class="err" data-err="${x.a}" role="status" style="margin:0"></p>`;
+  $('show').innerHTML=`<p class="q${size(x)}" lang="ar" dir="rtl">${q(x)}</p><p class="r">${NAME[x.r]}${x.say?`: <i>${x.say}</i>`:''}</p><p class="m">${meets(x)}. ${x.s}${x.x?`<br>${other(x)}`:''}</p><button class="play1" data-a="${x.a}"><span class="ico" style="width:18px;height:18px;display:grid;fill:currentColor">${PLAY}</span>Listen</button><p class="err" data-err="${x.a}" role="status" style="margin:0"></p>`;
   if(sound)play(x.a)}
 $('wall').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){pick=EX.find(x=>x.a===b.dataset.p);arch(true)}});
 
