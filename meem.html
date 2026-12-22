@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Meem sakinah</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;700;800&family=Scheherazade+New:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--sun:#ffc93f;--sun-ink:#2b1a00;
+--plaster:light-dark(#fff,#141a2c);--ink:light-dark(#171d30,#eef1fa);--soft:light-dark(#545d75,#aeb8d0);--line:light-dark(#d9deea,#2f3953);--tint:light-dark(#edf1f8,#1d2640);--below:light-dark(#edf1f8,#0c1120);
+--izhar:#1f4b99;--ghunnah:#27703f;--noghunnah:#0f7079;--iqlab:#8a2f6b;--ikhfa:#9c570c;--idgham:#27703f;--wasl:#4a429f;--letters:#4a429f;
+--wall:light-dark(#22356b,#121b38);--deep:light-dark(#152349,#0a1024);
+--star:polygon(100% 50%,85.36% 64.64%,85.36% 85.36%,64.64% 85.36%,50% 100%,35.36% 85.36%,14.64% 85.36%,14.64% 64.64%,0 50%,14.64% 35.36%,14.64% 14.64%,35.36% 14.64%,50% 0,64.64% 14.64%,85.36% 14.64%,85.36% 35.36%)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--plaster);color:var(--ink);font:16px/1.6 Alexandria,system-ui,sans-serif;overflow-x:clip}
+[lang=ar]{font-family:"Scheherazade New","Noto Naskh Arabic","Geeza Pro",serif;line-height:1.8}
+p [lang=ar],li [lang=ar],td [lang=ar]{font-size:1.5em;line-height:1.3}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.in{width:100%;max-width:1200px;margin-inline:auto;padding-inline:max(3vw,16px)}
+header{background:var(--deep);color:#fff}
+header .in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
+.brand{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:700}.brand i{width:30px;height:30px;background:var(--sun);clip-path:var(--star)}
+nav.site{display:flex;gap:4px;padding:4px;border-radius:999px;background:rgb(0 0 0/.3)}
+nav.site a{display:flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;color:#fff;text-decoration:none;font-weight:500}
+nav.site a[aria-current]{background:#fff;color:#171d30}
+
+/* opening: letter wall and arch */
+.stage{color:#fff;background:var(--wall) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 100 100'%3E%3Cpath d='M100 50 85.36 64.64V85.36H64.64L50 100 35.36 85.36H14.64V64.64L0 50 14.64 35.36V14.64H35.36L50 0 64.64 14.64H85.36V35.36Z' fill='none' stroke='%23fff' stroke-opacity='.08' stroke-width='1.2'/%3E%3C/svg%3E");padding-block:28px 40px}
+h1{margin:0;font-size:clamp(32px,4.6vw,54px);line-height:1.06;font-weight:800;letter-spacing:-.015em}
+.stage .sub{margin:10px 0 26px;font-size:18px;max-width:60ch}
+.open{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.niche{position:relative;container-type:inline-size;color:var(--ink)}
+.niche>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.frame{fill:var(--deep)}.rim{fill:none;stroke:var(--sun);stroke-width:2.5}.shade{fill:light-dark(#c9d1e2,#070a14)}.face{fill:var(--plaster)}
+#show{position:relative;min-height:min(470px,92cqi);padding:74px 7.5% 24px;text-align:center;display:flex;flex-direction:column;justify-content:flex-end}
+#show .q{margin:auto 0;font-size:clamp(40px,13cqi,74px);line-height:1.6;font-weight:500}
+#show .q.long{font-size:clamp(27px,8.2cqi,46px);margin-top:44px}#show .q.longer{font-size:clamp(23px,6.6cqi,37px);margin-top:44px}
+#show .r{margin:0 0 2px;font-weight:700;font-size:20px}#show .m{margin:0 0 14px;color:var(--soft)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.two button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;border-radius:12px;background:var(--tint);font-weight:700}
+.two button[aria-pressed=true]{background:var(--t);color:#fff}
+.letters{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));direction:rtl;container-type:inline-size}
+.letters button{position:relative;aspect-ratio:1;color:#fff;isolation:isolate}
+.letters button::before,.letters button::after{content:"";position:absolute;inset:2.5%;clip-path:var(--star);background:var(--t);z-index:-2}
+.letters button::after{inset:9%;z-index:-1;background:linear-gradient(145deg,rgb(255 255 255/.24),rgb(255 255 255/.03) 55%)}
+.letters span{font-size:clamp(24px,6.6cqi,42px);line-height:1;font-weight:700;display:block;margin-top:-.18em}
+.letters button[aria-pressed=true]{color:var(--sun-ink)}.letters button[aria-pressed=true]::before{background:var(--sun);inset:0}
+.letters button:focus-visible{outline:0}.letters button:focus-visible::before{background:var(--sun)}.letters button:focus-visible{color:var(--sun-ink)}
+.keys{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.keys a{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 8px;border-radius:999px;background:var(--deep);color:#fff;text-decoration:none;font-size:15px}
+.keys i{width:26px;height:26px;clip-path:var(--star);background:var(--t);filter:brightness(1.35)}
+
+/* toolbar */
+.tools{position:sticky;top:0;z-index:5;background:var(--plaster);border-bottom:1px solid var(--line)}
+.tools .in{display:flex;align-items:center;gap:6px 18px;min-height:60px}
+.jump{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}
+.jump a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px}.jump a:hover{background:var(--tint)}
+.switch{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:15px;cursor:pointer;flex:none}
+.switch input{appearance:none;width:44px;height:26px;margin:0;border-radius:99px;background:light-dark(#a9b3c9,#46527a);position:relative;cursor:pointer}
+.switch input::after{content:"";position:absolute;inset:3px auto 3px 3px;width:20px;border-radius:50%;background:#fff}.switch input:checked{background:var(--ghunnah)}.switch input:checked::after{left:21px}
+
+section{padding-block:44px}
+h2{margin:0 0 14px;font-size:clamp(28px,3.6vw,42px);line-height:1.1;font-weight:800;letter-spacing:-.01em}
+h3{margin:0 0 4px;font-size:18px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:28px clamp(24px,4vw,56px)}
+.pair p,.rule p{margin:0 0 12px;max-width:66ch}
+.def{font-size:25px;line-height:1.75!important;margin:0 0 8px!important}
+table{width:100%;border-collapse:collapse;margin-top:18px}
+th,td{text-align:start;padding:12px 14px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{border-bottom:2px solid var(--ink)}tbody th{width:19%;font-weight:700}
+.case{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.case div{padding:14px 18px;border-radius:14px;background:var(--plaster)}.case [lang=ar]{display:block;font-size:44px;line-height:1.7}
+.alt{background:var(--below)}
+
+.rule{padding:0 0 46px}
+.top{background:var(--t);color:#fff;padding-block:26px;margin-bottom:26px}
+.top .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 30px}
+.top h2{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px}.top h2 [lang=ar]{font-size:1.15em;line-height:1.3;font-weight:700}
+.stars{display:flex;flex-wrap:wrap;direction:rtl}.stars span{width:50px;height:50px;display:grid;place-items:center;background:#fff;color:var(--t);clip-path:var(--star);font-size:25px;line-height:1;font-weight:700;padding-bottom:8px}
+.poem{margin:20px 0 26px;padding:16px 22px;border-radius:16px;background:var(--tint);text-align:center}
+.poem [lang=ar]{margin:0;max-width:none;font-size:clamp(21px,2.7vw,28px);line-height:1.8}.poem [lang=ar] span{display:inline-block;padding-inline:14px}.poem p:last-child{margin:6px auto 0;color:var(--soft);font-size:15px}
+.exh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:26px 0 12px}.exh h3{margin:0;font-size:22px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 18px;border-radius:12px;background:var(--t,var(--izhar));color:#fff;font-weight:700}
+.btn.sun{background:var(--sun);color:var(--sun-ink)}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:14px}
+.ex{border:1px solid var(--line);border-radius:18px;background:var(--plaster);overflow:hidden;display:flex;flex-direction:column}
+.say{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px;width:100%;padding:12px 18px 8px 14px;text-align:start}
+.say:hover{background:var(--tint)}.say:focus-visible{outline-offset:-4px;border-radius:18px}
+.play{width:56px;height:56px;display:grid;place-items:center;clip-path:var(--star);background:var(--t);color:#fff}
+.play svg{width:20px;height:20px;fill:currentColor}
+.on .play{background:var(--sun);color:var(--sun-ink)}.ex.on{border-color:var(--t);box-shadow:0 0 0 2px var(--t)}
+.say .q{direction:rtl;font-size:35px;line-height:1.75;font-weight:500;text-align:right}
+.q .dim{color:light-dark(#7a839a,#8f9ab8)}.q b{font-weight:inherit;color:light-dark(var(--t),color-mix(in oklab,var(--t),#fff 58%))}
+.meta{padding:0 18px 12px;font-size:15px}.meta p{margin:0}.meta small{display:block;font-size:14px;color:var(--soft)}
+.why{font-weight:500}
+.irab{margin-top:auto;padding:10px 18px 14px;background:var(--tint);font-size:14.5px;line-height:1.5}
+.irab div+div{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}.irab p{margin:0}.irab [lang=ar]{font-size:20px;line-height:1.65;text-align:right}
+.noirab .irab{display:none}.err{color:light-dark(#b3142f,#ff9aa5);font-weight:500}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:0;margin:20px 0 0;list-style:none}
+.steps li{padding:20px;border-radius:18px;background:var(--plaster)}.steps b{display:block;font-size:18px;margin-bottom:4px}
+
+.quiz{background:var(--wall);color:#fff}.quiz .open{align-items:start;margin-top:20px}
+.quiz .box{padding:24px;border-radius:22px;background:var(--plaster);color:var(--ink);text-align:center;min-height:270px;display:grid;align-content:center;justify-items:center;gap:10px}
+.quiz .q{font-size:clamp(38px,6vw,64px);line-height:1.7;direction:rtl}
+.opts{display:grid;gap:10px}.opts button{min-height:60px;padding:0 20px;border-radius:14px;background:var(--plaster);color:var(--ink);font-weight:700;font-size:17px;text-align:start;display:flex;justify-content:space-between;align-items:center}
+.opts button:disabled{cursor:default}.opts .right{background:var(--sun);color:var(--sun-ink)}.opts .wrong{background:#8c1a30;color:#fff}.opts small{font-weight:500;font-size:14px}
+.tell{min-height:56px;margin:14px 0}.dots{display:flex;gap:2px;margin-top:14px}.dots i{width:30px;height:30px;clip-path:var(--star);background:var(--deep)}.dots .y{background:#fff}.dots .n{background:#d2405c}.dots .c{background:var(--sun)}
+footer{padding-block:24px;font-size:14px;color:var(--soft)}footer a{color:inherit}
+@media(max-width:860px){.open,.pair{grid-template-columns:minmax(0,1fr)}.stage .open{gap:24px}.niche{max-width:500px;width:100%;margin-inline:auto}.steps{grid-template-columns:1fr}.quiz .box{min-height:0}}
+@media(max-width:600px){header .in{min-height:56px}.brand span{display:none}nav.site a{padding:0 14px}section{padding-block:34px}.rule{padding:0 0 34px}
+ .tools .in{flex-wrap:wrap;padding-block:4px;gap:0 16px}.jump{flex:1 0 100%}html{scroll-padding-top:110px}.switch{font-size:14px}
+ #show{min-height:0;padding-top:58px}.case{grid-template-columns:1fr}.case div{display:grid;grid-template-columns:auto 1fr;column-gap:20px;align-items:center}.stars span{width:42px;height:42px;font-size:21px}
+ .diff thead{display:none}.diff tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.diff th,.diff td{border:0;padding:2px 0;width:auto}.diff td::before{content:attr(data-l) ": ";font-weight:500;color:var(--soft)}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.on .play{animation:beat 1s ease-in-out infinite}@keyframes beat{50%{transform:scale(1.12) rotate(22.5deg)}}}
+</style>
+</head>
+<body>
+<header><div class="in"><div class="brand"><i></i><span>Madrasah guide</span></div>
+  <nav class="site" aria-label="Guide"><a href="index.html">Verbs</a><a href="tajweed.html">Noon</a><a href="meem.html" aria-current="page">Meem</a></nav></div></header>
+<main>
+<div class="stage"><div class="in">
+  <h1>Meem sākinah</h1>
+  <p class="sub">Only two letters change a silent meem. Before the other 26 it stays clear. Tap any letter to hear it.</p>
+  <div class="open">
+    <div><div class="letters" id="letters" role="group" aria-label="The 28 letters"></div><div class="keys" id="keys"></div></div>
+    <div class="niche">
+      <svg viewBox="0 0 600 480" preserveAspectRatio="none" aria-hidden="true"><defs><path id="arch" d="M18 480V208C18 132 104 104 186 76 244 56 282 34 300 6 318 34 356 56 414 76 496 104 582 132 582 208V480Z"/><clipPath id="cut"><use href="#arch"/></clipPath></defs>
+        <use href="#arch" class="frame" transform="translate(300 480) scale(1.055 1.045) translate(-300 -480)"/><use href="#arch" class="rim" vector-effect="non-scaling-stroke" transform="translate(300 480) scale(1.03 1.024) translate(-300 -480)"/>
+        <use href="#arch" class="shade"/><g clip-path="url(#cut)"><use href="#arch" class="face" transform="translate(11 13)"/></g></svg>
+      <div id="show" aria-live="polite"></div>
+    </div>
+  </div>
+</div></div>
+
+<div class="tools"><div class="in">
+  <nav class="jump" aria-label="Lesson parts"><a href="#meaning">Meaning</a><a href="#ikhfa">Ikhfāʼ</a><a href="#idgham">Idghām</a><a href="#izhar">Iẓhār</a><a href="#special">Special cases</a><a href="#quiz">Quiz</a></nav>
+  <label class="switch"><input type="checkbox" id="slow">Slower</label>
+  <label class="switch"><input type="checkbox" id="irab" checked>Iʻrāb</label>
+</div></div>
+
+<section id="meaning"><div class="in">
+  <h2>What it is</h2>
+  <div class="pair">
+    <div><h3>Meem sākinah</h3><p class="def" lang="ar" dir="rtl">المِيمُ السَّاكِنَةُ: هِيَ المِيمُ الخَالِيَةُ مِنَ الحَرَكَةِ، الَّتِي سُكُونُهَا ثَابِتٌ وَصْلًا وَوَقْفًا.</p>
+      <p>A meem with no vowel on it: <span lang="ar" dir="rtl">مْ</span>. It stays silent whether you carry on reading or stop. It comes in nouns, verbs and particles, in the middle of a word or at its end.</p></div>
+    <div><h3>Why the rules are called “shafawī”</h3>
+      <p><span lang="ar" dir="rtl">شَفَوِيّ</span> means “of the lips”. You make meem by closing both lips while the sound hums through the nose. So all three of its rules carry that name, which also keeps them apart from the noon rules.</p></div>
+  </div>
+  <table class="diff"><thead><tr><th>Rule</th><th>Next letter</th><th>What you do</th><th>Hum</th></tr></thead><tbody>
+    <tr><th>Ikhfāʼ shafawī</th><td data-l="Next letter"><span lang="ar" dir="rtl">ب</span> only</td><td data-l="What you do">Hide the meem, with the lips lightly together</td><td data-l="Hum">Two counts</td></tr>
+    <tr><th>Idghām shafawī</th><td data-l="Next letter"><span lang="ar" dir="rtl">م</span> only</td><td data-l="What you do">Merge the two meems into one with a shaddah</td><td data-l="Hum">Two counts</td></tr>
+    <tr><th>Iẓhār shafawī</th><td data-l="Next letter">The other 26</td><td data-l="What you do">Close the lips and say the meem clearly</td><td data-l="Hum">Nothing extra</td></tr>
+  </tbody></table>
+</div></section>
+
+<section class="alt"><div class="in">
+  <h2>What iʻrāb tells you about a silent meem</h2>
+  <p style="max-width:70ch">In only one of these does the sukūn come from iʻrāb. In the others it is simply part of the word. Every example below has its iʻrāb in Arabic and English.</p>
+  <div class="case" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))">
+    <div><span lang="ar" dir="rtl">أَلَمْ يَعْلَمْ</span><span><b>Jussive verb</b> (majzūm). This sukūn is iʻrāb: the word “lam” (did not) comes before the verb and makes its last letter silent.</span></div>
+    <div><span lang="ar" dir="rtl">عَلَيْهِمْ</span><span><b>Plural pronoun</b>, such as hum, kum and tum. The meem shows the plural. Its form is fixed (mabnī). This is the one you will meet most.</span></div>
+    <div><span lang="ar" dir="rtl">قُمْ</span><span><b>Command verb</b>. It is fixed on sukūn (mabnī).</span></div>
+    <div><span lang="ar" dir="rtl">أَمْ، لَمْ</span><span><b>Particle</b>. Its form is fixed too.</span></div>
+    <div><span lang="ar" dir="rtl">ٱلْحَمْدُ</span><span><b>Middle of a word</b>. The sukūn belongs to the word’s own shape, so iʻrāb changes only the last letter.</span></div>
+  </div>
+  <h2 style="margin-top:44px">Find the rule in three steps</h2>
+  <ol class="steps"><li><b>Is the meem silent?</b>Look for a meem with no vowel. If it has a vowel or a shaddah, these rules do not apply.</li>
+    <li><b>Is the next letter ب or م?</b>Before ب, hide the meem. Before م, merge it. Both have a hum of two counts.</li>
+    <li><b>Is it any other letter?</b>Say the meem clearly, and take extra care before و and ف.</li></ol>
+  <div class="poem" style="background:var(--plaster)"><p lang="ar" dir="rtl"><span>وَالمِيمُ إِنْ تَسْكُنْ تَجِي قَبْلَ الهِجَا</span> <span>لَا أَلِفٍ لَيِّنَةٍ لِذِي الحِجَا</span></p><p lang="ar" dir="rtl"><span>أَحْكَامُهَا ثَلَاثَةٌ لِمَنْ ضَبَطْ</span> <span>إِخْفَاءٌ ادْغَامٌ وَإِظْهَارٌ فَقَطْ</span></p><p>“Meem, when it is sākin, comes before every letter of the alphabet except the soft alif, as people of understanding know. Its rules are three, for those who master them: ikhfāʼ, idghām and iẓhār, and no more.” From Tuḥfat al-Aṭfāl by Sulaymān al-Jamzūrī.</p></div>
+</div></section>
+
+<div id="rules"></div>
+
+<section class="alt" id="special"><div class="in">
+  <h2>Special cases</h2>
+  <div class="pair">
+    <div><h3>When the next word starts with a joining alif</h3><p>Two silent letters cannot meet. So before <span lang="ar" dir="rtl">ٱ</span> the meem is given a vowel to carry you across: a kasrah in <span lang="ar" dir="rtl">قُمِ</span>, a ḍammah in <span lang="ar" dir="rtl">عَلَيْكُمُ</span>. It is no longer silent, so none of the three rules apply.</p>
+      <h3>The opening letters <span lang="ar" dir="rtl">الٓمٓ</span></h3><p>You read the names of the letters: alif, lām, mīm. “Lām” ends in a silent meem and “mīm” begins with a meem that has a vowel, so they merge with a hum of two counts.</p></div>
+    <div><h3>A meem with a shaddah</h3><p>Hum for two counts on every <span lang="ar" dir="rtl">مّ</span>, as in <span lang="ar" dir="rtl">ثُمَّ</span>, wherever it comes. The same is true of <span lang="ar" dir="rtl">نّ</span>.</p>
+      <p lang="ar" dir="rtl" style="font-size:25px">وَغُنَّ مِيمًا ثُمَّ نُونًا شُدِّدَا</p>
+      <h3>When you stop on a meem</h3><p>If you stop there, the next letter no longer matters. Close the lips and say the meem clearly, without stretching its hum.</p></div>
+  </div>
+  <div class="list" id="speciallist" style="margin-top:20px"></div>
+</div></section>
+
+<section class="quiz" id="quiz"><div class="in"><h2>Which rule is it?</h2><p style="margin:0">Judge only the words that are not grey.</p><div class="open"><div><div class="box" id="ask"></div><div class="dots" id="dots" aria-hidden="true"></div></div><div id="answer" aria-live="polite"></div></div></div></section>
+</main>
+<footer><div class="in">
+  <p>This lesson follows the reading of Ḥafṣ from ʻĀṣim, by the way of al-Shāṭibiyyah. Recitation: Sheikh Maḥmūd Khalīl al-Ḥuṣarī. Verse text and word timings: <a href="https://quran.com">Quran.com</a>. Iʻrāb follows <a href="https://tafsir.app/iraab-daas/112/4">al-Daʻʻās, Iʻrāb al-Qurʼān</a>, and <a href="https://tafsir.app/iraab-aldarweesh/89/20">al-Darwīsh</a> where al-Daʻʻās says little, with endings checked against the <a href="https://corpus.quran.com">Quranic Arabic Corpus</a>. A page can teach the rule, but learn the sound itself from a teacher who can hear you.</p>
+</div></footer>
+<audio id="player" preload="none"></audio>
+
+<script>
+{
+const EX=/*examples*/[
+{"a":"meem/95_6_6","r":"izhar","l":"ء","t":1,"q":["","فَلَهُمْ أَجْرٌ","غَيْرُ مَمْنُونٍ"],"m":"for them is a reward","s":"At-Tin 95:6","w":["فَلَهُمْ","أَجْرٌ"],"i":[["الفاء استئنافية، والجار والمجرور خبر مقدَّم","fāʼ starts a new sentence; “for them” is the predicate placed first"],["مبتدأ مؤخَّر مرفوع","subject placed last, nominative"]]},
+{"a":"meem/105_1_1","r":"izhar","l":"ت","t":1,"q":["","أَلَمْ تَرَ",""],"m":"have you not seen…","s":"Al-Fil 105:1","w":["أَلَمْ","تَرَ"],"i":[["الهمزة للاستفهام، و«لم» حرف نفي وجزم وقلب","question hamzah; lam negates the verb and makes it jussive"],["فعل مضارع مجزوم بـ«لم» وعلامة جزمه حذف حرف العلة، وفاعله مستتر","present verb, jussive after lam (its last letter is dropped); hidden subject"]]},
+{"a":"meem/76_21_1","r":"izhar","l":"ث","t":1,"q":["","عَـٰلِيَهُمْ ثِيَابُ",""],"m":"over them are garments","s":"Al-Insan 76:21","w":["عَـٰلِيَهُمْ","ثِيَابُ"],"i":[["ظرف مكان منصوب متعلق بخبر مقدَّم، وأعربه كثيرون حالًا","adverb of place, standing for the predicate placed first (many parse it as ḥāl)"],["مبتدأ مؤخَّر مرفوع، وهو مضاف","subject placed last, nominative, and first part of an iḍāfah"]]},
+{"a":"meem/59_14_2","r":"izhar","l":"ج","t":1,"q":["لَا","يُقَـٰتِلُونَكُمْ جَمِيعًا",""],"m":"they will not fight you all together","s":"Al-Hashr 59:14","w":["يُقَـٰتِلُونَكُمْ","جَمِيعًا"],"i":[["فعل مضارع مرفوع بثبوت النون، والواو فاعل، و«كم» مفعول به","present verb, indicative, shown by keeping its noon; wāw is the subject and kum the object"],["حال منصوبة","describes their state (ḥāl), accusative"]]},
+{"a":"meem/83_33_3","r":"izhar","l":"ح","t":1,"q":["وَمَآ أُرْسِلُوا۟","عَلَيْهِمْ حَـٰفِظِينَ",""],"m":"as guardians over them","s":"Al-Mutaffifin 83:33","w":["عَلَيْهِمْ","حَـٰفِظِينَ"],"i":[["جار ومجرور متعلقان بالفعل «أُرسلوا»","preposition with its pronoun, linked to “they were sent”"],["حال منصوبة بالياء لأنها جمع مذكر سالم","describes their state (ḥāl), accusative with yāʼ (sound masculine plural)"]]},
+{"a":"meem/98_7_7","r":"izhar","l":"خ","t":1,"q":["أُو۟لَـٰٓئِكَ","هُمْ خَيْرُ","ٱلْبَرِيَّةِ"],"m":"they are the best of creation","s":"Al-Bayyinah 98:7","w":["هُمْ","خَيْرُ"],"i":[["ضمير فصل لا محل له من الإعراب","separating pronoun, for emphasis; it has no case"],["خبر المبتدأ «أولئك» مرفوع، وهو مضاف","predicate of “those”, nominative, and first part of an iḍāfah"]]},
+{"a":"meem/109_6_1","r":"izhar","l":"د","t":1,"q":["","لَكُمْ دِينُكُمْ","وَلِىَ دِينِ"],"m":"for you is your religion","s":"Al-Kafirun 109:6","w":["لَكُمْ","دِينُكُمْ"],"i":[["جار ومجرور خبر مقدَّم","preposition with its pronoun, the predicate placed first"],["مبتدأ مؤخَّر مرفوع، و«كم» مضاف إليه","subject placed last, nominative; kum is second in the iḍāfah"]]},
+{"a":"meem/65_10_15","r":"izhar","l":"ذ","t":1,"q":["","إِلَيْكُمْ ذِكْرًا",""],"m":"to you a reminder","s":"At-Talaq 65:10","w":["إِلَيْكُمْ","ذِكْرًا"],"i":[["جار ومجرور متعلقان بالفعل «أنزل»","preposition with its pronoun, linked to “sent down”"],["مفعول به منصوب","object, accusative"]]},
+{"a":"meem/89_13_2","r":"izhar","l":"ر","t":1,"q":["","عَلَيْهِمْ رَبُّكَ",""],"m":"upon them your Lord (poured)","s":"Al-Fajr 89:13","w":["عَلَيْهِمْ","رَبُّكَ"],"i":[["جار ومجرور متعلقان بالفعل «صبَّ»","preposition with its pronoun, linked to “poured”"],["فاعل مرفوع، والكاف مضاف إليه","doer of the verb (fāʻil), nominative; kāf is second in the iḍāfah"]]},
+{"a":"meem/38_63_3","r":"izhar","l":"ز","t":1,"q":["","أَمْ زَاغَتْ",""],"m":"or have (our eyes) turned away","s":"Sad 38:63","w":["أَمْ","زَاغَتْ"],"i":[["حرف عطف","joining particle, “or”"],["فعل ماضٍ، والتاء للتأنيث، وفاعله «الأبصار»","past verb; the tāʼ marks the feminine; its subject is “the eyes”"]]},
+{"a":"meem/107_5_4","r":"izhar","l":"س","t":1,"q":["ٱلَّذِينَ هُمْ عَن","صَلَاتِهِمْ سَاهُونَ",""],"m":"heedless of their prayer","s":"Al-Ma'un 107:5","w":["صَلَاتِهِمْ","سَاهُونَ"],"i":[["اسم مجرور بـ«عن»، و«هم» مضاف إليه","noun after ʻan, genitive; hum is second in the iḍāfah"],["خبر المبتدأ «هم» مرفوع بالواو لأنه جمع مذكر سالم","predicate of “they”, nominative with wāw (sound masculine plural)"]]},
+{"a":"meem/98_6_14","r":"izhar","l":"ش","t":1,"q":["أُو۟لَـٰٓئِكَ","هُمْ شَرُّ","ٱلْبَرِيَّةِ"],"m":"they are the worst of creation","s":"Al-Bayyinah 98:6","w":["هُمْ","شَرُّ"],"i":[["ضمير فصل لا محل له من الإعراب","separating pronoun, for emphasis; it has no case"],["خبر المبتدأ «أولئك» مرفوع، وهو مضاف","predicate of “those”, nominative, and first part of an iḍāfah"]]},
+{"a":"meem/67_25_6","r":"izhar","l":"ص","t":1,"q":["","كُنتُمْ صَـٰدِقِينَ",""],"m":"(if) you are truthful","s":"Al-Mulk 67:25","w":["كُنتُمْ","صَـٰدِقِينَ"],"i":[["«كان» فعل ماضٍ ناقص وهو فعل الشرط، و«تم» اسمها","kāna, the verb of the condition; tum is its ism"],["خبر «كان» منصوب بالياء لأنه جمع مذكر سالم","predicate of kāna, accusative with yāʼ (sound masculine plural)"]]},
+{"a":"meem/19_82_5","r":"izhar","l":"ض","t":1,"q":["وَيَكُونُونَ","عَلَيْهِمْ ضِدًّا",""],"m":"opponents against them","s":"Maryam 19:82","w":["عَلَيْهِمْ","ضِدًّا"],"i":[["جار ومجرور متعلقان بـ«ضدًّا»","preposition with its pronoun, linked to “opponents”"],["خبر «يكونون» منصوب","predicate of “they will be”, accusative"]]},
+{"a":"meem/105_3_2","r":"izhar","l":"ط","t":1,"q":["وَأَرْسَلَ","عَلَيْهِمْ طَيْرًا",""],"m":"against them, birds","s":"Al-Fil 105:3","w":["عَلَيْهِمْ","طَيْرًا"],"i":[["جار ومجرور متعلقان بالفعل «أرسل»","preposition with its pronoun, linked to “sent”"],["مفعول به منصوب","object, accusative"]]},
+{"a":"meem/72_7_1","r":"izhar","l":"ظ","t":1,"q":["","وَأَنَّهُمْ ظَنُّوا۟",""],"m":"and that they thought","s":"Al-Jinn 72:7","w":["وَأَنَّهُمْ","ظَنُّوا۟"],"i":[["الواو حرف عطف، و«أنَّ» حرف ناسخ للتوكيد، و«هم» اسمها","wāw joins; anna gives emphasis; hum is its ism"],["فعل ماضٍ، والواو فاعل، والجملة خبر «أنَّ»","past verb; wāw is the subject; the sentence is the predicate of anna"]]},
+{"a":"meem/85_6_2","r":"izhar","l":"ع","t":1,"q":["","هُمْ عَلَيْهَا",""],"m":"they (sat) by it","s":"Al-Buruj 85:6","w":["هُمْ","عَلَيْهَا"],"i":[["ضمير منفصل في محل رفع مبتدأ","pronoun, the subject (mubtada’)"],["جار ومجرور متعلقان بالخبر «قعود»","preposition with its pronoun, linked to the predicate “sitting”"]]},
+{"a":"meem/1_7_4","r":"izhar","l":"غ","t":1,"q":["","عَلَيْهِمْ غَيْرِ","ٱلْمَغْضُوبِ"],"m":"upon them, not those who earned anger","s":"Al-Fatihah 1:7","w":["عَلَيْهِمْ","غَيْرِ"],"i":[["جار ومجرور متعلقان بـ«أنعمت»","preposition with its pronoun, linked to “You have blessed”"],["صفة لـ«الذين» مجرورة، وهو مضاف","adjective of “those”, genitive, and first part of an iḍāfah"]]},
+{"a":"meem/105_2_3","r":"izhar","l":"ف","t":1,"q":["","كَيْدَهُمْ فِى","تَضْلِيلٍ"],"m":"their plan in ruin","s":"Al-Fil 105:2","w":["كَيْدَهُمْ","فِى"],"i":[["مفعول به منصوب، و«هم» مضاف إليه","object, accusative; hum is second in the iḍāfah"],["حرف جر","preposition"]]},
+{"a":"meem/83_32_2","r":"izhar","l":"ق","t":1,"q":["وَإِذَا","رَأَوْهُمْ قَالُوٓا۟",""],"m":"(when) they saw them, they said","s":"Al-Mutaffifin 83:32","w":["رَأَوْهُمْ","قَالُوٓا۟"],"i":[["فعل ماضٍ، والواو فاعل، و«هم» مفعول به","past verb; wāw is the subject and hum the object"],["فعل ماضٍ، والواو فاعل، والجملة جواب الشرط","past verb; wāw is the subject; it answers “when”"]]},
+{"a":"meem/105_5_1","r":"izhar","l":"ك","t":1,"q":["","فَجَعَلَهُمْ كَعَصْفࣲ","مَّأْكُولٍ"],"m":"so He made them like eaten straw","s":"Al-Fil 105:5","w":["فَجَعَلَهُمْ","كَعَصْفٍ"],"i":[["الفاء حرف عطف، وفعل ماضٍ فاعله مستتر، و«هم» مفعول به أول","fāʼ joins; past verb with a hidden subject; hum is the first object"],["جار ومجرور في موضع المفعول به الثاني","preposition and its noun, in the place of the second object"]]},
+{"a":"meem/92_4_2","r":"izhar","l":"ل","t":1,"q":["","سَعْيَكُمْ لَشَتَّىٰ",""],"m":"your efforts are varied","s":"Al-Layl 92:4","w":["سَعْيَكُمْ","لَشَتَّىٰ"],"i":[["اسم «إنَّ» منصوب، و«كم» مضاف إليه","ism of inna, accusative; kum is second in the iḍāfah"],["اللام المزحلقة للتوكيد، وخبر «إنَّ» مرفوع بضمة مقدَّرة على الألف","lām for emphasis; predicate of inna, nominative; its ḍammah is hidden on the alif"]]},
+{"a":"meem/94_1_1","r":"izhar","l":"ن","t":1,"q":["","أَلَمْ نَشْرَحْ",""],"m":"did We not open…","s":"Ash-Sharh 94:1","w":["أَلَمْ","نَشْرَحْ"],"i":[["الهمزة للاستفهام، و«لم» حرف نفي وجزم وقلب","question hamzah; lam negates the verb and makes it jussive"],["فعل مضارع مجزوم بـ«لم» وعلامة جزمه السكون، وفاعله مستتر تقديره «نحن»","present verb, jussive after lam, shown by its sukūn; hidden subject “We”"]]},
+{"a":"meem/73_10_5","r":"izhar","l":"ه","t":1,"q":["وَٱصْبِرْ عَلَىٰ مَا يَقُولُونَ","وَٱهْجُرْهُمْ هَجْرࣰا","جَمِيلًا"],"m":"and leave them graciously","s":"Al-Muzzammil 73:10","w":["وَٱهْجُرْهُمْ","هَجْرًا"],"i":[["الواو حرف عطف، وفعل أمر فاعله مستتر، و«هم» مفعول به","wāw joins; command verb with a hidden subject; hum is the object"],["مفعول مطلق منصوب","absolute object (mafʻūl muṭlaq), accusative"]]},
+{"a":"meem/1_7_7","r":"izhar","l":"و","t":1,"q":["غَيْرِ ٱلْمَغْضُوبِ","عَلَيْهِمْ وَلَا","ٱلضَّآلِّينَ"],"m":"upon them, nor those astray","s":"Al-Fatihah 1:7","w":["عَلَيْهِمْ","وَلَا"],"i":[["جار ومجرور متعلقان بـ«المغضوب»","preposition with its pronoun, linked to “those who earned anger”"],["الواو حرف عطف، و«لا» زائدة لتأكيد النفي","wāw joins; lā is extra, to strengthen the “not”"]]},
+{"a":"meem/112_3_1","r":"izhar","l":"ي","t":1,"q":["","لَمْ يَلِدْ","وَلَمْ يُولَدْ"],"m":"He does not beget","s":"Al-Ikhlas 112:3","w":["لَمْ","يَلِدْ"],"i":[["حرف نفي وجزم وقلب","negates the verb and makes it jussive"],["فعل مضارع مجزوم بـ«لم» وعلامة جزمه السكون، وفاعله مستتر","present verb, jussive after lam, shown by its sukūn; hidden subject"]]},
+{"a":"meem/24_39_7","r":"izhar","l":"ء","t":0,"q":["كَسَرَابِۭ بِقِيعَةࣲ يَحْسَبُهُ","ٱلظَّمْـَٔانُ","مَآءً"],"m":"the thirsty one","s":"An-Nur 24:39","w":["ٱلظَّمْـَٔانُ"],"i":[["فاعل «يحسب» مرفوع","doer of “thinks” (fāʻil), nominative"]],"only":1},
+{"a":"meem/1_7_3","r":"izhar","l":"ت","t":0,"q":["صِرَٰطَ ٱلَّذِينَ","أَنْعَمْتَ","عَلَيْهِمْ"],"m":"You have blessed","s":"Al-Fatihah 1:7","w":["أَنْعَمْتَ"],"i":[["فعل ماضٍ مبني على السكون، والتاء ضمير في محل رفع فاعل","past verb; the tāʼ is its subject (fāʻil)"]]},
+{"a":"meem/56_23_1","r":"izhar","l":"ث","t":0,"q":["","كَأَمْثَـٰلِ","ٱللُّؤْلُؤِ ٱلْمَكْنُونِ"],"m":"like pearls","s":"Al-Waqi'ah 56:23","w":["كَأَمْثَـٰلِ"],"i":[["جار ومجرور صفة لـ«حور»، و«أمثال» مضاف","preposition and its noun, describing the companions in the verse before; first part of an iḍāfah"]]},
+{"a":"meem/2_276_1","r":"izhar","l":"ح","t":0,"q":["","يَمْحَقُ","ٱللَّهُ ٱلرِّبَوٰا۟ وَيُرْبِى ٱلصَّدَقَـٰتِ"],"m":"Allah wipes out usury","s":"Al-Baqarah 2:276","w":["يَمْحَقُ"],"i":[["فعل مضارع مرفوع، وفاعله لفظ الجلالة","present verb, indicative; its subject is the name of Allah"]]},
+{"a":"meem/1_2_1","r":"izhar","l":"د","t":0,"q":["","ٱلْحَمْدُ","لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ"],"m":"all praise is for Allah","s":"Al-Fatihah 1:2","w":["ٱلْحَمْدُ"],"i":[["مبتدأ مرفوع","subject (mubtada’), nominative"]]},
+{"a":"meem/111_4_1","r":"izhar","l":"ر","t":0,"q":["","وَٱمْرَأَتُهُۥ","حَمَّالَةَ ٱلْحَطَبِ"],"m":"and his wife","s":"Al-Masad 111:4","w":["وَٱمْرَأَتُهُۥ"],"i":[["الواو استئنافية، ومبتدأ مرفوع، والهاء مضاف إليه","wāw starts a new sentence; subject, nominative; hāʼ is second in the iḍāfah"]]},
+{"a":"meem/3_41_14","r":"izhar","l":"ز","t":0,"q":["إِلَّا","رَمْزًا",""],"m":"except by gesture","s":"Ali 'Imran 3:41","w":["رَمْزًا"],"i":[["مستثنى منصوب","the thing excepted after illā, accusative"]],"only":1},
+{"a":"meem/91_1_1","r":"izhar","l":"س","t":0,"q":["","وَٱلشَّمْسِ","وَضُحَىٰهَا"],"m":"by the sun","s":"Ash-Shams 91:1","w":["وَٱلشَّمْسِ"],"i":[["الواو حرف جر وقسم، واسم مجرور بها","wāw of oath; the noun after it is genitive"]]},
+{"a":"meem/67_22_2","r":"izhar","l":"ش","t":0,"q":["أَفَمَن","يَمْشِى",""],"m":"(one) who walks","s":"Al-Mulk 67:22","w":["يَمْشِى"],"i":[["فعل مضارع مرفوع بضمة مقدَّرة على الياء، وفاعله مستتر","present verb, indicative; its ḍammah is hidden on the yāʼ; hidden subject"]]},
+{"a":"meem/18_60_12","r":"izhar","l":"ض","t":0,"q":["أَوْ","أَمْضِىَ","حُقُبًا"],"m":"or go on for ages","s":"Al-Kahf 18:60","w":["أَمْضِىَ"],"i":[["فعل مضارع منصوب معطوف على «أبلغ»، وفاعله مستتر تقديره «أنا»","present verb, subjunctive, joined to “I reach” before it; hidden subject “I”"]]},
+{"a":"meem/76_10_7","r":"izhar","l":"ط","t":0,"q":["إِنَّا نَخَافُ مِن رَّبِّنَا يَوْمًا عَبُوسࣰا","قَمْطَرِيرًا",""],"m":"severe","s":"Al-Insan 76:10","w":["قَمْطَرِيرًا"],"i":[["صفة ثانية لـ«يومًا» منصوبة","second adjective of “a Day”, accusative"]]},
+{"a":"meem/75_17_3","r":"izhar","l":"ع","t":0,"q":["إِنَّ عَلَيْنَا","جَمْعَهُۥ","وَقُرْءَانَهُۥ"],"m":"gathering it","s":"Al-Qiyamah 75:17","w":["جَمْعَهُۥ"],"i":[["اسم «إنَّ» مؤخَّر منصوب، والهاء مضاف إليه","ism of inna placed last, accusative; hāʼ is second in the iḍāfah"]]},
+{"a":"meem/79_28_2","r":"izhar","l":"ك","t":0,"q":["رَفَعَ","سَمْكَهَا",""],"m":"its ceiling","s":"An-Nazi'at 79:28","w":["سَمْكَهَا"],"i":[["مفعول به منصوب، و«ها» مضاف إليه","object, accusative; hā is second in the iḍāfah"]]},
+{"a":"meem/82_19_3","r":"izhar","l":"ل","t":0,"q":["يَوْمَ لَا","تَمْلِكُ","نَفْسࣱ لِّنَفْسࣲ شَيْـًٔا"],"m":"has power","s":"Al-Infitar 82:19","w":["تَمْلِكُ"],"i":[["فعل مضارع مرفوع، وفاعله «نفس»","present verb, indicative; its subject is “soul”, the next word"]]},
+{"a":"meem/107_7_1","r":"izhar","l":"ن","t":0,"q":["","وَيَمْنَعُونَ","ٱلْمَاعُونَ"],"m":"and they withhold","s":"Al-Ma'un 107:7","w":["وَيَمْنَعُونَ"],"i":[["الواو حرف عطف، وفعل مضارع مرفوع بثبوت النون، والواو فاعل","wāw joins; present verb, indicative, shown by keeping its noon; the second wāw is the subject"]]},
+{"a":"meem/86_17_3","r":"izhar","l":"ه","t":0,"q":["فَمَهِّلِ ٱلْكَـٰفِرِينَ","أَمْهِلْهُمْ","رُوَيْدًا"],"m":"give them time","s":"At-Tariq 86:17","w":["أَمْهِلْهُمْ"],"i":[["فعل أمر مبني على السكون فاعله مستتر، و«هم» مفعول به","command verb with a hidden subject; hum is the object"]]},
+{"a":"meem/63_9_6","r":"izhar","l":"و","t":0,"q":["تُلْهِكُمْ","أَمْوَٰلُكُمْ",""],"m":"your wealth","s":"Al-Munafiqun 63:9","w":["أَمْوَٰلُكُمْ"],"i":[["فاعل مرفوع، و«كم» مضاف إليه","doer of “distract” (fāʻil), nominative; kum is second in the iḍāfah"]]},
+{"a":"meem/2_18_3","r":"izhar","l":"ي","t":0,"q":["صُمُّۢ بُكْمٌ","عُمْىࣱ","فَهُمْ"],"m":"blind","s":"Al-Baqarah 2:18","w":["عُمْىٌ"],"i":[["خبر ثالث لمبتدأ محذوف تقديره «هم»، مرفوع","third predicate of a dropped subject (“they are”), nominative"]]},
+{"a":"meem/106_4_2","r":"idgham","l":"م","t":1,"q":["","أَطْعَمَهُم مِّن","جُوعٍ"],"m":"fed them against hunger","s":"Quraysh 106:4","w":["أَطْعَمَهُم","مِن"],"i":[["فعل ماضٍ فاعله مستتر، و«هم» مفعول به","past verb with a hidden subject; hum is the object"],["حرف جر","preposition"]],"say":"aṭʻamahum-min"},
+{"a":"meem/104_8_2","r":"idgham","l":"م","t":1,"q":["إِنَّهَا","عَلَيْهِم مُّؤْصَدَةٌ",""],"m":"closed in over them","s":"Al-Humazah 104:8","w":["عَلَيْهِم","مُؤْصَدَةٌ"],"i":[["جار ومجرور متعلقان بـ«مؤصدة»","preposition with its pronoun, linked to “closed in”"],["خبر «إنَّ» مرفوع","predicate of inna, nominative"]],"say":"ʻalayhim-mu’ṣadah"},
+{"a":"meem/83_4_4","r":"idgham","l":"م","t":1,"q":["أَلَا يَظُنُّ أُو۟لَـٰٓئِكَ","أَنَّهُم مَّبْعُوثُونَ",""],"m":"that they will be raised","s":"Al-Mutaffifin 83:4","w":["أَنَّهُم","مَبْعُوثُونَ"],"i":[["«أنَّ» حرف ناسخ للتوكيد، و«هم» اسمها","anna gives emphasis; hum is its ism"],["خبر «أنَّ» مرفوع بالواو لأنه جمع مذكر سالم","predicate of anna, nominative with wāw (sound masculine plural)"]],"say":"annahum-mabʻūthūn"},
+{"a":"meem/85_20_3","r":"idgham","l":"م","t":1,"q":["وَٱللَّهُ مِن","وَرَآئِهِم مُّحِيطٌ",""],"m":"surrounding them from behind","s":"Al-Buruj 85:20","w":["وَرَآئِهِم","مُحِيطٌ"],"i":[["اسم مجرور بـ«مِن»، و«هم» مضاف إليه","noun after min, genitive; hum is second in the iḍāfah"],["خبر المبتدأ، وهو لفظ الجلالة، مرفوع","predicate of the name of Allah, nominative"]],"say":"warā’ihim-muḥīṭ"},
+{"a":"meem/2_10_2","r":"idgham","l":"م","t":1,"q":["فِى","قُلُوبِهِم مَّرَضࣱ","فَزَادَهُمُ ٱللَّهُ مَرَضًا"],"m":"in their hearts is a sickness","s":"Al-Baqarah 2:10","w":["قُلُوبِهِم","مَرَضٌ"],"i":[["اسم مجرور بـ«في»، والجار والمجرور خبر مقدَّم، و«هم» مضاف إليه","noun after fī, genitive; together they are the predicate placed first; hum is second in the iḍāfah"],["مبتدأ مؤخَّر مرفوع","subject placed last, nominative"]],"say":"qulūbihim-maraḍ"},
+{"a":"meem/105_4_1","r":"ikhfa","l":"ب","t":1,"q":["","تَرْمِيهِم بِحِجَارَةࣲ","مِّن سِجِّيلٍ"],"m":"pelting them with stones","s":"Al-Fil 105:4","w":["تَرْمِيهِم","بِحِجَارَةٍ"],"i":[["فعل مضارع مرفوع بضمة مقدَّرة على الياء، فاعله مستتر، و«هم» مفعول به","present verb, indicative; its ḍammah is hidden on the yāʼ; hidden subject; the pronoun “them” is the object"],["جار ومجرور متعلقان بالفعل «ترمي»","preposition and its noun, linked to “pelting”"]]},
+{"a":"meem/100_11_2","r":"ikhfa","l":"ب","t":1,"q":["إِنَّ","رَبَّهُم بِهِمْ",""],"m":"their Lord (is aware) of them","s":"Al-'Adiyat 100:11","w":["رَبَّهُم","بِهِمْ"],"i":[["اسم «إنَّ» منصوب، و«هم» مضاف إليه","ism of inna, accusative; hum is second in the iḍāfah"],["جار ومجرور متعلقان بـ«خبير»","preposition with its pronoun, linked to “aware”"]]},
+{"a":"meem/96_14_2","r":"ikhfa","l":"ب","t":1,"q":["أَلَمْ","يَعْلَم بِأَنَّ","ٱللَّهَ يَرَىٰ"],"m":"(does he not) know that…","s":"Al-'Alaq 96:14","w":["يَعْلَم","بِأَنَّ"],"i":[["فعل مضارع مجزوم بـ«لم» وعلامة جزمه السكون، وفاعله مستتر","present verb, jussive after lam, shown by its sukūn; hidden subject"],["الباء حرف جر زائد، و«أنَّ» حرف ناسخ للتوكيد","bāʼ is an extra preposition; anna gives emphasis"]]},
+{"a":"meem/88_22_2","r":"ikhfa","l":"ب","t":1,"q":["لَسْتَ","عَلَيْهِم بِمُصَيْطِرٍ",""],"m":"over them, a controller","s":"Al-Ghashiyah 88:22","w":["عَلَيْهِم","بِمُصَيْطِرٍ"],"i":[["جار ومجرور متعلقان بـ«مصيطر»","preposition with its pronoun, linked to “controller”"],["الباء حرف جر زائد، والاسم مجرور لفظًا منصوب محلًّا خبر «ليس»","bāʼ is extra; the noun is genitive in form, but it stands as the predicate of laysa"]]},
+{"a":"meem/81_22_2","r":"ikhfa","l":"ب","t":1,"q":["وَمَا","صَاحِبُكُم بِمَجْنُونٍ",""],"m":"your companion is not mad","s":"At-Takwir 81:22","w":["صَاحِبُكُم","بِمَجْنُونٍ"],"i":[["اسم «ما» مرفوع، و«كم» مضاف إليه","ism of mā, nominative; kum is second in the iḍāfah"],["الباء حرف جر زائد، والاسم مجرور لفظًا منصوب محلًّا خبر «ما»","bāʼ is extra; the noun is genitive in form, but it stands as the predicate of mā"]]},
+{"a":"meem/73_2_1","r":"wasl","l":"","t":1,"q":["","قُمِ ٱلَّيْلَ",""],"m":"stand (in prayer) the night","s":"Al-Muzzammil 73:2","w":["قُمِ","ٱلَّيْلَ"],"i":[["فعل أمر مبني على السكون، وحُرِّك بالكسر لالتقاء الساكنين، وفاعله مستتر","command verb; the kasrah is only there to join it to the next word; hidden subject"],["ظرف زمان منصوب","adverb of time, accusative"]],"say":"qumil-layl"},
+{"a":"meem/2_183_5","r":"wasl","l":"","t":1,"q":["كُتِبَ","عَلَيْكُمُ ٱلصِّيَامُ",""],"m":"fasting (is prescribed) for you","s":"Al-Baqarah 2:183","w":["عَلَيْكُمُ","ٱلصِّيَامُ"],"i":[["جار ومجرور متعلقان بالفعل «كُتب»، وحُرِّكت الميم بالضم لالتقاء الساكنين","preposition with its pronoun, linked to “prescribed”; the ḍammah is only there to join it to the next word"],["نائب فاعل مرفوع","stands in for the doer (nāʼib fāʻil), nominative"]],"say":"ʻalaykumuṣ-ṣiyām"},
+{"a":"meem/2_1_1","r":"letters","l":"م","t":0,"q":["","الٓمٓ",""],"m":"Alif, Lām, Mīm","s":"Al-Baqarah 2:1","w":["الٓمٓ"],"i":[["حروف مقطَّعة، لا محل لها من الإعراب في أحد الأقوال","separate letters; on one view they have no place in the iʻrāb"]],"say":"alif-lām-mīm"}
+]/*end*/;
+const ar=(t,c='')=>`<span lang="ar" dir="rtl" class="${c}">${t}</span>`;
+const RULES={
+ ikhfa:{n:'Ikhfāʼ shafawī',a:'الإِخْفَاءُ الشَّفَوِيُّ',l:'ب',short:'hide it, with a hum',id:'ikhfa',
+  def:'هُوَ إِخْفَاءُ المِيمِ السَّاكِنَةِ عِنْدَ البَاءِ مَعَ بَقَاءِ الغُنَّةِ، وَلَا يَكُونُ إِلَّا فِي كَلِمَتَيْنِ.',
+  say:'Bring the lips together lightly, hum through the nose for two counts, then open them on the bāʼ. It sounds the same as iqlāb in the noon lesson, because there the noon turns into this same hidden meem.',
+  why:'Meem and bāʼ are both made with the lips, so a fully clear meem is heavy before bāʼ. But meem hums and bāʼ does not, so they do not merge completely either. Hiding is the middle way.',
+  care:'Do not press the lips hard. Some teachers leave a very small gap between the lips, so follow the way your teacher received it. Some reciters read the meem clearly here, but Ibn al-Jazarī calls ikhfāʼ the chosen way.',
+  mark:'The meem has no sign on it, and the bāʼ has no shaddah.',
+  poem:[['فَالأَوَّلُ الإِخْفَاءُ عِنْدَ البَاءِ','وَسَمِّهِ الشَّفْوِيَّ لِلْقُرَّاءِ']],en:'“The first is ikhfāʼ, at the letter bāʼ. Call it shafawī, as the reciters do.”'},
+ idgham:{n:'Idghām shafawī',a:'الإِدْغَامُ الشَّفَوِيُّ',l:'م',short:'merge and hum',id:'idgham',
+  def:'هُوَ إِدْغَامُ المِيمِ السَّاكِنَةِ فِي مِيمٍ مُتَحَرِّكَةٍ بَعْدَهَا، بِحَيْثُ تَصِيرَانِ مِيمًا وَاحِدَةً مُشَدَّدَةً مَعَ الغُنَّةِ.',
+  say:'Join the two meems into one doubled meem and hum through the nose for two counts. Then open the lips on its vowel.',
+  why:'They are the same letter, and the first has no vowel to hold it apart. So it is also called idghām mithlayn ṣaghīr: “mithlayn” means two alike, and “ṣaghīr” (small) means that only the first one is silent.',
+  care:'Do not stop between the two words, and do not cut the hum short. Keep the lips closed for the whole two counts.',
+  mark:'The first meem has no sign on it, and the second has a shaddah.',
+  poem:[['وَالثَّانِ إِدْغَامٌ بِمِثْلِهَا أَتَى','وَسَمِّ إِدْغَامًا صَغِيرًا يَا فَتَى']],en:'“The second is idghām, when its own like comes after it. Call it small idghām, young one.”'},
+ izhar:{n:'Iẓhār shafawī',a:'الإِظْهَارُ الشَّفَوِيُّ',l:'وفءتثجحخدذرزسشصضطظعغقكلنهي',short:'say it clearly',id:'izhar',
+  def:'هُوَ إِظْهَارُ المِيمِ السَّاكِنَةِ مِنْ غَيْرِ زِيَادَةٍ فِي الغُنَّةِ عِنْدَ بَاقِي الحُرُوفِ، وَهِيَ سِتَّةٌ وَعِشْرُونَ حَرْفًا، فِي كَلِمَةٍ أَوْ فِي كَلِمَتَيْنِ.',
+  say:'Close the lips fully, say a short clear meem, and go straight to the next letter. Do not stretch the hum.',
+  why:'Most of these letters are made away from the lips, so nothing pulls the meem away from its own sound.',
+  care:'Take most care before و and ف. Wāw is made with the lips like meem, and fāʼ is very close to them, so the meem is easily hidden by mistake. Finish the meem before you move the lips. Do not bounce it as if it had a vowel (“lama” for لَمْ).',
+  mark:'The muṣḥaf prints a sukūn sign on the meem.',
+  poem:[['وَالثَّالِثُ الإِظْهَارُ فِي البَقِيَّهْ','مِنْ أَحْرُفٍ وَسَمِّهَا شَفْوِيَّهْ'],['وَاحْذَرْ لَدَى وَاوٍ وَفَا أَنْ تَخْتَفِي','لِقُرْبِهَا وَالِاتِّحَادِ فَاعْرِفِ']],en:'“The third is iẓhār, at the letters that are left. Call it shafawī. At wāw and fāʼ beware of hiding it, because of nearness and sharing, so know this.” Fāʼ is the one that is near, and wāw is the one that shares its place. The examples start with these two.'}};
+const NAME={...Object.fromEntries(Object.entries(RULES).map(([k,r])=>[k,r.n]))};
+const ABC='ءبتثجحخدذرزسشصضطظعغفقكلمنهوي';
+const LET={ء:'hamzah',ب:'bāʼ',ت:'tāʼ',ث:'thāʼ',ج:'jīm',ح:'ḥāʼ',خ:'khāʼ',د:'dāl',ذ:'dhāl',ر:'rāʼ',ز:'zāy',س:'sīn',ش:'shīn',ص:'ṣād',ض:'ḍād',ط:'ṭāʼ',ظ:'ẓāʼ',ع:'ʻayn',غ:'ghayn',ف:'fāʼ',ق:'qāf',ك:'kāf',ل:'lām',م:'mīm',ن:'noon',ه:'hāʼ',و:'wāw',ي:'yāʼ'};
+const $=i=>document.getElementById(i),of=c=>Object.keys(RULES).find(k=>RULES[k].l.includes(c));
+/* Arabic inside English sentences */
+const mix=t=>t.replace(/[\u0621-\u064A][\u0621-\u0652]*(?: [\u0621-\u064A](?![\u0621-\u0652]))*/g,m=>ar(m));
+const PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>',STOP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h12v14H6z"/></svg>';
+const q=x=>`${x.q[0]?`<span class="dim">${x.q[0]}</span> `:''}<b>${x.q[1]}</b>${x.q[2]?` <span class="dim">${x.q[2]}</span>`:''}`;
+const meets=x=>x.r==='wasl'?'Meem given a vowel':x.r==='letters'?'Lām’s meem merges into mīm':`Meem before ${ar(x.l)} ${LET[x.l]}, ${x.t?'two words':'in one word'}`;
+
+/* one player for the whole page */
+const P=$('player');let now=null,queue=[];
+const paint=()=>document.querySelectorAll('[data-a]').forEach(b=>{const on=b.dataset.a===now;(b.closest('.ex')||b).classList.toggle('on',on);const i=b.querySelector('.play,.ico');if(i)i.innerHTML=on?STOP:PLAY});
+const fail=a=>document.querySelectorAll(`[data-err="${a}"]`).forEach(e=>{e.textContent='This recording did not load. Check that the audio folder is beside this page.'});
+function stop(){P.pause();now=null;queue=[];paint();bulk()}
+function play(a,rest=[]){queue=rest;now=a;P.src=`audio/${a}.mp3`;P.playbackRate=P.defaultPlaybackRate=$('slow').checked?.75:1;P.preservesPitch=true;paint();bulk();
+  P.play().catch(e=>{if(e.name!=='AbortError'&&now===a){fail(a);stop()}})}
+P.addEventListener('ended',()=>{const [n,...r]=queue;if(n){play(n,r);document.querySelector(`.ex [data-a="${n}"]`)?.closest('.ex').scrollIntoView({block:'nearest'})}else stop()});
+P.addEventListener('error',()=>{if(now){fail(now);stop()}});
+const bulk=()=>document.querySelectorAll('[data-all]').forEach(b=>{const on=queue.length&&b.dataset.all===b.dataset.live;if(!queue.length)b.dataset.live='';b.lastChild.textContent=on?'Stop':'Play all'});
+document.addEventListener('click',e=>{
+  const all=e.target.closest('[data-all]');if(all){if(all.dataset.live){stop();return}stop();const l=EX.filter(x=>x.r===all.dataset.all).map(x=>x.a);all.dataset.live=all.dataset.all;play(l[0],l.slice(1));return}
+  const b=e.target.closest('[data-a]');if(b)b.dataset.a===now?stop():play(b.dataset.a)});
+$('slow').addEventListener('change',()=>{P.playbackRate=P.defaultPlaybackRate=$('slow').checked?.75:1});
+$('irab').addEventListener('change',e=>document.body.classList.toggle('noirab',!e.target.checked));
+
+const card=x=>`<article class="ex" style="--t:var(--${x.r})"><button class="say" data-a="${x.a}" aria-label="Play ${x.q.join(' ').trim()}"><span class="play">${PLAY}</span><span class="q" lang="ar">${q(x)}</span></button>
+  <div class="meta"><p class="why">${meets(x)}${x.say?`, said <i>${x.say}</i>`:''}</p><small>“${x.m}”, ${x.s}${x.only?'. The only place in the Qurʼan where these two meet in one word':''}</small><p class="err" data-err="${x.a}" role="status"></p></div>
+  <div class="irab">${x.i.map(([a,e],k)=>`<div><p lang="ar" dir="rtl"><b>${x.w[k]}:</b> ${a}</p><p>${mix(e[0].toUpperCase()+e.slice(1))}.</p></div>`).join('')}</div></article>`;
+$('rules').innerHTML=Object.entries(RULES).map(([k,r])=>{const l=[...r.l],xs=EX.filter(x=>x.r===k).sort((a,b)=>l.indexOf(a.l)-l.indexOf(b.l)||a.t-b.t);
+  return `<section class="rule" id="${r.id}" style="--t:var(--${k})"><div class="top"><div class="in"><h2>${r.n} ${ar(r.a)}</h2><div class="stars">${l.map(c=>`<span lang="ar">${c}</span>`).join('')}</div></div></div>
+  <div class="in"><p class="def" lang="ar" dir="rtl" style="max-width:none">${r.def}</p><div class="pair"><div><h3>How to say it</h3><p>${mix(r.say)}</p><h3>Why</h3><p>${mix(r.why)}</p></div><div><h3>Take care</h3><p>${mix(r.care)}</p><h3>In the muṣḥaf</h3><p>${mix(r.mark)}</p></div></div>
+  <div class="poem">${r.poem.map(p=>`<p lang="ar" dir="rtl"><span>${p[0]}</span> <span>${p[1]}</span></p>`).join('')}<p>${r.en}</p></div>
+  <div class="exh"><h3>${xs.length} examples</h3><button class="btn" data-all="${k}"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg><span>Play all</span></button></div><div class="list">${xs.map(card).join('')}</div></div></section>`}).join('');
+$('speciallist').innerHTML=EX.filter(x=>!RULES[x.r]).map(card).join('');
+
+/* opening wall */
+let pick='ب',tan=1;
+const NONE={ب:'In the Qurʼan this comes only across two words.',م:'Inside one word you see one meem with a shaddah.'};
+$('letters').innerHTML=[...ABC].map(c=>`<button data-c="${c}" style="--t:var(--${of(c)})" aria-label="${LET[c]}, ${RULES[of(c)].n}"><span lang="ar">${c}</span></button>`).join('');
+$('keys').innerHTML=Object.entries(RULES).map(([k,r])=>`<a href="#${r.id}" style="--t:var(--${k})"><i></i>${r.n}: ${r.short}</a>`).join('');
+const size=x=>{const n=x.q.join('').replace(/[^\u0621-\u064A\u0671]/g,'').length;return n>22?' longer':n>9?' long':''};
+function arch(sound){const k=of(pick),find=t=>EX.find(x=>x.r===k&&x.l===pick&&x.t===t),x=find(tan)||find(1);
+  document.querySelectorAll('#letters button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===pick));
+  $('show').style.setProperty('--t',`var(--${k})`);
+  $('show').innerHTML=`<p class="q${size(x)}" lang="ar" dir="rtl">${q(x)}</p><p class="r">${RULES[k].n}: ${RULES[k].short}</p><p class="m">${meets(x)}. ${x.s}</p>${EX.some(e=>e.r===k&&e.l===pick&&!e.t)?`<div class="two">${[0,1].map(t=>`<button data-t="${t}" aria-pressed="${t===x.t}"><span class="ico" style="width:18px;height:18px;display:grid;fill:currentColor">${PLAY}</span>${t?'Two words':'One word'}</button>`).join('')}</div>`:`<div class="two" style="grid-template-columns:1fr"><button data-t="1" aria-pressed="true"><span class="ico" style="width:18px;height:18px;display:grid;fill:currentColor">${PLAY}</span>Listen</button></div><p class="m" style="margin:10px 0 0;font-size:14px">${NONE[pick]||NONE.ب}</p>`}<p class="err" data-err="${x.a}" role="status" style="margin:0"></p>`;
+  document.querySelectorAll('.two button').forEach(b=>b.onclick=()=>{tan=+b.dataset.t;arch(true);document.querySelector(`.two [data-t="${tan}"]`).focus({preventScroll:true})});
+  if(sound)play(x.a)}
+$('letters').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pick=b.dataset.c;tan=1;arch(true)}});
+
+/* quiz */
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const OPT=['Iẓhār','Idghām','Ikhfāʼ'],ans=x=>({izhar:0,idgham:1,ikhfa:2})[x.r];
+let Z;
+function fresh(){const g=[[],[],[]];EX.filter(x=>RULES[x.r]).forEach(x=>g[ans(x)].push(x));const [a,b,c]=g.map(shuffle),lips=a.filter(x=>'وف'.includes(x.l)),rest=a.filter(x=>!'وف'.includes(x.l));Z={qs:shuffle([lips[0],...rest.slice(0,3),...b.slice(0,3),...c.slice(0,3)]),i:0,m:[],p:null}}
+function quiz(focus){const x=Z.qs[Z.i],n=Z.qs.length;
+  $('dots').innerHTML=Z.qs.map((_,i)=>`<i class="${Z.m[i]===undefined?(i===Z.i?'c':''):Z.m[i]?'y':'n'}"></i>`).join('');
+  if(!x){const r=Z.m.filter(Boolean).length;$('ask').innerHTML=`<p style="margin:0;font-size:44px;font-weight:800">${r} of ${n} right</p>`;$('answer').innerHTML=`<p class="tell">${r===n?'Every rule correct.':'Go back to the rules you missed, listen to their examples, then try again.'}</p><button class="btn sun" id="more">New quiz</button>`;$('more').onclick=()=>{fresh();quiz(true)};if(focus)$('more').focus({preventScroll:true});return}
+  const done=Z.p!==null,A=ans(x);
+  $('ask').style.setProperty('--t',done?`var(--${x.r})`:'var(--ink)');
+  $('ask').innerHTML=`<span class="q" lang="ar">${q(x)}</span><button class="btn sun" data-a="${x.a}"><span class="ico" style="width:18px;height:18px;display:grid;fill:currentColor">${PLAY}</span>Listen</button><p class="err" data-err="${x.a}" role="status" style="margin:0"></p>`;
+  $('answer').innerHTML=`<div class="opts">${OPT.map((o,i)=>`<button data-o="${i}"${done?' disabled':''} class="${done?(i===A?'right':i===Z.p?'wrong':''):''}">${o}${done&&i===A?'<small>Right answer</small>':done&&i===Z.p?'<small>Your answer</small>':''}</button>`).join('')}</div>${done?`<p class="tell"><b>${Z.p===A?'Correct.':'Not quite.'}</b> ${meets(x)}${`: ${NAME[x.r].toLowerCase()}, ${RULES[x.r].short}`}.</p><button class="btn sun" id="go">${Z.i+1<n?'Next question':'See result'}</button>`:''}`;
+  document.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{Z.p=+b.dataset.o;Z.m[Z.i]=Z.p===A;quiz();$('go').focus({preventScroll:true})});
+  if(done)$('go').onclick=()=>{stop();Z.i++;Z.p=null;quiz(true)};else if(focus)document.querySelector('.opts button').focus({preventScroll:true})}
+arch(false);fresh();quiz();
+}
+</script>
+</body>
+</html>

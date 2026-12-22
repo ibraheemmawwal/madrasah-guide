@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Arabic verbs guide</title>
+<meta name="claude:search" content="A study page for 52 beginner Arabic verbs with their past, present and command forms and English meanings. Each verb appears in a mosque-style arch above a band of eight-point star tiles; tiles fill in as verbs are learned, building a colourful mosaic. Learners flip between forms, test themselves, take quizzes and search the full list. Also: flashcards, vocabulary trainer, verb conjugation table.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;700;800&family=Scheherazade+New:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--g:#1f4b99;--sun:#ffc93f;--sun-ink:#2b1a00;
+--plaster:light-dark(#fff,#141a2c);--ink:light-dark(#171d30,#eef1fa);--soft:light-dark(#545d75,#aeb8d0);--line:light-dark(#d9deea,#2f3953);--red:light-dark(#c41f3a,#ff8c96);
+--wall:light-dark(var(--g),color-mix(in oklab,var(--g),#05070f 42%));
+--deep:color-mix(in oklab,var(--wall),#05070f 34%);--pale:color-mix(in oklab,var(--wall),#fff 42%);
+--star:polygon(100% 50%,85.36% 64.64%,85.36% 85.36%,64.64% 85.36%,50% 100%,35.36% 85.36%,14.64% 85.36%,14.64% 64.64%,0 50%,14.64% 35.36%,14.64% 14.64%,35.36% 14.64%,50% 0,64.64% 14.64%,85.36% 14.64%,85.36% 35.36%)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{height:100%}
+body{min-height:100%;margin:0;display:flex;flex-direction:column;background:var(--plaster);color:var(--ink);font:16px/1.5 Alexandria,system-ui,sans-serif;overflow-x:clip}
+[lang=ar]{font-family:"Scheherazade New","Noto Naskh Arabic","Geeza Pro",serif;line-height:1.7}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.in{width:100%;max-width:1200px;margin-inline:auto;padding-inline:max(3vw,16px)}
+
+/* header */
+header{background:var(--deep);color:#fff}
+header .in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+h1{display:flex;align-items:center;gap:12px;margin:0;font-size:20px;font-weight:700}
+h1 i{width:30px;height:30px;background:var(--sun);clip-path:var(--star)}
+nav{display:flex;gap:4px;padding:4px;border-radius:999px;background:rgb(0 0 0/.28)}
+nav a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:999px;color:#fff;text-decoration:none;font-weight:500}
+nav a[aria-current]{background:#fff;color:#171d30}
+
+/* the tiled wall */
+.stage{flex:1;display:flex;flex-direction:column;color:#fff;background-color:var(--wall);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 100 100'%3E%3Cpath d='M100 50 85.36 64.64V85.36H64.64L50 100 35.36 85.36H14.64V64.64L0 50 14.64 35.36V14.64H35.36L50 0 64.64 14.64H85.36V35.36Z' fill='none' stroke='%23fff' stroke-opacity='.1' stroke-width='1.2'/%3E%3C/svg%3E")}
+main{flex:1;display:flex;flex-direction:column}
+.pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding-block:16px 8px}
+.pages{display:flex;align-items:center;gap:4px}
+.pages span{margin-inline-end:6px}
+.pages button{width:48px;height:48px;font-weight:700;font-size:16px;display:grid;place-items:center;position:relative;isolation:isolate;color:#fff}
+.pages button::before{content:"";position:absolute;inset:0;z-index:-1;clip-path:var(--star);background:var(--deep)}
+.pages button[aria-pressed=true]{color:var(--sun-ink)}.pages button[aria-pressed=true]::before{background:var(--sun)}
+.pages button:focus-visible{outline-offset:-2px;border-radius:50%}
+.pill{min-height:44px;padding:0 18px;border-radius:999px;background:var(--deep);color:#fff;font-weight:500}
+.pill[aria-pressed=true]{background:var(--sun);color:var(--sun-ink)}
+.kinds{display:flex;flex-wrap:wrap;gap:6px;margin-inline-start:auto}
+
+.work{flex:1;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(24px,4.5vw,68px);align-items:center;padding-block:10px 34px}
+.quizzing .work{align-items:start}.quizzing .side{min-height:474px}
+.niche{position:relative;container-type:inline-size;color:var(--ink)}
+.niche>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.frame{fill:var(--deep)}.rim{fill:none;stroke:var(--sun);stroke-width:2.5}.shade{fill:light-dark(#c9d1e2,#070a14)}.face{fill:var(--plaster)}
+#board{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(340px,82cqi,474px);padding:62px 7.5% 26px;text-align:center}
+.big{flex:1;display:grid;place-items:center;margin:0;font-size:clamp(84px,28cqi,164px);line-height:1.45;font-weight:500}
+.big.say{font:800 clamp(30px,8.4cqi,50px)/1.15 Alexandria,system-ui,sans-serif;padding:44px 6% 20px;text-wrap:balance}
+.big b,.forms b{font-weight:inherit;color:var(--red)}
+.bad{text-decoration:underline wavy var(--red) 2px;text-underline-offset:.3em}
+.forms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.forms button{padding:8px 4px 2px;border-radius:12px;background:light-dark(#edf1f8,#222b44);line-height:1.2}
+.forms small{display:block;font-size:14px}.forms span{display:block;font-size:clamp(27px,7.4cqi,40px);line-height:1.62}
+.forms button[aria-pressed=true]{background:var(--wall);color:#fff}.forms button[aria-pressed=true] b{color:inherit}
+
+.side h2{margin:0;font-size:clamp(32px,4.4vw,54px);line-height:1.06;font-weight:800;letter-spacing:-.015em;text-wrap:balance}
+.side .he{margin:10px 0 0;font-size:22px;font-weight:500}
+.side .hint{margin:10px 0 0;max-width:46ch}
+.side [lang=ar]{font-size:1.65em;line-height:1.2}
+.note{margin:16px 0 0;padding:12px 16px;border-radius:12px;background:var(--deep)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;border-radius:14px;background:var(--deep);color:#fff;font-weight:700}
+.btn.go{background:var(--sun);color:var(--sun-ink)}
+.btn svg,.tick svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.btn.sq{width:52px;padding:0}
+.switch{display:inline-flex;align-items:center;gap:12px;min-height:44px;margin-top:14px;cursor:pointer}
+.switch input{appearance:none;width:52px;height:30px;margin:0;border-radius:99px;background:var(--deep);position:relative;cursor:pointer;flex:none}
+.switch input::after{content:"";position:absolute;inset:4px auto 4px 4px;width:22px;border-radius:50%;background:#fff}
+.switch input:checked{background:var(--sun)}.switch input:checked::after{left:26px;background:var(--sun-ink)}
+
+.opts{display:grid;gap:10px;margin-top:20px}
+.opts button{display:flex;align-items:center;gap:14px;min-height:62px;padding:6px 18px;border-radius:14px;background:var(--plaster);color:var(--ink);text-align:start;font-weight:500;font-size:17px}
+.opts button>:nth-child(2){flex:1}
+.opts i{flex:none;width:32px;height:32px;display:grid;place-items:center;clip-path:var(--star);background:var(--wall);color:#fff;font:700 13px/1 Alexandria,sans-serif}
+.opts [lang=ar]{font-size:38px;line-height:1.4;font-weight:500}
+.opts button:disabled{cursor:default}.opts .dim{opacity:.7}
+.opts .right{background:var(--sun);color:var(--sun-ink)}.opts .right i{background:var(--sun-ink);color:var(--sun)}
+.opts .wrong{background:light-dark(#fde3e6,#4a1722);color:light-dark(#8c1026,#ffc4ca)}
+.missed{margin:18px 0 0;padding:4px 18px;list-style:none;border-radius:14px;background:var(--plaster);color:var(--ink)}
+.missed li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:3px}.missed li+li{border-top:1px solid var(--line)}
+
+/* star tiles */
+.frieze{--c:clamp(76px,8.6vw,108px);height:calc(var(--c)*1.5);overflow:hidden;background:var(--pale)}
+.frieze.scrolls{overflow-x:auto;scrollbar-width:none}
+.track{display:flex;width:max-content;height:100%}
+.tile{position:relative;flex:none;width:var(--c);height:var(--c);display:block;color:#fff;text-align:center}
+.tile s,.frieze .tile::after{position:absolute;inset:2.5%;clip-path:var(--star);background:var(--deep);text-decoration:none}
+.frieze .tile::after{content:"";top:102.5%;bottom:-97.5%;background:var(--wall)}
+.tile s::after{content:"";position:absolute;inset:7%;clip-path:var(--star);background:linear-gradient(145deg,rgb(255 255 255/.2),rgb(255 255 255/.03) 55%)}
+.tile em{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-size:calc(var(--c)*.29);line-height:1.3;font-weight:500}
+.tile em.n{font:700 20px Alexandria,sans-serif}
+.tile .tick{position:absolute;left:50%;bottom:9%;width:14px;height:14px;transform:translateX(-50%);line-height:0}.tile .tick svg{width:14px;height:14px;stroke-width:4}
+.tile.done s{background:#fff}.tile.done{color:color-mix(in oklab,var(--g),#000 22%)}
+.tile.miss s{background:#a3132c}
+.tile.now s{background:var(--sun);inset:0}.tile.now{color:var(--sun-ink);z-index:1}
+.tile:focus-visible{outline:0}.tile:focus-visible s{background:var(--sun)}.tile:focus-visible{color:var(--sun-ink)}
+
+/* all verbs */
+.all{padding-block:36px 48px}
+.top{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between;margin-bottom:22px}
+.all h2{margin:0;font-size:clamp(32px,4.4vw,50px);line-height:1.06;font-weight:800;letter-spacing:-.015em}
+.find{display:grid;gap:6px;flex:0 1 360px;font-weight:500}
+input[type=search]{width:100%;min-height:52px;padding:0 18px;border:2px solid var(--ink);border-radius:14px;background:var(--plaster);font-size:17px}
+.mosaic{--n:13;--c:calc(100cqi/var(--n));display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+.hold{container-type:inline-size;padding:0;border-radius:18px;overflow:hidden;background:light-dark(#e3e8f2,#0c1120)}
+.mosaic .tile{width:auto;aspect-ratio:1;height:auto;color:var(--ink)}
+.mosaic .tile s{background:color-mix(in oklab,var(--t),var(--plaster) 74%)}
+.mosaic .tile.done{color:#fff}.mosaic .tile.done s{background:var(--t)}
+.mosaic .tile.off{opacity:.18}
+.mosaic .tile:hover s,.mosaic .tile:focus-visible s{background:var(--sun)}.mosaic .tile:hover,.mosaic .tile:focus-visible{color:var(--sun-ink)}
+.lesson{margin-top:34px}
+.lesson h3{display:flex;align-items:center;gap:12px;margin:0;padding:10px 16px;border-radius:14px;background:var(--t);color:#fff;font-size:18px}
+.lesson h3 span{margin-inline-start:auto;font-weight:400;font-size:15px}
+table{width:100%;border-collapse:collapse}
+th{padding:10px 16px 4px;font-size:14px;font-weight:500;color:var(--soft);text-align:start}
+td{padding:2px 16px;border-bottom:1px solid var(--line);text-align:start}
+td[lang=ar]{font-size:34px;width:19%}td.en,th.en{direction:ltr;text-align:left;font-weight:500}
+td button.word{min-height:48px;padding:0 6px;margin:0 -6px;font-size:38px;line-height:1.7;font-family:inherit;font-weight:500;border-radius:8px}
+td button.word:hover{background:var(--sun);color:var(--sun-ink)}
+.lt{width:90px}
+.lt input{appearance:none;display:block;width:34px;height:34px;margin:5px 0;clip-path:var(--star);background:light-dark(#c3cbdc,#3a4663);cursor:pointer}
+.lt input:checked{background:var(--t)}.lt label{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--soft);min-height:44px;cursor:pointer}.lt label:focus-within{outline:3px solid var(--sun);border-radius:8px}
+.lt label span{position:absolute;clip-path:inset(50%)}
+.checks{background:light-dark(#edf1f8,#0c1120);padding-block:40px 52px}
+.checks h2{margin:0;font-size:32px;line-height:1.1;font-weight:800}.checks p{max-width:66ch}
+.fixes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px;margin:22px 0;padding:0;list-style:none}
+.fixes li{padding:14px 18px;border-radius:14px;background:var(--plaster)}
+.fixes div{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-block:6px}.fixes small{display:block;font-size:14px;color:var(--soft)}
+.fixes [lang=ar]{font-size:32px;line-height:1.6}.fixes p{margin:0;font-size:15px}
+.checks p [lang=ar]{font-size:26px;line-height:1.2}
+footer{padding-block:20px;font-size:14px;color:var(--soft);background:var(--plaster)}
+
+@media(max-width:1000px){.mosaic{--n:8}}
+@media(max-width:820px){
+ .work{grid-template-columns:minmax(0,1fr);gap:22px;align-content:start}.niche{width:100%;max-width:520px;margin-inline:auto}.quizzing .side{min-height:0}
+ #board{min-height:0}.kinds{margin:0}
+}
+@media(max-width:600px){
+ body{padding-bottom:68px}header .in{min-height:54px}
+ nav{position:fixed;z-index:9;inset:auto 0 0;padding:6px 10px;border-radius:0;background:var(--deep);box-shadow:0 -1px 0 rgb(255 255 255/.2)}nav a{flex:1;min-height:52px;padding:0 8px}
+ .pick{gap:8px 10px;padding-block:12px 4px}.pages{width:100%;justify-content:space-between;gap:0}.pages span{display:none}.pages button{width:50px;height:50px}
+ .kinds .pill{padding:0 14px;font-size:15px}
+ #board{padding:44px 7% 18px}.acts .btn{flex:1}.acts .btn.sq{flex:0 0 52px}
+ .mosaic{--n:4}.hold.busy{display:none}.lesson{margin-top:22px}
+ table,tbody{display:block}thead{display:none}
+ tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding-block:8px;border-bottom:1px solid var(--line)}
+ td{border:0;padding:0}td[lang=ar]{width:auto;text-align:center;font-size:31px}td button.word{font-size:34px;margin:0}
+ td.en{grid-column:2/4;grid-row:1;align-self:center;padding-inline-start:4px}td.lt{grid-column:1;grid-row:1;width:auto}
+ .lt label span{position:static;clip-path:none}
+}
+@media(prefers-reduced-motion:no-preference){
+ .stage,header{transition:background-color .45s}
+ .big>span,.big.say{animation:in .22s ease-out}.tile.fresh s{animation:glaze .6s cubic-bezier(.2,1.6,.4,1)}
+ .switch input::after{transition:left .15s}.btn:active,.opts button:active:not(:disabled),.forms button:active{transform:scale(.97)}
+ @keyframes in{from{opacity:0;transform:translateY(8px)}}@keyframes glaze{from{transform:scale(.2) rotate(-45deg)}}
+}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <h1><i></i>Arabic verbs</h1>
+  <nav aria-label="Views"><a href="#study">Study</a><a href="#quiz">Quiz</a><a href="#list-all">All verbs</a><a href="tajweed.html">Tajweed</a></nav>
+</div></header>
+
+<main>
+<div class="stage" id="desk">
+  <div class="in pick">
+    <div class="pages" id="pages" role="group" aria-label="Choose a book page"></div>
+    <div style="display:flex;gap:6px" id="wide"></div>
+    <div class="kinds" id="kinds" role="group" aria-label="Question type"></div>
+  </div>
+  <div class="in work">
+    <div class="niche">
+      <svg viewBox="0 0 600 480" preserveAspectRatio="none" aria-hidden="true">
+        <defs><path id="arch" d="M18 480V208C18 132 104 104 186 76 244 56 282 34 300 6 318 34 356 56 414 76 496 104 582 132 582 208V480Z"/><clipPath id="cut"><use href="#arch"/></clipPath></defs>
+        <use href="#arch" class="frame" transform="translate(300 480) scale(1.055 1.045) translate(-300 -480)"/>
+        <use href="#arch" class="rim" vector-effect="non-scaling-stroke" transform="translate(300 480) scale(1.03 1.024) translate(-300 -480)"/>
+        <use href="#arch" class="shade"/><g clip-path="url(#cut)"><use href="#arch" class="face" transform="translate(11 13)"/></g>
+      </svg>
+      <div id="board"></div>
+    </div>
+    <div class="side" id="side" aria-live="polite"></div>
+  </div>
+  <div class="frieze" id="frieze"><div class="track" id="track"></div></div>
+</div>
+
+<div id="allview" hidden>
+  <div class="in all">
+    <div class="top"><h2 id="tally"></h2><label class="find" for="q">Search in English or Arabic<input type="search" id="q" autocomplete="off"></label></div>
+    <div class="hold"><div class="mosaic" id="mosaic"></div></div>
+    <div id="list"></div>
+    <p id="none" hidden>No verb matches. Try another spelling, or clear the search.</p>
+  </div>
+  <section class="checks"><div class="in">
+    <h2>Forms to check with a teacher</h2>
+    <p>These are written on this page as the book prints them, but they look like misprints. The tense quiz leaves these forms out.</p>
+    <ul class="fixes" id="chk"></ul>
+    <p><b>To think or to count?</b> As printed, <span lang="ar" dir="rtl">حَسِبَ</span> means “to think, suppose”. “To count” is a different verb, <span lang="ar" dir="rtl">حَسَبَ</span>. Ask which one your class is learning.</p>
+  </div></section>
+</div>
+</main>
+<footer><div class="in">Verbs from the Alabraar Arabic book, pages 5 to 10. The past and present are “he” forms, and the command speaks to one male. Verbs you mark as learned are remembered only in this browser.</div></footer>
+
+<script>
+{
+const VERBS=/*verbs*/[
+{"id": 1, "pages": [5], "forms": ["كَتَبَ", "يَكْتُبُ", "اُكْتُبْ"], "en": "to write", "he": ["wrote", "writes", "write"]},
+{"id": 2, "pages": [5], "forms": ["شَرِبَ", "يَشْرَبُ", "اِشْرَبْ"], "en": "to drink", "he": ["drank", "drinks", "drink"]},
+{"id": 3, "pages": [5], "forms": ["جَلَسَ", "يَجْلِسُ", "اِجْلِسْ"], "en": "to sit", "he": ["sat", "sits", "sit"]},
+{"id": 4, "pages": [6], "forms": ["أَكَلَ", "يَأْكُلُ", "كُلْ"], "en": "to eat", "he": ["ate", "eats", "eat"]},
+{"id": 5, "pages": [6], "forms": ["حَفِظَ", "يَحْفَظُ", "اِحْفَظْ"], "en": "to memorise; to keep, protect", "he": ["memorised", "memorises", "memorise"]},
+{"id": 6, "pages": [6], "forms": ["بَكَى", "يَبْكِي", "اِبْكِ"], "en": "to cry, weep", "he": ["cried", "cries", "cry"]},
+{"id": 7, "pages": [6], "forms": ["حَرَسَ", "يَحْرُسُ", "اِحْرِسْ"], "en": "to guard", "he": ["guarded", "guards", "guard"], "expected": {"2": "اُحْرُسْ"}, "why": "The present is printed يَحْرُسُ, so the command takes dammas"},
+{"id": 8, "pages": [6], "forms": ["حَسِبَ", "يَحْسِبُ", "اَحْسِبْ"], "en": "to think, suppose", "he": ["thought", "thinks", "think"], "expected": {"2": "اِحْسِبْ"}, "why": "The opening alif takes a kasra"},
+{"id": 9, "pages": [6], "forms": ["حَلَفَ", "يَحْلِفِ", "اِحْلِفْ"], "en": "to swear (an oath)", "he": ["swore", "swears", "swear"], "expected": {"1": "يَحْلِفُ"}, "why": "The present ends in a damma"},
+{"id": 10, "pages": [6], "forms": ["حَلَقَ", "يَحْلِقِ", "اِحْلِقْ"], "en": "to shave", "he": ["shaved", "shaves", "shave"], "expected": {"1": "يَحْلِقُ"}, "why": "The present ends in a damma"},
+{"id": 11, "pages": [6], "forms": ["حَمِلَ", "يَحْمِلُ", "اِحْمِلْ"], "en": "to carry", "he": ["carried", "carries", "carry"], "expected": {"0": "حَمَلَ"}, "why": "\"To carry\" has a fatha on the mim"},
+{"id": 12, "pages": [6], "forms": ["ذَبَحَ", "يَذْبَحُ", "اِذْبَحْ"], "en": "to slaughter", "he": ["slaughtered", "slaughters", "slaughter"]},
+{"id": 13, "pages": [6], "forms": ["حَصَلَ", "يَحْصُلُ", "اَحْصُلْ"], "en": "to get, obtain (with عَلَى); to happen", "he": ["got", "gets", "get"], "expected": {"2": "اُحْصُلْ"}, "why": "The opening alif takes a damma"},
+{"id": 14, "pages": [7, 9], "forms": ["غَسَلَ", "يَغْسِلُ", "اِغْسِلْ"], "en": "to wash", "he": ["washed", "washes", "wash"]},
+{"id": 15, "pages": [7], "forms": ["فَكَّرَ", "يُفَكِّرُ", "فَكِّرْ"], "en": "to think, reflect", "he": ["thought", "thinks", "think"]},
+{"id": 16, "pages": [7], "forms": ["دَخَلَ", "يَدْخُلُ", "اُدْخُلْ"], "en": "to enter", "he": ["entered", "enters", "enter"]},
+{"id": 17, "pages": [7], "forms": ["دَرَسَ", "يَدْرُسُ", "اُدْرُسْ"], "en": "to study", "he": ["studied", "studies", "study"]},
+{"id": 18, "pages": [7], "forms": ["دَعَا", "يَدْعُ", "اُدْعُ"], "en": "to call, invite; to supplicate (make du'a)", "he": ["called", "calls", "call"], "expected": {"1": "يَدْعُو"}, "why": "The final waw is missing"},
+{"id": 19, "pages": [7], "forms": ["دَفَعَ", "يَدْفَعُ", "اِدْفَعْ"], "en": "to push; to pay", "he": ["pushed", "pushes", "push"]},
+{"id": 20, "pages": [7], "forms": ["ذَهَبَ", "يَذْهَبُ", "اِذْهَبْ"], "en": "to go", "he": ["went", "goes", "go"]},
+{"id": 21, "pages": [7], "forms": ["رَتَّبَ", "يُرَتِّبُ", "رَتِّبْ"], "en": "to arrange, tidy", "he": ["arranged", "arranges", "arrange"]},
+{"id": 22, "pages": [7], "forms": ["رَسَمَ", "يَرْسُمُ", "اُرْسُمْ"], "en": "to draw", "he": ["drew", "draws", "draw"]},
+{"id": 23, "pages": [7], "forms": ["رَقَصَ", "يَرْقُصُ", "اُرْقُصْ"], "en": "to dance", "he": ["danced", "dances", "dance"]},
+{"id": 24, "pages": [8], "forms": ["زَرَعَ", "يَزْرَعُ", "اِزْرَعْ"], "en": "to plant, sow", "he": ["planted", "plants", "plant"]},
+{"id": 25, "pages": [8], "forms": ["سَأَلَ", "يَسْأَلُ", "اِسْأَلْ"], "en": "to ask", "he": ["asked", "asks", "ask"]},
+{"id": 26, "pages": [8], "forms": ["سَاعَدَ", "يُسَاعِدُ", "سَاعِدْ"], "en": "to help", "he": ["helped", "helps", "help"]},
+{"id": 27, "pages": [8], "forms": ["سَافَرَ", "يُسَافِرُ", "سَافِرْ"], "en": "to travel", "he": ["travelled", "travels", "travel"]},
+{"id": 28, "pages": [8], "forms": ["سَقَطَ", "يَسْقُطُ", "اُسْقُطْ"], "en": "to fall", "he": ["fell", "falls", "fall"]},
+{"id": 29, "pages": [8], "forms": ["سَمَحَ", "يَسْمَحُ", "اِسْمَحْ"], "en": "to allow, permit", "he": ["allowed", "allows", "allow"]},
+{"id": 30, "pages": [8], "forms": ["سَمِعَ", "يَسْمَعُ", "اِسْمَعْ"], "en": "to hear, listen", "he": ["heard", "hears", "listen"]},
+{"id": 31, "pages": [8], "forms": ["شَارَكَ", "يُشَارِكُ", "شَارِكْ"], "en": "to take part, share", "he": ["took part", "takes part", "take part"]},
+{"id": 32, "pages": [8], "forms": ["شَرَحَ", "يَشْرَحُ", "اِشْرَحْ"], "en": "to explain", "he": ["explained", "explains", "explain"]},
+{"id": 33, "pages": [8], "forms": ["شَكَرَ", "يَشْكُرُ", "اُشْكُرْ"], "en": "to thank", "he": ["thanked", "thanks", "thank"]},
+{"id": 34, "pages": [9], "forms": ["صَلَّى", "يُصَلِّي", "صَلِّ"], "en": "to pray (perform salah)", "he": ["prayed", "prays", "pray"]},
+{"id": 35, "pages": [9], "forms": ["ضَحِكَ", "يَضْحَكُ", "اِضْحَكْ"], "en": "to laugh", "he": ["laughed", "laughs", "laugh"]},
+{"id": 36, "pages": [9], "forms": ["ضَرَبَ", "يَضْرِبُ", "اِضْرِبْ"], "en": "to hit, strike", "he": ["hit", "hits", "hit"]},
+{"id": 37, "pages": [9], "forms": ["طَلَبَ", "يَطْلُبُ", "اُطْلُبْ"], "en": "to request, ask for; to seek", "he": ["requested", "requests", "request"]},
+{"id": 38, "pages": [9], "forms": ["ظَهَرَ", "يَظْهَرُ", "اِظْهَرْ"], "en": "to appear", "he": ["appeared", "appears", "appear"]},
+{"id": 39, "pages": [9], "forms": ["عَرَفَ", "يَعْرِفُ", "اِعْرِفْ"], "en": "to know", "he": ["knew", "knows", "know"]},
+{"id": 40, "pages": [9], "forms": ["عَمِلَ", "يَعْمَلُ", "اِعْمَلُ"], "en": "to work; to do", "he": ["worked", "works", "work"], "expected": {"2": "اِعْمَلْ"}, "why": "The command ends in a sukun"},
+{"id": 42, "pages": [9], "forms": ["فَتَحَ", "يَفتَحُ", "اِفْتَحْ"], "en": "to open", "he": ["opened", "opens", "open"], "expected": {"1": "يَفْتَحُ"}, "why": "The sukun on the fa is missing"},
+{"id": 43, "pages": [9], "forms": ["قَالَ", "يَقُولُ", "قُلْ"], "en": "to say", "he": ["said", "says", "say"]},
+{"id": 44, "pages": [10], "forms": ["قَرَأَ", "يَقْرَأُ", "اِقْرَأْ"], "en": "to read, recite", "he": ["read", "reads", "read"]},
+{"id": 45, "pages": [10], "forms": ["قَسَمَ", "يَقْسِمُ", "اِقْسِمْ"], "en": "to divide", "he": ["divided", "divides", "divide"]},
+{"id": 46, "pages": [10], "forms": ["قَصَدَ", "يَقْصِدْ", "اِقْصِدْ"], "en": "to intend, mean; to head for", "he": ["intended", "intends", "intend"], "expected": {"1": "يَقْصِدُ"}, "why": "The present ends in a damma"},
+{"id": 47, "pages": [10], "forms": ["وَقَفَ", "يَقِفُ", "قِفْ"], "en": "to stand; to stop", "he": ["stood", "stands", "stand"]},
+{"id": 48, "pages": [10], "forms": ["لَبِسَ", "يَلْبَسُ", "اِلْبَسْ"], "en": "to wear, put on", "he": ["wore", "wears", "wear"]},
+{"id": 49, "pages": [10], "forms": ["طَلَعَ", "يَطْلَعُ", "اِطْلَعْ"], "en": "to rise, go up, come out", "he": ["rose", "rises", "rise"], "expected": {"1": "يَطْلُعُ", "2": "اُطْلُعْ"}, "why": "The usual forms for \"to rise\" have a damma on the lam. The book uses a fatha in both forms, so it may be deliberate; ask"},
+{"id": 50, "pages": [10], "forms": ["وَصَلَ", "يَصِلُ", "صِلْ"], "en": "to arrive; to connect", "he": ["arrived", "arrives", "arrive"]},
+{"id": 51, "pages": [10], "forms": ["وَضَعَ", "يَضَعُ", "ضَعْ"], "en": "to put, place", "he": ["put", "puts", "put"]},
+{"id": 52, "pages": [10], "forms": ["نَامَ", "يَنَامُ", "نَمْ"], "en": "to sleep", "he": ["slept", "sleeps", "sleep"]},
+{"id": 53, "pages": [10], "forms": ["نَسِيَ", "يَنْسَى", "اِنْسَ"], "en": "to forget", "he": ["forgot", "forgets", "forget"]}
+]/*end*/;
+/* Pairs whose English meanings overlap: never offered against each other. */
+const ALIKE=[[8,15],[25,37],[49,38],[34,18],[5,7],[31,45],[48,51]];
+const TENSE=['Past','Present','Command'],KEY='arabic-verbs-guide';
+const PAGES=[5,6,7,8,9,10],GLAZE={5:'#1f4b99',6:'#0f7079',7:'#8a2f6b',8:'#27703f',9:'#9c570c',10:'#4a429f'};
+const KINDS={mean:'Meaning',verb:'Find the verb',tense:'Tense'},ASK={mean:'What does it mean?',verb:'Which verb is it?',tense:'Which tense is it?'};
+const $=i=>document.getElementById(i),by=id=>VERBS.find(v=>v.id===id);
+const fold=s=>s.toLowerCase().normalize('NFC').replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/['’]/g,'').trim();
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const clash=(a,b)=>a===b||ALIKE.some(p=>p.includes(a)&&p.includes(b));
+const choices=id=>{const out=[id];for(const v of shuffle(VERBS))if(out.length<4&&!out.some(o=>clash(o,v.id)))out.push(v.id);return shuffle(out)};
+/* The letter added to build a form: ya in the present, a plain alif in many commands. */
+const added=(v,k)=>k===1&&v.forms[1][0]==='ي'?2:k===2&&v.forms[2][0]==='ا'?2:0;
+
+let saved={};try{saved=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
+let learned=new Set((Array.isArray(saved.learned)?saved.learned:[]).filter(id=>by(id)));
+const inPage=p=>VERBS.filter(v=>v.pages.includes(+p));
+const known=a=>a.filter(v=>learned.has(v.id)).length;
+let S={view:'study',scope:['all','todo',...PAGES.map(String)].includes(saved.scope)?saved.scope:String(PAGES.find(p=>known(inPage(p))<inPage(p).length)||5),kind:'mean',q:'',id:saved.id||1,form:0,hide:!!saved.hide,open:false,quiz:null},fresh=0;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({learned:[...learned],hide:S.hide,scope:S.scope,id:S.id}))}catch{}};
+const mark=(id,on)=>{on?learned.add(id):learned.delete(id);save()};
+const pool=()=>S.scope==='all'?VERBS:S.scope==='todo'?VERBS.filter(v=>!learned.has(v.id)||v.id===fresh):inPage(S.scope);
+
+const CHECK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>',CROSS='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>';
+const ARROW=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d<0?'M15 4l-8 8 8 8':'M9 4l8 8-8 8'}"/></svg>`;
+const ar=t=>`<span lang="ar" dir="rtl">${t}</span>`;
+/* Zero-width joiners keep the letters connected across the coloured part. */
+const word=(v,k,hint=true)=>{const f=v.forms[k],n=hint?added(v,k):0,j=n&&f[0]==='ي'?'\u200D':'';return `<span lang="ar" dir="rtl" class="${v.expected?.[k]?'bad':''}">${n?`<b>${f.slice(0,n)}${j}</b>${j}${f.slice(n)}`:f}</span>`};
+const he=(v,k)=>k===2?v.he[2][0].toUpperCase()+v.he[2].slice(1)+'!':`He ${v.he[k]}`;
+const forms=v=>`<div class="forms" dir="rtl">${TENSE.map((t,k)=>`<button data-k="${k}" aria-pressed="${k===S.form}"><small>${t}</small>${word(v,k)}</button>`).join('')}</div>`;
+const board=(v,k,tabs,hint=true)=>{$('board').innerHTML=`<p class="big">${word(v,k,hint)}</p>${tabs?forms(v):''}`;document.querySelectorAll('.forms button').forEach(b=>b.onclick=()=>{S.form=+b.dataset.k;S.view==='study'?study():board(v,S.form,true);document.querySelector(`.forms [data-k="${S.form}"]`).focus({preventScroll:true})})};
+const say=t=>$('board').innerHTML=`<p class="big say">${t}</p>`;
+const cheer=()=>$('board').innerHTML=`<p class="big">${ar('أَحْسَنْتَ')}</p>`;
+const warn=v=>v.expected?`<p class="note">Check with a teacher: the book prints ${Object.keys(v.expected).map(k=>`${ar(v.forms[k])}, expected ${ar(v.expected[k])}`).join(' and ')}.</p>`:'';
+const hint=(v,k)=>k===0?'The past is the form you learn first. The others are built from it.':k===1?`${ar('يـ')} at the start means “he” does it.`:added(v,2)?`An ${ar('ا')} is added at the start of this command.`:'This command has no added letter at the start.';
+
+function frieze(cells,now){
+  const el=$('frieze'),W=el.clientWidth,n=cells.length;$('track').innerHTML='<span class="tile"></span>';const c=$('track').firstChild.offsetWidth;
+  const pad=Math.max(1,Math.ceil((W-n*c)/2/c)+1),deco='<span class="tile" aria-hidden="true"><s></s></span>'.repeat(pad),fits=n*c<=W;
+  $('track').innerHTML=deco+cells.join('')+deco;el.classList.toggle('scrolls',!fits);
+  const real=$('track').scrollWidth,t=$('track').children[pad+Math.max(0,now)];
+  el.scrollLeft=fits?(real-W)/2:t.offsetLeft-$('track').offsetLeft-W/2+t.offsetWidth/2;
+}
+function study(){
+  const p=pool();
+  if(!p.length){cheer();$('side').innerHTML='<h2>You know every verb</h2><p class="hint">Pick a book page to go through it again, or try a quiz.</p>';frieze([],0);return}
+  let i=p.findIndex(v=>v.id===S.id);if(i<0){i=Math.max(0,p.findIndex(v=>!learned.has(v.id)));S.id=p[i].id}
+  const v=p[i],show=!S.hide||S.open,got=learned.has(v.id),pg=PAGES.includes(+S.scope),full=pg&&known(p)===p.length,after=PAGES[PAGES.indexOf(+S.scope)+1];
+  save();board(v,S.form,true);
+  $('side').innerHTML=(show?`<h2>${v.en}</h2><p class="he">${he(v,S.form)}</p><p class="hint">${hint(v,S.form)}</p>${warn(v)}`:'<h2>What does it mean?</h2><p class="hint">Say it aloud first, then check.</p>')
+   +(full&&fresh===v.id?`<p class="note"><b>Page ${S.scope} complete.</b> You know all ${p.length} verbs on it.</p>`:'')
+   +`<div class="acts"><button class="btn sq" id="prev" aria-label="Previous verb">${ARROW(-1)}</button>
+     ${show?`<button class="btn${got?'':' go'}" id="got" aria-pressed="${got}">${got?CHECK+'Learned':'I know this verb'}</button>`:'<button class="btn go" id="reveal">Show meaning</button>'}
+     <button class="btn${got&&show?' go':''}" id="next">${full&&fresh===v.id&&after?`Page ${after}`:'Next'}${ARROW(1)}</button></div>
+   <label class="switch"><input type="checkbox" id="hide"${S.hide?' checked':''}>Hide meanings to test myself</label>`;
+  const go=d=>{if(d>0&&full&&fresh===v.id&&after){S.scope=String(after);S.id=0}else S.id=p[(i+d+p.length)%p.length].id;fresh=0;S.open=false;S.form=0;draw();$(d<0?'prev':'next')?.focus({preventScroll:true})};
+  $('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
+  if($('reveal'))$('reveal').onclick=()=>{S.open=true;study();$('got').focus({preventScroll:true})};
+  if($('got'))$('got').onclick=()=>{fresh=got?0:v.id;mark(v.id,!got);draw();$(got?'got':'next')?.focus({preventScroll:true})};
+  $('hide').onchange=e=>{S.hide=e.target.checked;S.open=false;save();study();$('hide').focus({preventScroll:true})};
+  frieze(p.map(x=>`<button class="tile${x.id===v.id?' now':learned.has(x.id)?' done':''}${x.id===fresh?' fresh':''}" data-id="${x.id}" aria-label="${x.forms[0]}${learned.has(x.id)?', learned':''}"${x.id===v.id?' aria-current="true"':''}><s></s><em lang="ar">${x.forms[0]}</em>${learned.has(x.id)?`<span class="tick">${CHECK}</span>`:''}</button>`),i);
+}
+$('track').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.id=+b.dataset.id;fresh=0;S.open=false;S.form=0;draw()});
+
+function newQuiz(ids){
+  const src=ids?ids.map(by):pool(),qs=[];
+  for(const v of shuffle(src).slice(0,10)){
+    if(S.kind==='tense'){const ok=[0,1,2].filter(k=>!v.expected?.[k]);qs.push({id:v.id,form:shuffle(ok)[0]})}
+    else qs.push({id:v.id,opts:choices(v.id)});
+  }
+  S.quiz={qs,at:0,picked:null,marks:[],missed:[]};
+}
+function quiz(){
+  if(!S.quiz)newQuiz();
+  const Q=S.quiz,x=Q.qs[Q.at],n=Q.qs.length,right=Q.marks.filter(Boolean).length;
+  if(!n){cheer();$('side').innerHTML='<h2>Nothing left to quiz</h2><p class="hint">You know every verb. Choose “All” to be tested on them again.</p>';frieze([],0);return}
+  frieze(Q.qs.map((_,i)=>{const m=Q.marks[i];return `<span class="tile${m===undefined?(i===Q.at?' now':''):m?' done':' miss'}${i===Q.at&&m!==undefined?' fresh':''}" role="img" aria-label="Question ${i+1}${m===undefined?'':m?', right':', wrong'}"><s></s><em class="n">${m===undefined?i+1:`<span class="tick" style="position:static;transform:none;width:26px;height:26px">${(m?CHECK:CROSS).replace('<svg','<svg style="width:26px;height:26px"')}</span>`}</em></span>`}),Math.min(Q.at,n-1));
+  if(!x){
+    Q.missed.length?say(`${right} of ${n} right`):cheer();
+    $('side').innerHTML=`<h2>${Q.missed.length?(Q.missed.length===1?'One verb':Q.missed.length+' verbs')+' to go over':`All ${n} right`}</h2>${Q.missed.length?`<ul class="missed">${Q.missed.map(id=>`<li><span>${by(id).en}</span>${ar(by(id).forms[0])}</li>`).join('')}</ul>`:''}
+      <div class="acts">${Q.missed.length?'<button class="btn go" id="again">Practise these</button>':''}<button class="btn${Q.missed.length?'':' go'}" id="fresh">New quiz</button></div>`;
+    if($('again'))$('again').onclick=()=>{newQuiz(Q.missed);quiz();focusOpt()};
+    $('fresh').onclick=()=>{newQuiz();quiz();focusOpt()};return;
+  }
+  const v=by(x.id),done=Q.picked!==null,T=S.kind==='tense',ans=T?x.form:v.id,opts=T?[0,1,2]:x.opts;
+  if(done)board(v,S.form,true);else if(S.kind==='verb')say(v.en);else board(v,T?x.form:0,false,false);
+  const label=o=>T?`<span>${TENSE[o]}</span>`:S.kind==='verb'?ar(by(o).forms[0]):`<span>${by(o).en}</span>`;
+  $('side').innerHTML=`<h2>${done?(Q.picked===ans?'Correct':'Not quite'):ASK[S.kind]}</h2>${done?`<p class="he">${T?`${TENSE[ans]} of “${v.en}”`:`${ar(v.forms[0])} means “${v.en}”`}</p>`:''}
+    <div class="opts">${opts.map((o,i)=>`<button data-o="${o}"${done?' disabled':''} class="${done?(o===ans?'right':o===Q.picked?'wrong':'dim'):''}"><i>${i+1}</i>${label(o)}${done&&o===ans?'<small>Right answer</small>':done&&o===Q.picked?'<small>Your answer</small>':''}</button>`).join('')}</div>
+    ${done?`${warn(v)}<div class="acts"><button class="btn go" id="on">${Q.at+1<n?'Next question':'See result'}${ARROW(1)}</button></div>`:''}`;
+  document.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{Q.picked=+b.dataset.o;const ok=Q.picked===ans;Q.marks[Q.at]=ok;if(!ok)Q.missed.push(v.id);S.form=T?x.form:0;quiz();$('on').focus({preventScroll:true})});
+  if(done)$('on').onclick=()=>{Q.at++;Q.picked=null;quiz();focusOpt()};
+}
+const focusOpt=()=>(document.querySelector('.opts button')||$('again')||$('fresh'))?.focus({preventScroll:true});
+
+const found=()=>{const q=fold(S.q);return VERBS.filter(v=>!q||fold([...v.forms,...Object.values(v.expected||{}),v.en,...v.he].join(' ')).includes(q))};
+function all(){
+  const r=found(),hit=new Set(r.map(v=>v.id));
+  $('tally').textContent=learned.size===VERBS.length?`You know all ${VERBS.length} verbs`:learned.size?`You know ${learned.size} of ${VERBS.length} verbs`:`${VERBS.length} verbs to learn`;
+  $('mosaic').innerHTML=VERBS.map(v=>`<button class="tile${learned.has(v.id)?' done':''}${hit.has(v.id)?'':' off'}" style="--t:${GLAZE[v.pages[0]]}" data-id="${v.id}" title="${v.en}" aria-label="${v.forms[0]}, ${v.en}${learned.has(v.id)?', learned':''}"><s></s><em lang="ar">${v.forms[0]}</em></button>`).join('')+(innerWidth>600&&innerWidth<=1000?'<span class="tile" style="--t:#7d8aa8" aria-hidden="true"><s></s></span>'.repeat(4):'');
+  $('none').hidden=!!r.length;document.querySelector('.hold').classList.toggle('busy',!!S.q.trim());
+  $('list').innerHTML=PAGES.map(p=>{const a=r.filter(v=>v.pages[0]===p);return a.length?`<section class="lesson" style="--t:${GLAZE[p]}"><h3>Book page ${p}<span>${known(inPage(p))} of ${inPage(p).length} learned</span></h3><table dir="rtl"><thead><tr><th>Past</th><th>Present</th><th>Command</th><th class="en">Meaning</th><th>Learned</th></tr></thead><tbody>${a.map(v=>`<tr>${v.forms.map((f,k)=>{const c=v.expected?.[k]?'bad':'';return `<td lang="ar">${k?`<span class="${c}">${f}</span>`:`<button class="word ${c}" data-id="${v.id}" aria-label="Study ${f}">${f}</button>`}</td>`}).join('')}<td class="en">${v.en}${v.pages[1]?` <small>(also on page ${v.pages[1]})</small>`:''}</td><td class="lt"><label><input type="checkbox" data-id="${v.id}"${learned.has(v.id)?' checked':''}><span>Learned<b hidden>: ${v.en}</b></span></label></td></tr>`).join('')}</tbody></table></section>`:''}).join('');
+}
+const openVerb=id=>{S.id=id;S.scope=String(by(id).pages[0]);S.quiz=null;S.open=true;S.form=0;fresh=0;location.hash='study';route()};
+$('mosaic').addEventListener('click',e=>{const b=e.target.closest('button');if(b)openVerb(+b.dataset.id)});
+$('list').addEventListener('click',e=>{const b=e.target.closest('button.word');if(b)openVerb(+b.dataset.id)});
+$('list').addEventListener('change',e=>{const id=+e.target.dataset.id;mark(id,e.target.checked);all();document.querySelector(`#list input[data-id="${id}"]`)?.focus({preventScroll:true})});
+$('q').addEventListener('input',e=>{S.q=e.target.value;all()});
+$('chk').innerHTML=VERBS.filter(v=>v.expected).map(v=>`<li><b>${v.en}</b><div><span><small>Printed</small>${Object.keys(v.expected).map(k=>ar(v.forms[k])).join(' ')}</span><span><small>Expected</small>${Object.values(v.expected).map(ar).join(' ')}</span></div><p>${v.why}.</p></li>`).join('');
+addEventListener('claude:export',e=>e.detail.setRows('#list',found().map(v=>({Past:v.forms[0],Present:v.forms[1],Command:v.forms[2],Meaning:v.en,'Book page':v.pages.join(', '),Expected:Object.values(v.expected||{}).join('، '),Learned:learned.has(v.id)?'Yes':'No'}))));
+
+function picker(){
+  $('pages').innerHTML='<span>Book page</span>'+PAGES.map(p=>`<button data-s="${p}" aria-pressed="${S.scope===String(p)}" aria-label="Book page ${p}, ${known(inPage(p))} of ${inPage(p).length} learned">${p}</button>`).join('');
+  $('wide').innerHTML=[['all','All'],['todo','Not learned']].map(([s,t])=>`<button class="pill" data-s="${s}" aria-pressed="${S.scope===s}">${t}</button>`).join('');
+  $('kinds').hidden=S.view!=='quiz';
+  $('kinds').innerHTML=Object.entries(KINDS).map(([k,t])=>`<button class="pill" data-kind="${k}" aria-pressed="${S.kind===k}">${t}</button>`).join('');
+}
+document.querySelector('.pick').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const {s,kind}=b.dataset;
+  if(s){S.scope=s;if(s!=='all')S.id=0;S.open=false;S.form=0;fresh=0}else S.kind=kind;
+  S.quiz=null;save();draw();document.querySelector(s?`.pick [data-s="${s}"]`:`.pick [data-kind="${kind}"]`).focus({preventScroll:true});
+});
+addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey||e.target.id==='q')return;
+  if(S.view==='study'&&/^Arrow(Left|Right)$/.test(e.key)){const b=$(e.key==='ArrowLeft'?'prev':'next');if(b){e.preventDefault();b.click()}}
+  if(S.view==='quiz'&&/^[1-4]$/.test(e.key))document.querySelectorAll('.opts button:not(:disabled)')[e.key-1]?.click();
+});
+function draw(){
+  const L=S.view==='list-all';
+  document.documentElement.style.setProperty('--g',L?GLAZE[5]:GLAZE[S.scope]||GLAZE[5]);
+  $('desk').hidden=L;$('desk').classList.toggle('quizzing',S.view==='quiz');$('allview').hidden=!L;
+  document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+S.view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  if(L)return all();
+  picker();S.view==='quiz'?quiz():study();
+}
+const VIEWS=['study','quiz','list-all'];
+function route(){const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'study';if(v===S.view)return;S.view=v;S.form=0;fresh=0;draw();scrollTo(0,0)}
+function start(d){
+  if(d?.S?.quiz&&!d.S.quiz.marks)delete d.S.quiz;
+  if(d?.S)S={...S,...d.S};
+  $('q').value=S.q;const h=location.hash.slice(1);if(VIEWS.includes(h))S.view=h;
+  addEventListener('hashchange',route);draw();
+  let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;draw()}});
+}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S}));
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+</body>
+</html>
