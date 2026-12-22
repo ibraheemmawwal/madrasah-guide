@@ -141,7 +141,7 @@ footer{padding-block:24px;font-size:14px;color:var(--soft)}footer a{color:inheri
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 22px}.three div{padding:14px 18px;border-radius:14px;background:var(--tint)}.three dt{font-size:14px;color:var(--soft)}.three dd{margin:0;font-weight:700}.three [lang=ar],.why [lang=ar],#show .m [lang=ar],.steps [lang=ar],dd [lang=ar]{font-size:1.4em;line-height:1.2}
 .add{padding:14px 18px;border-radius:14px;border:1px solid var(--line);max-width:none!important;margin:8px 0 0!important}.add b{margin-right:8px;padding:2px 10px;border-radius:99px;background:var(--ink);color:var(--plaster);font-size:13px}.add a{color:inherit}
 .var{margin-top:30px}.var p{margin:0}.vh{font-size:24px}.var+.exh{margin-top:14px}
-.big{font-size:1.4em;line-height:1.3;font-weight:700;margin-inline-start:6px}.steps.four{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}.steps a{color:inherit;font-weight:700}
+.big{font-size:1.4em;line-height:1.3;font-weight:700;margin-inline-start:6px}.steps.four{grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr))}.steps a{color:inherit;font-weight:700}
 .diff th a{color:inherit}.diff th{width:34%}.diff th small,.diff td small{display:block;font-weight:400;font-size:14px;color:var(--soft)}.diff th [lang=ar]{display:block;font-size:22px;line-height:1.5;text-align:left;font-weight:500}.diff td .bar{display:flex;margin:6px 0}
 .hear{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:2px 14px;border-radius:12px;background:var(--t);color:#fff}.hear .ico{width:16px;height:16px;flex:none;display:grid;fill:currentColor}.hear [lang=ar]{font-size:24px!important;line-height:1.7}.hear.on{background:var(--sun);color:var(--sun-ink)}
 .opts em{display:block;font-style:normal;font-weight:400;font-size:14px}.quiz .q.long{font-size:clamp(30px,4.4vw,46px)}.quiz .q.longer{font-size:clamp(25px,3.4vw,36px)}#show .q.longer{margin-top:70px}
@@ -197,16 +197,17 @@ footer{padding-block:24px;font-size:14px;color:var(--soft)}footer a{color:inheri
 <section class="alt" id="look"><div class="in">
   <h2>What to look for</h2>
   <p style="max-width:70ch;margin:0">Find the letter of madd first. Then look for its cause (sabab). There are only two causes: a hamzah or a sukūn.</p>
-  <ol class="steps four"><li><b>1. Is there a letter of madd?</b><span>Look for <span lang="ar" dir="rtl">ا</span> after a fatḥah, <span lang="ar" dir="rtl">و</span> after a ḍammah or <span lang="ar" dir="rtl">ي</span> after a kasrah. In some words it is a small letter above or beside the line.</span></li>
-    <li><b>2. Is there a hamzah?</b><span>After it, in the same word: <a href="#muttasil">muttaṣil</a>. At the start of the next word: <a href="#munfasil">munfaṣil</a>. Before it: <a href="#badal">badal</a>.</span></li>
-    <li><b>3. Is there a sukūn or a shaddah?</b><span>Always there, in the same word: <a href="#kalimi">lāzim</a>, six counts. There only because you stop: <a href="#arid">ʻāriḍ</a>.</span></li>
-    <li><b>4. Neither of them?</b><span>It is <a href="#natural">natural</a>, two counts. Then check the special cases: <a href="#iwad">ʻiwaḍ</a>, <a href="#silah">ṣilah</a> and <a href="#tamkin">tamkīn</a>.</span></li></ol>
+  <ol class="steps four"><li><b>1. Is there a letter of madd?</b><span>Look for <span lang="ar" dir="rtl">ا</span> after a fatḥah, <span lang="ar" dir="rtl">و</span> after a ḍammah or <span lang="ar" dir="rtl">ي</span> after a kasrah. It may be a small letter. If <span lang="ar" dir="rtl">و</span> or <span lang="ar" dir="rtl">ي</span> is silent after a fatḥah, it is <a href="#lin">līn</a>, and you stretch it only when you stop.</span></li>
+    <li><b>2. Is a sukūn or shaddah always after it?</b><span>In the same word, joining or stopping: <a href="#kalimi">lāzim</a>, six counts. This is the strongest, so check it first.</span></li>
+    <li><b>3. Is there a hamzah after it?</b><span>In the same word: <a href="#muttasil">muttaṣil</a>. At the start of the next word: <a href="#munfasil">munfaṣil</a>.</span></li>
+    <li><b>4. Are you stopping on the next letter?</b><span>The letter becomes silent, so it is <a href="#arid">ʻāriḍ</a>.</span></li>
+    <li><b>5. None of these?</b><span>If a hamzah is just before it, it is <a href="#badal">badal</a>. If not, it is <a href="#natural">natural</a>. Both are two counts. <a href="#iwad">ʻIwaḍ</a>, <a href="#silah">ṣilah</a> and <a href="#tamkin">tamkīn</a> are special cases.</span></li></ol>
   <h2 style="margin-top:44px">What iʻrāb tells you about madd</h2>
   <div class="case" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))">
-    <div><span lang="ar" dir="rtl">حَكِيمًا</span><span><b>Accusative with tanween</b>. Stop on it and you have madd al-ʻiwaḍ. Tanween with ḍammah or kasrah does not do this.</span></div>
+    <div><span lang="ar" dir="rtl">حَكِيمًا</span><span><b>Tanween with fatḥah</b>. It usually shows accusative. Stop on it and you have madd al-ʻiwaḍ. Tanween with ḍammah or kasrah does not do this.</span></div>
     <div><span lang="ar" dir="rtl">خَٰلِدُونَ</span><span><b>The madd letter is the sign</b>. The wāw shows nominative. In <span lang="ar" dir="rtl">ٱلضَّآلِّينَ</span> the yāʼ shows genitive.</span></div>
     <div><span lang="ar" dir="rtl">قُوٓا۟</span><span><b>The madd letter is a pronoun</b>. This wāw means “you all”. It is the subject of the verb.</span></div>
-    <div><span lang="ar" dir="rtl">إِنَّهُۥ</span><span><b>Hāʼ of the pronoun</b>. Ṣilah happens only on this hāʼ. It is never part of the word’s root.</span></div>
+    <div><span lang="ar" dir="rtl">إِنَّهُۥ</span><span><b>Hāʼ of the pronoun</b>. Ṣilah happens on this hāʼ, not on a hāʼ that belongs to the word’s root.</span></div>
     <div><span lang="ar" dir="rtl">ءَآللَّهُ</span><span><b>Hamzah of the question</b>. Madd al-farq shows that the sentence asks and does not tell.</span></div>
     <div><span lang="ar" dir="rtl">الٓمٓ</span><span><b>Separate letters</b>. They open some surahs. Most say they have no place in the iʻrāb.</span></div>
   </div>
@@ -216,7 +217,7 @@ footer{padding-block:24px;font-size:14px;color:var(--soft)}footer a{color:inheri
   <h2>All the kinds in one table</h2>
   <p style="max-width:70ch;margin:0">The order and names are the book’s. Tap a word to hear it, or a name to go to its section.</p>
   <table class="diff"><thead><tr><th>Kind</th><th>What causes it</th><th>Counts</th><th>Hear it</th></tr></thead><tbody id="table"></tbody></table>
-  <p class="src" style="margin-top:14px">An asterisk marks a length that the book does not give in its section on that kind. Those are added from <a href="https://turath.io/book/22869?page=226">Hidāyat al-Qārī</a> by al-Marṣafī.</p>
+  <p class="src" style="margin-top:14px">An asterisk marks a length that the book does not give in its section on that kind. They are added from Hidāyat al-Qārī by al-Marṣafī: pages <a href="https://turath.io/book/22869?page=294">294</a> (badal), <a href="https://turath.io/book/22869?page=291">291</a> (līn), <a href="https://turath.io/book/22869?page=301">301</a> (farq) and <a href="https://turath.io/book/22869?page=234">234</a> (natural madd, which tamkīn follows).</p>
 </div></section>
 
 <div id="rules"></div>
@@ -236,7 +237,7 @@ footer{padding-block:24px;font-size:14px;color:var(--soft)}footer a{color:inheri
 <section class="quiz" id="quiz"><div class="in"><h2>Which madd is it?</h2><p style="margin:0">Judge only the coloured letters. Every question takes the word as the reciter reads it.</p><div class="open"><div><div class="box" id="ask"></div><div class="dots" id="dots" aria-hidden="true"></div></div><div id="answer" aria-live="polite"></div></div></div></section>
 </main>
 <footer><div class="in">
-  <p>The main source is <a href="https://archive.org/details/20211029_20211029_1751">Hidāyat al-Mustafīd fī Aḥkām al-Tajwīd</a> by Muḥammad al-Maḥmūd, known as Abū Rīmah, pages 15 to 23. The names, order and definitions are the book’s, and the translations are ours. The book’s third example of long ṣilah is left out because its wording is not in the Qurʼan. Everything marked “Added” comes from al-Marṣafī, <a href="https://turath.io/book/22869?page=226">Hidāyat al-Qārī</a>. Verse lines are from Tuḥfat al-Aṭfāl by Sulaymān al-Jamzūrī unless another poem is named. This lesson follows the reading of Ḥafṣ from ʻĀṣim, by the way of al-Shāṭibiyyah. Recitation: Sheikh Maḥmūd Khalīl al-Ḥuṣarī. Where more than one length is allowed, he reads one of them. Verse text and word timings: <a href="https://quran.com">Quran.com</a>. Iʻrāb follows <a href="https://tafsir.app/iraab-daas/110/2">al-Daʻʻās, Iʻrāb al-Qurʼān</a>, and <a href="https://tafsir.app/iraab-aldarweesh/110/3">al-Darwīsh</a> where al-Daʻʻās says little, with endings checked against the <a href="https://corpus.quran.com">Quranic Arabic Corpus</a>. A page can teach the rule, but learn the lengths themselves from a teacher who can hear you.</p>
+  <p>The main source is <a href="https://archive.org/details/20211029_20211029_1751">Hidāyat al-Mustafīd fī Aḥkām al-Tajwīd</a> by Muḥammad al-Maḥmūd, known as Abū Rīmah, pages 15 to 23. The names, order and definitions are the book’s, and the translations are ours. The book’s third example of long ṣilah is left out because its wording is not in the Qurʼan. Everything marked “Added” comes from al-Marṣafī, <a href="https://turath.io/book/22869?page=226">Hidāyat al-Qārī</a>. Its page numbers here are those of the online copy, not a printed one. Verse lines are from Tuḥfat al-Aṭfāl by Sulaymān al-Jamzūrī unless another poem is named. This lesson follows the reading of Ḥafṣ from ʻĀṣim, by the way of al-Shāṭibiyyah. Recitation: Sheikh Maḥmūd Khalīl al-Ḥuṣarī. Where more than one length is allowed, he reads one of them. Verse text and word timings: <a href="https://quran.com">Quran.com</a>. Iʻrāb follows <a href="https://tafsir.app/iraab-daas/110/2">al-Daʻʻās, Iʻrāb al-Qurʼān</a>, and <a href="https://tafsir.app/iraab-aldarweesh/110/3">al-Darwīsh</a> where al-Daʻʻās says little, with endings checked against the <a href="https://corpus.quran.com">Quranic Arabic Corpus</a>. A page can teach the rule, but learn the lengths themselves from a teacher who can hear you.</p>
 </div></footer>
 <audio id="player" preload="none"></audio>
 
@@ -247,11 +248,11 @@ const EX=/*examples*/[
 {"a":"madd/89_24_1","r":"natural","q":["","يَقُولُ","يَـٰلَيْتَنِى"],"h":[4,5],"say":"yaqūlu","m":"he will say","why":"Wāw sākinah after a ḍammah, with no hamzah or sukūn after it","s":"Al-Fajr 89:24","w":["يَقُولُ"],"i":[["فعل مضارع مرفوع، وفاعله مستتر","present verb, indicative; hidden subject"]],"b":16},
 {"a":"madd/36_26_1","r":"natural","q":["","قِيلَ","ٱدْخُلِ ٱلْجَنَّةَ"],"h":[2,3],"say":"qīla","m":"it was said","why":"Yāʼ sākinah after a kasrah, with no hamzah or sukūn after it","s":"Ya-Sin 36:26","w":["قِيلَ"],"i":[["فعل ماضٍ مبني للمجهول","past verb, passive"]],"b":16},
 {"a":"madd/110_1_2","r":"muttasil","q":["إِذَا","جَآءَ","نَصْرُ ٱللَّهِ وَٱلْفَتْحُ"],"h":[2,4],"say":"jāʼa","m":"(when) there comes","why":"Alif, then a hamzah in the same word","s":"An-Nasr 110:1","w":["جَآءَ"],"i":[["فعل ماضٍ، وفاعله «نصر»","past verb; its subject is “help”"]],"b":17},
-{"a":"madd/2_49_7","r":"muttasil","q":["ءَالِ فِرْعَوْنَ يَسُومُونَكُمْ","سُوٓءَ","ٱلْعَذَابِ"],"h":[2,4],"say":"sūʼa","m":"the worst of","why":"Wāw, then a hamzah in the same word","s":"Al-Baqarah 2:49","w":["سُوٓءَ"],"i":[["مفعول به ثانٍ منصوب، وهو مضاف","second object, accusative, and first part of an iḍāfah"]],"b":17},
+{"a":"madd/2_49_7","r":"muttasil","q":["ءَالِ فِرْعَوْنَ يَسُومُونَكُمْ","سُوٓءَ","ٱلْعَذَابِ"],"h":[2,4],"say":"sūʼa","m":"the worst (punishment)","why":"Wāw, then a hamzah in the same word","s":"Al-Baqarah 2:49","w":["سُوٓءَ"],"i":[["مفعول به ثانٍ منصوب، وهو مضاف","second object, accusative, and first part of an iḍāfah"]],"b":17},
 {"a":"madd/78_39_5","r":"muttasil","q":["فَمَن","شَآءَ","ٱتَّخَذَ"],"h":[2,4],"say":"shāʼa","m":"wills","why":"Alif, then a hamzah in the same word","s":"An-Naba 78:39","w":["شَآءَ"],"i":[["فعل ماضٍ في محل جزم فعل الشرط، وفاعله مستتر","past verb in the place of a jussive, as the condition; hidden subject"]],"b":17},
 {"a":"madd/11_77_5","r":"muttasil","q":["وَلَمَّا جَآءَتْ رُسُلُنَا لُوطࣰا","سِىٓءَ","بِهِمْ"],"h":[2,4],"say":"sīʼa","m":"he was distressed","why":"Yāʼ, then a hamzah in the same word","s":"Hud 11:77","w":["سِىٓءَ"],"i":[["فعل ماضٍ مبني للمجهول، ونائب الفاعل مستتر، والجملة جواب «لمَّا»","past verb, passive; its deputy subject is hidden; the sentence answers “when”"]],"b":17},
-{"a":"madd/2_21_1","r":"munfasil","q":["","يَـٰٓأَيُّهَا ٱلنَّاسُ",""],"h":[0,5],"say":"yā ayyuhan-nāsu","m":"O mankind","why":"The alif of يا ends one word, and the hamzah starts the next","s":"Al-Baqarah 2:21","w":["يَـٰٓأَيُّهَا","ٱلنَّاسُ"],"i":[["«يا» حرف نداء، و«أيُّ» منادى مبني على الضم في محل نصب، و«ها» للتنبيه","yā calls; ayyu is the one called, fixed on ḍammah in the place of an accusative; hā draws attention"],["بدل من «أي» مرفوع على اللفظ","stands in place of ayyu (badal), nominative like its form"]],"b":17},
-{"a":"madd/66_6_4","r":"munfasil","q":["","قُوٓا۟ أَنفُسَكُمْ",""],"h":[2,6],"say":"qū anfusakum","m":"protect yourselves","why":"The wāw ends one word, and the hamzah starts the next","s":"At-Tahrim 66:6","w":["قُوٓا۟","أَنفُسَكُمْ"],"i":[["فعل أمر مبني على حذف النون، والواو فاعل","command verb, its noon dropped; the wāw is the subject"],["مفعول به منصوب، و«كم» مضاف إليه","object, accusative; kum is second in the iḍāfah"]],"b":17},
+{"a":"madd/2_21_1","r":"munfasil","q":["","يَـٰٓأَيُّهَا ٱلنَّاسُ",""],"h":[2,5],"say":"yā ayyuhan-nāsu","m":"O mankind","why":"The alif of يا ends one word, and the hamzah starts the next","s":"Al-Baqarah 2:21","w":["يَـٰٓأَيُّهَا","ٱلنَّاسُ"],"i":[["«يا» حرف نداء، و«أيُّ» منادى مبني على الضم في محل نصب، و«ها» للتنبيه","yā calls; ayyu is the one called, fixed on ḍammah in the place of an accusative; hā draws attention"],["بدل من «أي» مرفوع على اللفظ","stands in place of ayyu (badal), nominative like its form"]],"b":17},
+{"a":"madd/66_6_4","r":"munfasil","q":["","قُوٓا۟ أَنفُسَكُمْ",""],"h":[2,4],"say":"qū anfusakum","m":"protect yourselves","why":"The wāw ends one word, and the hamzah starts the next","s":"At-Tahrim 66:6","w":["قُوٓا۟","أَنفُسَكُمْ"],"i":[["فعل أمر مبني على حذف النون، والواو فاعل","command verb, its noon dropped; the wāw is the subject"],["مفعول به منصوب، و«كم» مضاف إليه","object, accusative; kum is second in the iḍāfah"]],"b":17},
 {"a":"madd/108_1_1","r":"munfasil","q":["","إِنَّآ أَعْطَيْنَـٰكَ","ٱلْكَوْثَرَ"],"h":[5,7],"say":"innā aʻṭaynāka","m":"truly We have given you","why":"The alif ends one word, and the hamzah starts the next","s":"Al-Kawthar 108:1","w":["إِنَّآ","أَعْطَيْنَـٰكَ"],"i":[["«إنَّ» حرف ناسخ، و«نا» اسمها","inna gives emphasis; nā (We) is its ism"],["فعل ماضٍ، و«نا» فاعل، والكاف مفعول به أول، والجملة خبر «إنَّ»","past verb; nā (We) is the subject; kāf (you) is the first object; the sentence is the predicate of inna"]]},
 {"a":"madd/95_4_4","r":"munfasil","q":["لَقَدْ خَلَقْنَا ٱلْإِنسَـٰنَ","فِىٓ أَحْسَنِ","تَقْوِيمٍ"],"h":[2,4],"say":"fī aḥsani","m":"in the best","why":"The yāʼ ends one word, and the hamzah starts the next","s":"At-Tin 95:4","w":["فِىٓ","أَحْسَنِ"],"i":[["حرف جر","preposition"],["اسم مجرور بـ«في»، وهو مضاف","noun after fī, genitive, and first part of an iḍāfah"]]},
 {"a":"madd/8_13_13","r":"arid","q":["فَإِنَّ ٱللَّهَ شَدِيدُ","ٱلْعِقَابِ",""],"h":[7,8],"say":"al-ʻiqāb","m":"punishment","why":"Alif, then a letter you make silent by stopping","s":"Al-Anfal 8:13","w":["ٱلْعِقَابِ"],"i":[["مضاف إليه مجرور","second part of an iḍāfah, genitive"]],"b":18},
@@ -269,11 +270,11 @@ const EX=/*examples*/[
 {"a":"madd/69_1_1","r":"kalimi","q":["","ٱلْحَآقَّةُ",""],"h":[5,7],"say":"al-ḥāqqah","m":"the Sure Reality","why":"Alif, then a qāf with a shaddah in the same word","s":"Al-Haqqah 69:1","w":["ٱلْحَآقَّةُ"],"i":[["مبتدأ مرفوع، وخبره «ما الحاقة»","subject, nominative; its predicate is the next verse, “what is the Sure Reality?”"]]},
 {"a":"madd/10_51_7","r":"kalimilight","q":["","ءَآلْـَٔـٰنَ","وَقَدْ كُنتُم بِهِۦ تَسْتَعْجِلُونَ"],"h":[0,4],"say":"āl-āna","m":"now?","why":"Alif, then a lām with a plain sukūn in the same word","s":"Yunus 10:51","w":["ءَآلْـَٔـٰنَ"],"i":[["الهمزة للاستفهام، و«الآن» ظرف زمان","hamzah asks a question; al-āna is an adverb of time"]],"b":19},
 {"a":"madd/10_91_1","r":"kalimilight","q":["","ءَآلْـَٔـٰنَ","وَقَدْ عَصَيْتَ"],"h":[0,4],"say":"āl-āna","m":"now?","why":"Alif, then a lām with a plain sukūn in the same word","s":"Yunus 10:91","w":["ءَآلْـَٔـٰنَ"],"i":[["الهمزة للاستفهام، و«الآن» ظرف زمان متعلق بفعل محذوف","hamzah asks a question; al-āna is an adverb of time, linked to a hidden verb"]],"b":19},
-{"a":"madd/2_1_1","r":"harfi","q":["","الٓمٓ",""],"h":[1,5],"say":"alif lāām-mīīm","m":"Alif Lām Mīm","why":"Lām takes six counts, and its last letter merges into mīm. Mīm then takes six","s":"Al-Baqarah 2:1","w":["الٓمٓ"],"i":[["حروف مقطَّعة لا محل لها من الإعراب، أو خبر لمبتدأ محذوف","separate letters with no place in the iʻrāb; some make them the predicate of a hidden subject, “this is…”"]],"v":"heavy","b":19},
+{"a":"madd/2_1_1","r":"harfi","q":["","الٓمٓ",""],"h":[1,3],"say":"alif lāām-mīīm","m":"Alif Lām Mīm","why":"Lām takes six counts, and its last letter merges into mīm. Mīm then takes six","s":"Al-Baqarah 2:1","w":["الٓمٓ"],"i":[["حروف مقطَّعة لا محل لها من الإعراب، أو خبر لمبتدأ محذوف","separate letters with no place in the iʻrāb; some make them the predicate of a hidden subject, “this is…”"]],"v":"heavy","b":19},
 {"a":"madd/38_1_1","r":"harfi","q":["","صٓ","وَٱلْقُرْءَانِ ذِى ٱلذِّكْرِ"],"h":[0,2],"say":"ṣāād","m":"Ṣād","why":"The name ṣād has an alif, then a silent dāl","s":"Sad 38:1","w":["صٓ"],"i":[["حرف لا محل له من الإعراب","a letter with no place in the iʻrāb"]],"v":"light","b":19},
 {"a":"madd/68_1_1","r":"harfi","q":["","نٓ","وَٱلْقَلَمِ وَمَا يَسْطُرُونَ"],"h":[0,2],"say":"nūūn","m":"Nūn","why":"The name nūn has a wāw, then a silent noon","s":"Al-Qalam 68:1","w":["نٓ"],"i":[["حرف لا محل له من الإعراب","a letter with no place in the iʻrāb"]],"v":"light","b":19},
 {"a":"madd/50_1_1","r":"harfi","q":["","قٓ","وَٱلْقُرْءَانِ ٱلْمَجِيدِ"],"h":[0,2],"say":"qāāf","m":"Qāf","why":"The name qāf has an alif, then a silent fāʼ","s":"Qaf 50:1","w":["قٓ"],"i":[["حرف لا محل له من الإعراب","a letter with no place in the iʻrāb"]],"v":"light","b":19},
-{"a":"madd/19_1_1","r":"harfi","q":["","كٓهيعٓصٓ",""],"h":[0,8],"say":"kāāf hā yā ʻayn ṣāād","m":"Kāf Hā Yā ʻAyn Ṣād","why":"Kāf and ṣād take six counts. ʻAyn takes six or four. Hā and yā take only two","s":"Maryam 19:1","w":["كٓهيعٓصٓ"],"i":[["حروف مقطَّعة لا محل لها من الإعراب","separate letters with no place in the iʻrāb"]],"v":"light"},
+{"a":"madd/19_1_1","r":"harfi","q":["","كٓهيعٓصٓ",""],"h":[4,6],"say":"kāāf hā yā ʻayn ṣāād","m":"Kāf Hā Yā ʻAyn Ṣād","why":"The name ʻayn has a yāʼ of līn, then a silent noon. Around it, kāf and ṣād take six counts, and hā and yā take two","s":"Maryam 19:1","w":["كٓهيعٓصٓ"],"i":[["حروف مقطَّعة لا محل لها من الإعراب","separate letters with no place in the iʻrāb"]],"v":"ayn","b":20},
 {"a":"madd/40_1_1","r":"harfitwo","q":["","حمٓ",""],"h":[0,1],"say":"ḥā mīīm","m":"Ḥā Mīm","why":"The name ḥā has two letters: two counts. The mīm after it takes six","s":"Ghafir 40:1","w":["حمٓ"],"i":[["حروف مقطَّعة لا محل لها من الإعراب","separate letters with no place in the iʻrāb"]],"b":20},
 {"a":"madd/36_1_1","r":"harfitwo","q":["","يسٓ",""],"h":[0,1],"say":"yā sīīn","m":"Yā Sīn","why":"The name yā has two letters: two counts. The sīn after it takes six","s":"Ya-Sin 36:1","w":["يسٓ"],"i":[["حروف مقطَّعة لا محل لها من الإعراب","separate letters with no place in the iʻrāb"]],"b":21},
 {"a":"madd/20_1_1","r":"harfitwo","q":["","طه",""],"h":[0,2],"say":"ṭā hā","m":"Ṭā Hā","why":"Both names have two letters, so each takes two counts","s":"Taha 20:1","w":["طه"],"i":[["حروف مقطَّعة لا محل لها من الإعراب","separate letters with no place in the iʻrāb"]],"b":21},
@@ -289,7 +290,7 @@ const EX=/*examples*/[
 {"a":"madd/2_255_37","r":"silah","q":["وَلَا يُحِيطُونَ بِشَىْءࣲ مِّنْ","عِلْمِهِۦٓ إِلَّا","بِمَا شَآءَ"],"h":[6,10],"say":"ʻilmihī illā","m":"His knowledge except","why":"The mīm before hāʼ has a vowel, and a hamzah starts the next word","s":"Al-Baqarah 2:255","w":["عِلْمِهِۦٓ","إِلَّا"],"i":[["اسم مجرور بـ«مِن»، والهاء مضاف إليه","noun after min, genitive; hāʼ is second in the iḍāfah"],["أداة حصر","particle that limits: “only”"]],"v":"long","b":22},
 {"a":"madd/2_144_26","r":"silah","q":["لَيَعْلَمُونَ","أَنَّهُ ٱلْحَقُّ","مِن رَّبِّهِمْ"],"h":[5,7],"say":"annahul-ḥaqqu","m":"that it is the truth","why":"Joined to a silent lām, so there is no madd","s":"Al-Baqarah 2:144","w":["أَنَّهُ","ٱلْحَقُّ"],"i":[["«أنَّ» حرف ناسخ، والهاء اسمها","anna gives emphasis; hāʼ (it) is its ism"],["خبر «أنَّ» مرفوع","predicate of anna, nominative"]],"v":"none","b":22},
 {"a":"madd/16_52_6","r":"silah","q":["","وَلَهُ ٱلدِّينُ","وَاصِبًا"],"h":[4,6],"say":"wa-lahud-dīnu","m":"and to Him belongs the religion","why":"Joined to a letter with a shaddah, so there is no madd","s":"An-Nahl 16:52","w":["وَلَهُ","ٱلدِّينُ"],"i":[["الواو حرف عطف، وجار ومجرور خبر مقدَّم","wāw joins; preposition with its pronoun, the predicate placed first"],["مبتدأ مؤخَّر مرفوع","subject placed last, nominative"]],"v":"none","b":22},
-{"a":"madd/27_28_4","r":"silah","q":["ٱذْهَب بِّكِتَـٰبِى هَـٰذَا","فَأَلْقِهْ إِلَيْهِمْ",""],"h":[8,10],"say":"fa-alqih ilayhim","m":"and deliver it to them","why":"Ḥafṣ reads this hāʼ silent, so there is no madd","s":"An-Naml 27:28","w":["فَأَلْقِهْ","إِلَيْهِمْ"],"i":[["الفاء حرف عطف، وفعل أمر فاعله مستتر، والهاء مفعول به","fāʼ joins; command verb with a hidden subject; hāʼ (it) is the object"],["جار ومجرور متعلقان بالفعل","preposition with its pronoun, linked to the verb"]],"v":"none","b":22},
+{"a":"madd/27_28_4","r":"silah","q":["ٱذْهَب بِّكِتَـٰبِى هَـٰذَا","فَأَلْقِهْ إِلَيْهِمْ",""],"h":[8,10],"say":"fa-ʼalqih ʼilayhim","m":"and deliver it to them","why":"Ḥafṣ reads this hāʼ silent, so there is no madd","s":"An-Naml 27:28","w":["فَأَلْقِهْ","إِلَيْهِمْ"],"i":[["الفاء حرف عطف، وفعل أمر فاعله مستتر، والهاء مفعول به","fāʼ joins; command verb with a hidden subject; hāʼ (it) is the object"],["جار ومجرور متعلقان بالفعل","preposition with its pronoun, linked to the verb"]],"v":"none","b":22},
 {"a":"madd/7_111_2","r":"silah","q":["قَالُوٓا۟","أَرْجِهْ وَأَخَاهُ","وَأَرْسِلْ فِى ٱلْمَدَآئِنِ حَـٰشِرِينَ"],"h":[6,8],"say":"arjih wa-akhāh","m":"put him off, and his brother","why":"Ḥafṣ reads this hāʼ silent. The hāʼ of أَخَاهُ has a silent alif before it, so it has no madd either","s":"Al-A'raf 7:111","w":["أَرْجِهْ","وَأَخَاهُ"],"i":[["فعل أمر فاعله مستتر، والهاء مفعول به","command verb with a hidden subject; hāʼ (him) is the object"],["الواو حرف عطف، ومعطوف على الهاء منصوب بالألف لأنه من الأسماء الخمسة، والهاء مضاف إليه","wāw joins it to “him”, accusative, shown by the alif because it is one of the five nouns; hāʼ is second in the iḍāfah"]],"v":"none","b":22},
 {"a":"madd/6_143_10","r":"farq","q":["قُلْ","ءَآلذَّكَرَيْنِ","حَرَّمَ أَمِ ٱلْأُنثَيَيْنِ"],"h":[0,4],"say":"ādh-dhakarayni","m":"is it the two males…?","why":"The hamzah of the question meets the alif of “al”","s":"Al-An'am 6:143","w":["ءَآلذَّكَرَيْنِ"],"i":[["الهمزة للاستفهام، ومفعول به مقدَّم منصوب بالياء لأنه مثنى","hamzah asks a question; object placed first, accusative, shown by the yāʼ because it is a dual"]],"b":22},
 {"a":"madd/6_144_8","r":"farq","q":["قُلْ","ءَآلذَّكَرَيْنِ","حَرَّمَ أَمِ ٱلْأُنثَيَيْنِ"],"h":[0,4],"say":"ādh-dhakarayni","m":"is it the two males…?","why":"The hamzah of the question meets the alif of “al”","s":"Al-An'am 6:144","w":["ءَآلذَّكَرَيْنِ"],"i":[["الهمزة للاستفهام، ومفعول به مقدَّم منصوب بالياء لأنه مثنى","hamzah asks a question; object placed first, accusative, shown by the yāʼ because it is a dual"]],"b":22},
@@ -310,23 +311,23 @@ const RULES={
   care:'The book says that making it shorter than one alif is ḥarām. If you shorten the alif of قَالَ, you lose a letter of the Qurʼan. Do not stretch it to three or four counts either.',
   mark:'The madd letter has no maddah sign ( ٓ ) above it. A small alif, wāw or yāʼ counts as a full letter of madd.',
   poem:[['وَالمَدُّ أَصْلِيٌّ وَفَرْعِيٌّ لَهُ','وَسَمِّ أَوَّلًا طَبِيعِيًّا وَهُوْ'],['مَا لَا تَوَقُّفٌ لَهُ عَلَى سَبَبْ','وَلَا بِدُونِهِ الحُرُوفُ تُجْتَلَبْ'],'Madd is original or branch. Call the first natural. It does not depend on a cause, and the letters cannot be produced without it.']},
- muttasil:{g:'hamz',s:'Muttaṣil',n:'Joined madd',tl:'al-madd al-wājib al-muttaṣil',a:'المَدُّ الوَاجِبُ المُتَّصِلُ',c:[4,5],len:'5 counts (4 is also read)',p:17,
+ muttasil:{g:'hamz',s:'Muttaṣil',n:'Joined madd',tl:'al-madd al-wājib al-muttaṣil',a:'المَدُّ الوَاجِبُ المُتَّصِلُ',c:[4,5],len:'4 or 5 counts',p:17,
   def:'هُوَ أَنْ يَكُونَ المَدُّ وَالهَمْزَةُ فِي كَلِمَةٍ وَاحِدَةٍ، وَقَدْرُ مَدِّهِ خَمْسُ حَرَكَاتٍ.',tr:'It is when the madd and the hamzah are in one word. Its length is five counts.',
   cause:'A hamzah after the madd letter',where:'Both in the same word',
   say:'Stretch the madd letter for the full length, then say the hamzah clearly.',
   name:'Wājib means required: every reader makes it longer than natural madd. Muttaṣil means joined, because the hamzah is joined to the madd letter in one word.',
   care:'Do not swallow the hamzah at the end, especially when you stop on a word like جَآءَ.',
   mark:'A maddah sign is above the madd letter, and a hamzah follows it.',
-  add:`For Ḥafṣ by the way of al-Shāṭibiyyah, four counts and five are both read, and four is better known (${HQ(240)}).`,
-  poem:[['فَوَاجِبٌ إِنْ جَاءَ هَمْزٌ بَعْدَ مَدّْ','فِي كِلْمَةٍ وَذَا بِمُتَّصِلٍ يُعَدّْ'],'It is required when a hamzah comes after a madd in one word, and this is counted as joined.']},
- munfasil:{g:'hamz',s:'Munfaṣil',n:'Separated madd',tl:'al-madd al-jāʼiz al-munfaṣil',a:'المَدُّ الجَائِزُ المُنْفَصِلُ',c:[2,4,5],len:'2, 4 or 5 counts, by speed',p:17,
+  add:`The book says five. For Ḥafṣ by the way of al-Shāṭibiyyah, four and five are both read, and four is better known. When you stop on a hamzah at the end of a word, as in جَآءَ, six counts are also allowed (${HQ(241)}).`,
+  poem:[['فَوَاجِبٌ إِنْ جَاءَ هَمْزٌ بَعْدَ مَدْ','فِي كِلْمَةٍ وَذَا بِمُتَّصِلٍ يُعَدْ'],'It is required when a hamzah comes after a madd in one word, and this is counted as joined.']},
+ munfasil:{g:'hamz',s:'Munfaṣil',n:'Separated madd',tl:'al-madd al-jāʼiz al-munfaṣil',a:'المَدُّ الجَائِزُ المُنْفَصِلُ',c:[4,5],len:'4 or 5 counts',p:17,
   def:'هُوَ مَا كَانَ حَرْفُ المَدِّ فِي كَلِمَةٍ وَالهَمْزَةُ فِي كَلِمَةٍ أُخْرَى.',tr:'It is when the letter of madd is in one word and the hamzah is in another word.',
   cause:'A hamzah after the madd letter',where:'The madd letter ends one word, and the hamzah starts the next',
   say:'The book gives the length by speed: two counts in quick reading (ḥadr), four in medium reading (tadwīr) and five in slow reading (tartīl).',
   name:'Jāʼiz means allowed: it may be long or short. Munfaṣil means separated, because the hamzah is in the next word.',
-  care:'If you stop on the first word, the cause is gone and it becomes natural madd, two counts. يَا أَيُّهَا and هَا أَنْتُمْ are written as one word, but they are two words, so they are munfaṣil.',
+  care:'If you stop on the first word, the hamzah is gone and it becomes natural madd, two counts. يَا أَيُّهَا and هَا أَنْتُمْ are each two words written as one. They are munfaṣil too, but you cannot stop between their two words, so their madd always stays.',
   mark:'A maddah sign is above the last letter of the word, and the next word starts with a hamzah.',
-  add:`By the way of al-Shāṭibiyyah, Ḥafṣ reads it with four or five counts (${HQ(244)}). Two counts comes from another way, Ṭayyibat al-Nashr, which has its own conditions (${HQ(246)}). Ask your teacher before you use two.`,
+  add:`This lesson follows al-Shāṭibiyyah, where Ḥafṣ reads it with four or five counts, and four is better known (${HQ(244)}). The two counts that the book allows in quick reading come from another way, Ṭayyibat al-Nashr, which has its own conditions (${HQ(246)}). Do not use two unless your teacher has taught you that way.`,
   poem:[['وَجَائِزٌ مَدٌّ وَقَصْرٌ إِنْ فُصِلْ','كُلٌّ بِكِلْمَةٍ وَهَذَا المُنْفَصِلْ'],'Long and short are both allowed when each is in its own word, and this is the separated madd.']},
  arid:{g:'sukun',s:'ʻĀriḍ lil-sukūn',n:'Madd before a stop',tl:'al-madd al-ʻāriḍ lil-sukūn',a:'المَدُّ العَارِضُ لِلسُّكُونِ',c:[2,4,6],len:'6, 4 or 2 counts',p:'17 and 18',
   def:'هُوَ الوَقْفُ عَلَى آخِرِ الكَلِمَةِ، وَكَانَ قَبْلَ الحَرْفِ المَوْقُوفِ عَلَيْهِ أَحَدُ حُرُوفِ المَدِّ الطَّبِيعِيِّ.',tr:'It is stopping at the end of a word when one of the letters of natural madd comes before the letter you stop on.',
@@ -343,7 +344,7 @@ const RULES={
   name:'Badal means substitute. The madd letter stands in place of a second hamzah. The book gives the origin of آدَم as أَأْدَم, and of إِيمَان as إِأْمَان.',
   care:'Do not stretch it like muttaṣil. The hamzah comes before the madd here, not after it.',
   mark:'Look for ءَا, or for a hamzah followed by و or ي. There is no maddah sign.',
-  add:`The book does not give its length here. It is two counts for every reader except Warsh, by one way from him (${HQ(294)}).`,
+  add:`The book does not give its length here. It is two counts for every reader except Warsh, by one way from him (${HQ(294)}). In the line below, some copies have عَنِ المَدِّ in place of عَلَى المَدِّ.`,
   poem:[['أَوْ قُدِّمَ الهَمْزُ عَلَى المَدِّ وَذَا','بَدَلْ كَآمَنُوا وَإِيمَانًا خُذَا'],'Or the hamzah is placed before the madd, and this is badal, as in āmanū and īmānan.']},
  iwad:{g:'other',s:'ʻIwaḍ',n:'Madd in place of tanween',tl:'al-madd al-ʻiwaḍ',a:'المَدُّ العِوَضُ',c:[2],len:'2 counts',p:18,
   def:'هُوَ الوَقْفُ عَلَى التَّنْوِينِ المَنْصُوبِ فِي آخِرِ الكَلِمَةِ، وَقَدْرُ مَدِّهِ حَرَكَتَانِ.',tr:'It is stopping on an accusative tanween at the end of a word. Its length is two counts.',
@@ -351,7 +352,8 @@ const RULES={
   say:'Drop the noon sound of the tanween and say an alif for two counts: ḥakīman becomes ḥakīmā.',
   name:'ʻIwaḍ means something given in exchange. The alif is given in exchange for the tanween.',
   care:'If you carry on reading, there is no madd: say the tanween. It does not happen with tāʼ marbūṭah: رَحْمَةً becomes raḥmah when you stop.',
-  mark:'Two fatḥahs at the end of the word, usually with an alif.'},
+  mark:'Two fatḥahs at the end of the word, usually with an alif.',
+  add:`Words like هُدًى also stop on an alif of two counts, whatever their case is. In دُعَآءً the length is the same, but al-Marṣafī counts it as like badal (${HQ(231)}).`},
  kalimi:{g:'sukun',s:'Lāzim muthaqqal kalimī',n:'Required madd in a word, heavy',tl:'al-madd al-lāzim al-muthaqqal al-kalimī',a:'المَدُّ اللَّازِمُ المُثَقَّلُ الكَلِمِيُّ',c:[6],len:'6 counts',p:'18 and 19',
   def:'هُوَ أَنْ يَكُونَ بَعْدَ حَرْفِ المَدِّ حَرْفٌ مُشَدَّدٌ فِي كَلِمَةٍ وَاحِدَةٍ.',tr:'It is when a letter with a shaddah comes after the letter of madd in one word.',
   cause:'A shaddah after the madd letter',where:'Both in the same word',
@@ -367,7 +369,7 @@ const RULES={
   name:'Mukhaffaf means light, because the letter after the madd has a sukūn and no shaddah.',
   care:'The word آلْآنَ is the only example, twice in Sūrat Yūnus. Only its first alif is lāzim. The alif after the lām is two counts.',
   mark:'A maddah sign above the first alif, then a lām with a sukūn.',
-  add:`There is a second correct way here: soften the second hamzah (tas-hīl) with no madd (${HQ(254)}). Learn that sound from a teacher.`},
+  add:`There is a second correct way here: soften the second hamzah (tas-hīl), and then the first madd is not there at all. The alif after the lām keeps its two counts (${HQ(257)}). Learn that sound from a teacher.`},
  harfi:{g:'sukun',s:'Lāzim ḥarfī',n:'Required madd in a letter name',tl:'al-madd al-lāzim al-ḥarfī al-mushbaʻ',a:'المَدُّ اللَّازِمُ الحَرْفِيُّ المُشْبَعُ',c:[6],len:'6 counts',p:'19 and 20',
   def:'هُوَ أَنْ يُوجَدَ حَرْفٌ فِي فَوَاتِحِ السُّوَرِ هِجَاؤُهُ ثَلَاثَةُ أَحْرُفٍ، أَوْسَطُهَا حَرْفُ مَدٍّ، وَالثَّالِثُ سَاكِنٌ.',tr:'It is when one of the letters that open the surahs has a name of three letters: the middle one is a letter of madd and the third is silent.',
   cause:'A sukūn at the end of the letter’s name',where:'The separate letters that open some surahs',
@@ -376,8 +378,8 @@ const RULES={
   care:'Eight letters have it, joined in the words نَقَصَ عَسَلُكُمْ: noon, qāf, ṣād, ʻayn, sīn, lām, kāf and mīm. ʻAyn, in Maryam and al-Shūrā, may be six or four counts because its middle is a letter of līn. Six is better known.',
   mark:'A maddah sign above the letter itself.',
   add:`At the start of Āl ʻImrān, if you join الٓمٓ to the name of Allah, the mīm takes a fatḥah and may be read with six or two counts (${HQ(299)}).`,
-  poem:[['يَجْمَعُهَا حُرُوفُ كَمْ عَسَلْ نَقَصْ','وَعَيْنُ ذُو وَجْهَيْنِ وَالطُّولُ أَخَصّْ'],'The letters of “kam ʻasal naqaṣ” gather them. ʻAyn has two ways, and the long one is preferred.'],
-  vars:[['heavy','Heavy: muthaqqal','The lām of الٓمٓ ends in a silent mīm, which merges into the next mīm.'],['light','Light: mukhaffaf','The end of the name does not merge into what follows.']]},
+  poem:[['يَجْمَعُهَا حُرُوفُ كَمْ عَسَلْ نَقَصْ','وَعَيْنُ ذُو وَجْهَيْنِ وَالطُّولُ أَخَصْ'],'The letters of “kam ʻasal naqaṣ” gather them. ʻAyn has two ways, and the long one is preferred.'],
+  vars:[['heavy','Heavy: muthaqqal','The lām of الٓمٓ ends in a silent mīm, which merges into the next mīm.'],['light','Light: mukhaffaf','The end of the name does not merge into what follows.'],['ayn','ʻAyn: six counts or four','The middle of the name ʻayn is a yāʼ of līn, not a full letter of madd. That is why it has two lengths.']]},
  harfitwo:{g:'other',s:'Mukhaffaf ḥarfī',n:'Two-letter names',tl:'al-madd al-lāzim al-mukhaffaf al-ḥarfī',a:'المَدُّ اللَّازِمُ المُخَفَّفُ الحَرْفِيُّ',c:[2],len:'2 counts',p:'20 and 21',
   def:'هُوَ مَا كَانَ الحَرْفُ فِيهِ عَلَى حَرْفَيْنِ.',tr:'It is when the letter’s name is made of two letters.',
   cause:'None: nothing comes after the alif in the name',where:'The separate letters that open some surahs',
@@ -396,25 +398,25 @@ const RULES={
   mark:'A sukūn sign on و or ي, with a fatḥah before it. No maddah sign is printed.',
   add:`The book names the two letters but gives no length. When you stop, two, four and six counts are all allowed (${HQ(291)}).`,
   poem:[['وَاللِّينُ مِنْهَا اليَا وَوَاوٌ سُكِّنَا','إِنِ انْفِتَاحٌ قَبْلَ كُلٍّ أُعْلِنَا'],'From them, yāʼ and wāw are letters of līn when they are silent and a fatḥah is heard before each.']},
- silah:{g:'other',s:'Ṣilah',n:'Madd of the pronoun hāʼ',tl:'madd al-ṣilah',a:'مَدُّ الصِّلَةِ',c:[2,4,5],len:'Short: 2 counts. Long: 5 or 2',p:'21 and 22',
+ silah:{g:'other',s:'Ṣilah',n:'Madd of the pronoun hāʼ',tl:'madd al-ṣilah',a:'مَدُّ الصِّلَةِ',c:[2,5],len:'Short: 2 counts. Long: 4 or 5',p:'21 and 22',
   def:'هُوَ حَرْفُ مَدٍّ زَائِدٌ مُقَدَّرٌ بَعْدَ هَاءِ الضَّمِيرِ.',tr:'It is an extra letter of madd, understood but not written in full, after the hāʼ of the pronoun.',
   cause:'The pronoun hāʼ, “him” or “it”, between two letters with vowels',where:'The end of a word, when you join it to the next',
   say:'A hāʼ with a ḍammah sounds as if a wāw follows it: lahū. A hāʼ with a kasrah sounds as if a yāʼ follows it: bihī.',
   name:'Ṣilah means joining. The book says this name was chosen out of good manners, because nothing in the Qurʼan is extra and nothing is missing.',
   care:'If you stop on the hāʼ, it becomes silent and there is no madd.',
   mark:'A small wāw (ۥ) or a small yāʼ (ۦ) after the hāʼ. For the long kind it also has a maddah sign.',
-  add:`Long ṣilah follows the rule of munfaṣil. By the way of al-Shāṭibiyyah, Ḥafṣ reads it with four or five counts (${HQ(244)}). In يَرْضَهُ لَكُمْ (39:7) Ḥafṣ gives the hāʼ a ḍammah with no madd (${HQ(320)}).`,
+  add:`Long ṣilah follows the rule of munfaṣil, so by the way of al-Shāṭibiyyah it is four or five counts, not two (${HQ(321)}). The hāʼ of هَٰذِهِۦ is not a pronoun, but it follows the same rule (${HQ(321)}). In يَرْضَهُ لَكُمْ (39:7) Ḥafṣ gives the hāʼ a ḍammah with no madd (${HQ(320)}).`,
   vars:[['short','Short ṣilah: ṣilah qaṣīrah','The letter before hāʼ has a vowel, and no hamzah follows. Two counts. The one exception is فِيهِۦ مُهَانًا (25:69): the letter before hāʼ is silent, but Ḥafṣ still reads two counts.'],
-   ['long','Long ṣilah: ṣilah ṭawīlah','The next word starts with a hamzah that is always said (hamzat al-qaṭʻ). The book allows five counts or two, like munfaṣil.'],
+   ['long','Long ṣilah: ṣilah ṭawīlah','The next word starts with a hamzah that is always said (hamzat al-qaṭʻ). It is read like munfaṣil: four or five counts. The book gives five, and also allows two as in quick reading.'],
    ['none','No ṣilah','There is no madd when the letter before hāʼ is silent, when the hāʼ is joined to a silent letter after it, or when the hāʼ itself is silent.']]},
- farq:{g:'sukun',s:'Farq',n:'Madd that tells apart',tl:'madd al-farq',a:'مَدُّ الفَرْقِ',c:[6],len:'6 counts',star:1,p:'22 and 23',
+ farq:{g:'sukun',s:'Farq',n:'Madd that tells apart',tl:'madd al-farq',a:'مَدُّ الفَرْقِ',c:[6],len:'6 counts',star:1,p:'22 and 23',pn:'The book gives no definition. This is its reason for the name',
   def:'يَفْرُقُ بَيْنَ الِاسْتِفْهَامِ وَالخَبَرِ، لِأَنَّهُ لَوْلَا المَدُّ لَتُوُهِّمَ أَنَّهُ خَبَرٌ لَا اسْتِفْهَامٌ.',tr:'It separates a question from a statement. Without the madd, a listener would think it is a statement and not a question.',
   cause:'The hamzah of a question before “al”, then a shaddah',where:'Only four places in the Qurʼan',
   say:'Say the hamzah, stretch the alif for six counts, then press into the doubled letter.',
   name:'Farq means telling apart. The hamzah here asks a question.',
   care:'The four places are: آلذَّكَرَيْنِ twice in al-Anʻām (6:143 and 6:144), آللَّهُ أَذِنَ in Yūnus (10:59) and آللَّهُ خَيْرٌ in al-Naml (27:59).',
   mark:'A hamzah, then an alif with a maddah sign, then a letter with a shaddah.',
-  add:`The book does not give its length here. It is six counts, like lāzim. A second correct way is to soften the second hamzah (tas-hīl) with no madd (${HQ(254)}).`},
+  add:`The book does not give its length here. It is six counts. Al-Marṣafī counts it as lāzim (${HQ(301)}). A second correct way is to soften the second hamzah (tas-hīl) with no madd (${HQ(257)}).`},
  tamkin:{g:'other',s:'Tamkīn',n:'Madd of firmness',tl:'madd al-tamkīn',a:'مَدُّ التَّمْكِينِ',c:[2],len:'2 counts',star:1,p:23,
   def:'هُوَ كُلُّ يَاءَيْنِ أَحَدُهُمَا سَاكِنٌ مَكْسُورٌ مَا قَبْلَهَا مُشَدَّدًا.',tr:'It is any two yāʼs, one of them silent, when the one before it has a shaddah and a kasrah.',
   cause:'None: it keeps two yāʼs apart',where:'A yāʼ with a shaddah and a kasrah, then a yāʼ sākinah',
@@ -422,9 +424,9 @@ const RULES={
   name:'Tamkīn means making firm. The book says the shaddah makes it firm, and that is why it has this name.',
   care:'Do not let the second yāʼ disappear. Say ḥuyyītum, not ḥuyyitum.',
   mark:'A yāʼ with a shaddah and a kasrah, then another yāʼ. In ٱلنَّبِيِّـۧنَ the second yāʼ is small.',
-  add:'The book does not give its length here. The second yāʼ is a letter of madd with no hamzah or sukūn after it, so it takes the two counts of natural madd.'}};
-const VAR={short:{n:'Short ṣilah',tl:'ṣilah qaṣīrah',a:'صِلَةٌ قَصِيرَةٌ',c:[2],len:'2 counts'},long:{n:'Long ṣilah',tl:'ṣilah ṭawīlah',a:'صِلَةٌ طَوِيلَةٌ',c:[2,4,5],len:'5 counts or 2 (4 is also read)'},none:{n:'No ṣilah',tl:'bilā ṣilah',a:'بِلَا صِلَةٍ',c:[0],len:'No madd'},
- heavy:{n:'Letter name, heavy',tl:'lāzim ḥarfī muthaqqal',a:'لَازِمٌ حَرْفِيٌّ مُثَقَّلٌ',c:[6],len:'6 counts'},light:{n:'Letter name, light',tl:'lāzim ḥarfī mukhaffaf',a:'لَازِمٌ حَرْفِيٌّ مُخَفَّفٌ',c:[6],len:'6 counts'}};
+  add:`The book does not give its length here. The second yāʼ is a letter of madd with no hamzah or sukūn after it, so it takes the two counts of natural madd (${HQ(234)}).`}};
+const VAR={short:{n:'Short ṣilah',tl:'ṣilah qaṣīrah',a:'صِلَةٌ قَصِيرَةٌ',c:[2],len:'2 counts'},long:{n:'Long ṣilah',tl:'ṣilah ṭawīlah',a:'صِلَةٌ طَوِيلَةٌ',c:[4,5],len:'4 or 5 counts'},none:{n:'No ṣilah',tl:'bilā ṣilah',a:'بِلَا صِلَةٍ',c:[0],len:'No madd'},
+ heavy:{n:'Letter name, heavy',tl:'lāzim ḥarfī muthaqqal',a:'لَازِمٌ حَرْفِيٌّ مُثَقَّلٌ',c:[6],len:'6 counts'},light:{n:'Letter name, light',tl:'lāzim ḥarfī mukhaffaf',a:'لَازِمٌ حَرْفِيٌّ مُخَفَّفٌ',c:[6],len:'6 counts'},ayn:{n:'Letter name, ʻayn',tl:'lāzim ḥarfī mukhaffaf',a:'لَازِمٌ حَرْفِيٌّ مُخَفَّفٌ',c:[4,6],len:'6 or 4 counts'}};
 const KEYS=Object.keys(RULES),type=x=>x.v?VAR[x.v]:RULES[x.r],tone=k=>`--t:var(--${RULES[k].g})`;
 const $=i=>document.getElementById(i);
 /* Arabic inside English sentences */
@@ -439,11 +441,11 @@ const P=$('player');let now=null,queue=[];
 const paint=()=>document.querySelectorAll('[data-a]').forEach(b=>{const on=b.dataset.a===now;(b.closest('.ex')||b).classList.toggle('on',on);const i=b.querySelector('.play,.ico');if(i)i.innerHTML=on?STOP:PLAY});
 const fail=a=>document.querySelectorAll(`[data-err="${a}"]`).forEach(e=>{e.textContent='This recording did not load. Check that the audio folder is beside this page.'});
 function stop(){P.pause();now=null;queue=[];paint();bulk()}
-function play(a,rest=[]){queue=rest;now=a;P.src=`audio/${a}.mp3`;P.playbackRate=P.defaultPlaybackRate=$('slow').checked?.75:1;P.preservesPitch=true;paint();bulk();
+function play(a,rest){if(!rest)document.querySelectorAll('[data-all]').forEach(b=>b.dataset.live='');queue=rest||[];now=a;P.src=`audio/${a}.mp3`;P.playbackRate=P.defaultPlaybackRate=$('slow').checked?.75:1;P.preservesPitch=true;paint();bulk();
   P.play().catch(e=>{if(e.name!=='AbortError'&&now===a){fail(a);stop()}})}
 P.addEventListener('ended',()=>{const [n,...r]=queue;if(n){play(n,r);document.querySelector(`.ex [data-a="${n}"]`)?.closest('.ex').scrollIntoView({block:'nearest'})}else stop()});
 P.addEventListener('error',()=>{if(now){fail(now);stop()}});
-const bulk=()=>document.querySelectorAll('[data-all]').forEach(b=>{const on=queue.length&&b.dataset.all===b.dataset.live;if(!queue.length)b.dataset.live='';b.lastChild.textContent=on?'Stop':'Play all'});
+const bulk=()=>document.querySelectorAll('[data-all]').forEach(b=>{const on=now&&b.dataset.all===b.dataset.live;if(!now)b.dataset.live='';b.lastChild.textContent=on?'Stop':'Play all'});
 document.addEventListener('click',e=>{
   const all=e.target.closest('[data-all]');if(all){if(all.dataset.live){stop();return}stop();const l=[...new Set([...all.closest('.exh').nextElementSibling.querySelectorAll('.say')].map(b=>b.dataset.a))];all.dataset.live=all.dataset.all;play(l[0],l.slice(1));return}
   const b=e.target.closest('[data-a]');if(b)b.dataset.a===now?stop():play(b.dataset.a)});
@@ -460,7 +462,7 @@ const lists=(xs,key)=>{const b=xs.filter(x=>x.b),m=xs.filter(x=>!x.b);return par
 const poem=p=>{const last=p[p.length-1];return `<div class="poem">${p.slice(0,-1).map(v=>`<p lang="ar" dir="rtl"><span>${v[0]}</span> <span>${v[1]}</span></p>`).join('')}<p>“${last}”</p></div>`};
 $('rules').innerHTML=KEYS.map((k,i)=>{const r=RULES[k],xs=EX.filter(x=>x.r===k);
   return `<section class="rule" id="${k}" style="${tone(k)}"><div class="top"><div class="in"><h2>${i?`${i}. `:''}${r.n} ${ar(r.a)}<span class="tl">${r.tl}</span></h2><div class="len">${bar(r.c)}<b>${r.len}${r.star?' *':''}</b></div></div></div>
-  <div class="in"><p class="def" lang="ar" dir="rtl" style="max-width:none">${r.def}</p><p class="tr">“${r.tr}”</p><p class="src"><a href="https://archive.org/details/20211029_20211029_1751">Hidāyat al-Mustafīd</a>, ${/and/.test(r.p)?'pages':'page'} ${r.p}</p>
+  <div class="in"><p class="def" lang="ar" dir="rtl" style="max-width:none">${r.def}</p><p class="tr">“${r.tr}”</p><p class="src"><a href="https://archive.org/details/20211029_20211029_1751">Hidāyat al-Mustafīd</a>, ${/and/.test(r.p)?'pages':'page'} ${r.p}${r.pn?'. '+r.pn:''}</p>
   <dl class="three"><div><dt>Cause</dt><dd>${mix(r.cause)}</dd></div><div><dt>Where</dt><dd>${mix(r.where)}</dd></div><div><dt>Length</dt><dd>${r.len}</dd></div></dl>
   <div class="pair"><div><h3>How to say it</h3><p>${mix(r.say)}</p><h3>Why it has this name</h3><p>${mix(r.name)}</p></div><div><h3>Take care</h3><p>${mix(r.care)}</p><h3>In the muṣḥaf</h3><p>${mix(r.mark)}</p></div></div>
   ${r.add?`<p class="add"><b>Added</b> ${mix(r.add)}</p>`:''}${r.poem?poem(r.poem):''}

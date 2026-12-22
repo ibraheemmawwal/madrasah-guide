@@ -260,7 +260,7 @@ const RULES={
   say:'The noon goes into the ي or و, but its hum stays behind for two counts.',
   why:'The merging is not complete (nāqiṣ), so the hum is a little less full than with a shaddah.',
   care:'Let the hum come through the nose while the mouth is already shaped for ي or و.',
-  mark:'The noon has no sign on it, and the ي or و has no shaddah.',more:'<a href="tajweed.html#idgham">Idghām with ghunnah</a> in the noon lesson'},
+  mark:'The noon has no sign on it, and the ي or و has no shaddah. In spellings such as miw-wāl, the first w or y stands for the hum. It does not mean a full doubled letter.',more:'<a href="tajweed.html#idgham">Idghām with ghunnah</a> in the noon lesson'},
  hidden:{tl:'al-mukhfā',tr:'It is noon sākinah and tanween in ikhfāʼ and iqlāb, and meem sākinah before bāʼ.',n:'Hidden',a:'المُخْفَى',l:'صذثكجشقسدطزفتضظب',short:'full hum, two counts',id:'hidden',
   def:'هُوَ النُّونُ السَّاكِنَةُ وَالتَّنْوِينُ عِنْدَ الإِخْفَاءِ وَالإِقْلَابِ، وَالمِيمُ السَّاكِنَةُ عِنْدَ البَاءِ.',
   say:'For ikhfāʼ of noon, do not let the tongue close on the place of noon. For iqlāb and ikhfāʼ shafawī, bring the lips together lightly. Hum for two counts, then say the next letter.',
@@ -295,11 +295,11 @@ const P=$('player');let now=null,queue=[];
 const paint=()=>document.querySelectorAll('[data-a]').forEach(b=>{const on=b.dataset.a===now;(b.closest('.ex')||b).classList.toggle('on',on);const i=b.querySelector('.play,.ico');if(i)i.innerHTML=on?STOP:PLAY});
 const fail=a=>document.querySelectorAll(`[data-err="${a}"]`).forEach(e=>{e.textContent='This recording did not load. Check that the audio folder is beside this page.'});
 function stop(){P.pause();now=null;queue=[];paint();bulk()}
-function play(a,rest=[]){queue=rest;now=a;P.src=`audio/${a}.mp3`;P.playbackRate=P.defaultPlaybackRate=$('slow').checked?.75:1;P.preservesPitch=true;paint();bulk();
+function play(a,rest){if(!rest)document.querySelectorAll('[data-all]').forEach(b=>b.dataset.live='');queue=rest||[];now=a;P.src=`audio/${a}.mp3`;P.playbackRate=P.defaultPlaybackRate=$('slow').checked?.75:1;P.preservesPitch=true;paint();bulk();
   P.play().catch(e=>{if(e.name!=='AbortError'&&now===a){fail(a);stop()}})}
 P.addEventListener('ended',()=>{const [n,...r]=queue;if(n){play(n,r);document.querySelector(`.ex [data-a="${n}"]`)?.closest('.ex').scrollIntoView({block:'nearest'})}else stop()});
 P.addEventListener('error',()=>{if(now){fail(now);stop()}});
-const bulk=()=>document.querySelectorAll('[data-all]').forEach(b=>{const on=queue.length&&b.dataset.all===b.dataset.live;if(!queue.length)b.dataset.live='';b.lastChild.textContent=on?'Stop':'Play all'});
+const bulk=()=>document.querySelectorAll('[data-all]').forEach(b=>{const on=now&&b.dataset.all===b.dataset.live;if(!now)b.dataset.live='';b.lastChild.textContent=on?'Stop':'Play all'});
 document.addEventListener('click',e=>{
   const all=e.target.closest('[data-all]');if(all){if(all.dataset.live){stop();return}stop();const l=[...new Set([...all.closest('.exh').nextElementSibling.querySelectorAll('.say')].map(b=>b.dataset.a))];all.dataset.live=all.dataset.all;play(l[0],l.slice(1));return}
   const b=e.target.closest('[data-a]');if(b)b.dataset.a===now?stop():play(b.dataset.a)});
