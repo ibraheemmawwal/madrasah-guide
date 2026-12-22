@@ -65,6 +65,12 @@ h1{margin:0;font-size:clamp(32px,4.6vw,54px);line-height:1.06;font-weight:800;le
 .two.v3{grid-template-columns:repeat(3,1fr)}.two.v3 button{gap:6px;font-size:15px}
 .more{font-weight:500}.more a{color:inherit}
 
+.src{margin:0 0 16px;color:var(--soft);font-size:14px}.src a{color:inherit}
+.bks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px}
+.bk{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px;align-items:center;padding:8px 14px;border-radius:14px;background:var(--tint);text-align:start;min-height:64px}
+.bk .ico{width:34px;height:34px;display:grid;place-items:center;clip-path:var(--star);background:var(--t);color:#fff}.bk .ico svg{width:14px;height:14px;fill:currentColor}
+.bk [lang=ar]{display:block;font-size:27px;line-height:1.6;text-align:right;font-weight:500}.bk small{display:block;font-size:13.5px;line-height:1.4;color:var(--soft)}
+.bk.on{box-shadow:0 0 0 2px var(--t)}.bk.on .ico{background:var(--sun);color:var(--sun-ink)}
 /* toolbar */
 .tools{position:sticky;top:0;z-index:5;background:var(--plaster);border-bottom:1px solid var(--line)}
 .tools .in{display:flex;align-items:center;gap:6px 18px;min-height:60px}
@@ -149,7 +155,7 @@ footer{padding-block:24px;font-size:14px;color:var(--soft)}footer a{color:inheri
 </div></div>
 
 <div class="tools"><div class="in">
-  <nav class="jump" aria-label="Lesson parts"><a href="#meaning">Meaning</a><a href="#names">Names</a><a href="#same">Same letter</a><a href="#jins">Same place</a><a href="#close">Close letters</a><a href="#kabir">Kabīr</a><a href="#clear">Stays clear</a><a href="#quiz">Quiz</a></nav>
+  <nav class="jump" aria-label="Lesson parts"><a href="#meaning">Meaning</a><a href="#names">Names</a><a href="#same">Same letter</a><a href="#close">Close letters</a><a href="#jins">Same place</a><a href="#kabir">Kabīr</a><a href="#clear">Stays clear</a><a href="#quiz">Quiz</a></nav>
   <label class="switch"><input type="checkbox" id="slow">Slower</label>
   <label class="switch"><input type="checkbox" id="irab" checked>Iʻrāb</label>
 </div></div>
@@ -157,29 +163,29 @@ footer{padding-block:24px;font-size:14px;color:var(--soft)}footer a{color:inheri
 <section id="meaning"><div class="in">
   <h2>What idghām is</h2>
   <div class="pair">
-    <div><p class="def" lang="ar" dir="rtl">الإِدْغَامُ لُغَةً: الإِدْخَالُ. وَاصْطِلَاحًا: الْتِقَاءُ حَرْفٍ سَاكِنٍ بِحَرْفٍ مُتَحَرِّكٍ بِحَيْثُ يَصِيرَانِ حَرْفًا وَاحِدًا مُشَدَّدًا كَالثَّانِي.</p>
-      <p>The word means “putting in”. In tajweed, a letter without a vowel meets a letter with a vowel, and the two become one doubled letter, like the second.</p></div>
+    <div><p class="def" lang="ar" dir="rtl">الإِدْغَامُ: هُوَ عِبَارَةٌ عَنْ خَلْطِ الحَرْفَيْنِ وَإِدْخَالِ أَحَدِهِمَا فِي الآخَرِ.</p><p class="src"><a href="https://archive.org/details/20211029_20211029_1751">Hidāyat al-Mustafīd</a>, page 13</p>
+      <p>“Idghām is mixing the two letters and putting one of them into the other.” The first has no vowel and the second has one. They become one doubled letter, like the second.</p><p>The book divides it into three: same letter, close letters and same place.</p></div>
     <div><h3>Why letters merge</h3><p>To make reading lighter. One doubled letter is easier on the tongue than two separate letters that are the same or nearly the same.</p>
       <h3>When it happens</h3><p>Inside one word, always. Across two words, only when you read on. If you stop on the first word, there is no idghām, and you say its last letter clearly.</p></div>
   </div>
   <h3 style="margin-top:26px">The type depends on how the two letters are related</h3>
   <table class="diff" style="margin-top:4px"><thead><tr><th>Type</th><th>Arabic name</th><th>The two letters</th><th>Do they merge?</th></tr></thead><tbody>
     <tr><th>Same letter</th><td data-l="Arabic name"><span lang="ar" dir="rtl">مُتَمَاثِلَان</span> mutamāthilān</td><td data-l="The two letters">One letter, twice</td><td data-l="Merges">Always, except when the first is a long vowel</td></tr>
+    <tr><th>Close letters</th><td data-l="Arabic name"><span lang="ar" dir="rtl">مُتَقَارِبَان</span> mutaqāribān</td><td data-l="The two letters">Near each other in place and qualities</td><td data-l="Merges">Only certain pairs</td></tr>
     <tr><th>Same place</th><td data-l="Arabic name"><span lang="ar" dir="rtl">مُتَجَانِسَان</span> mutajānisān</td><td data-l="The two letters">Made in one place, but with different qualities</td><td data-l="Merges">Only certain pairs</td></tr>
-    <tr><th>Close letters</th><td data-l="Arabic name"><span lang="ar" dir="rtl">مُتَقَارِبَان</span> mutaqāribān</td><td data-l="The two letters">Near each other in place, in qualities, or in both</td><td data-l="Merges">Only certain pairs</td></tr>
     <tr><th>Far apart</th><td data-l="Arabic name"><span lang="ar" dir="rtl">مُتَبَاعِدَان</span> mutabāʻidān</td><td data-l="The two letters">Made in places far from each other</td><td data-l="Merges">Never</td></tr>
   </tbody></table>
 </div></section>
 
 <section class="alt" id="names"><div class="in">
   <h2>Other names for the same merging</h2>
-  <p style="max-width:70ch">Teachers also name idghām in three other ways. One example can carry several names. <span lang="ar" dir="rtl">مِن وَالٍ</span> is close letters, ṣaghīr, with ghunnah, and incomplete.</p>
+  <p style="max-width:70ch">Teachers also name idghām in three other ways. The names complete, incomplete, with and without ghunnah are in the book (page 8). Ṣaghīr, kabīr and muṭlaq come from other books. One example can carry several names. <span lang="ar" dir="rtl">مِن وَالٍ</span> is close letters, ṣaghīr, with ghunnah, and incomplete.</p>
   <table class="diff"><thead><tr><th>Question</th><th>Name</th><th>Meaning</th></tr></thead><tbody>
     <tr><th>Did the first letter have a vowel?</th><td data-l="Name"><span lang="ar" dir="rtl">صَغِير</span> ṣaghīr, “small”</td><td data-l="Meaning">The first has no vowel and the second has one. There is less to do, so it is called small. Almost all idghām in Ḥafṣ is this kind.</td></tr>
     <tr><th></th><td data-l="Name"><span lang="ar" dir="rtl">كَبِير</span> kabīr, “big”</td><td data-l="Meaning">Both had a vowel. The first must lose its vowel before it can merge, so there is more to do. In Ḥafṣ it is found in only a few words.</td></tr>
     <tr><th></th><td data-l="Name"><span lang="ar" dir="rtl">مُطْلَق</span> muṭlaq</td><td data-l="Meaning">The first has a vowel and the second has none, as in <span lang="ar" dir="rtl">تُتْلَىٰ</span>. This never merges.</td></tr>
-    <tr><th>Is anything left of the first letter?</th><td data-l="Name"><span lang="ar" dir="rtl">كَامِل</span> kāmil, complete</td><td data-l="Meaning">Nothing is left. The second letter has a full shaddah.</td></tr>
-    <tr><th></th><td data-l="Name"><span lang="ar" dir="rtl">نَاقِص</span> nāqiṣ, incomplete</td><td data-l="Meaning">The letter goes, but one quality stays: the hum of noon in <span lang="ar" dir="rtl">ي و</span>, or the heaviness of <span lang="ar" dir="rtl">ط</span> in <span lang="ar" dir="rtl">ت</span>.</td></tr>
+    <tr><th>Is anything left of the first letter?</th><td data-l="Name"><span lang="ar" dir="rtl">كَامِل</span> kāmil, complete</td><td data-l="Meaning">The book uses this name for noon and tanween merged without ghunnah, into <span lang="ar" dir="rtl">ل ر</span>. Nothing is left of the first letter.</td></tr>
+    <tr><th></th><td data-l="Name"><span lang="ar" dir="rtl">نَاقِص</span> nāqiṣ, incomplete</td><td data-l="Meaning">The book uses this name for noon and tanween merged with ghunnah, into <span lang="ar" dir="rtl">ي ن م و</span>. The hum is what stays. Many scholars count <span lang="ar" dir="rtl">ن م</span> as complete. They also call <span lang="ar" dir="rtl">ط</span> into <span lang="ar" dir="rtl">ت</span> incomplete, because its heaviness stays.</td></tr>
     <tr><th>Is there a hum?</th><td data-l="Name"><span lang="ar" dir="rtl">بِغُنَّة</span> with ghunnah</td><td data-l="Meaning">Noon into <span lang="ar" dir="rtl">ن م ي و</span>, meem into <span lang="ar" dir="rtl">م</span>, and bāʼ into <span lang="ar" dir="rtl">م</span>. Hum for two counts.</td></tr>
     <tr><th></th><td data-l="Name"><span lang="ar" dir="rtl">بِغَيْرِ غُنَّة</span> without ghunnah</td><td data-l="Meaning">The other pairs. Do not hum, unless the second letter is a noon, as in <span lang="ar" dir="rtl">ٱلنَّاس</span>.</td></tr>
   </tbody></table>
@@ -205,10 +211,10 @@ footer{padding-block:24px;font-size:14px;color:var(--soft)}footer a{color:inheri
 
 <div id="rules"></div>
 
-<section class="quiz" id="quiz"><div class="in"><h2>Test yourself</h2><p style="margin:0">Look at the coloured letters, and read the signs on them.</p><div class="open"><div><div class="box" id="ask"></div><div class="dots" id="dots" aria-hidden="true"></div></div><div id="answer" aria-live="polite"></div></div></div></section>
+<section class="quiz" id="quiz"><div class="in"><h2>Test yourself</h2><p style="margin:0">Look at the coloured letters, and read the signs on them. Pairs that books group differently are left out.</p><div class="open"><div><div class="box" id="ask"></div><div class="dots" id="dots" aria-hidden="true"></div></div><div id="answer" aria-live="polite"></div></div></div></section>
 </main>
 <footer><div class="in">
-  <p>The types and the list of pairs follow al-Marṣafī, <a href="https://turath.io/book/22869?page=183">Hidāyat al-Qārī</a>, in his chapters on related letters and on idghām. Some scholars count <span lang="ar" dir="rtl">ل</span>, <span lang="ar" dir="rtl">ن</span> and <span lang="ar" dir="rtl">ر</span> as one place, and so call their merging “same place”. This page follows the majority, who call them close. The number of places for each pair was counted from the text of the whole Qurʼan. This lesson follows the reading of Ḥafṣ from ʻĀṣim, by the way of al-Shāṭibiyyah. Recitation: Sheikh Maḥmūd Khalīl al-Ḥuṣarī. Verse text and word timings: <a href="https://quran.com">Quran.com</a>. Iʻrāb follows <a href="https://tafsir.app/iraab-daas/2/16">al-Daʻʻās, Iʻrāb al-Qurʼān</a>, and <a href="https://tafsir.app/iraab-aldarweesh/2/16">al-Darwīsh</a> where al-Daʻʻās says little, with endings checked against the <a href="https://corpus.quran.com">Quranic Arabic Corpus</a>. A page can teach the rule, but learn the sound itself from a teacher who can hear you.</p>
+  <p>The main source is <a href="https://archive.org/details/20211029_20211029_1751">Hidāyat al-Mustafīd fī Aḥkām al-Tajwīd</a> by Muḥammad al-Maḥmūd, known as Abū Rīmah. The three types, their definitions, their order and the book’s examples follow it (pages 13–15). The full list of pairs, kabīr and the letters that stay clear come from al-Marṣafī’s <a href="https://turath.io/book/22869?page=183">Hidāyat al-Qārī</a>. The number of places for each pair was counted from the text of the whole Qurʼan. This lesson follows the reading of Ḥafṣ from ʻĀṣim, by the way of al-Shāṭibiyyah. Recitation: Sheikh Maḥmūd Khalīl al-Ḥuṣarī. Verse text and word timings: <a href="https://quran.com">Quran.com</a>. Iʻrāb follows <a href="https://tafsir.app/iraab-daas/2/16">al-Daʻʻās, Iʻrāb al-Qurʼān</a>, and <a href="https://tafsir.app/iraab-aldarweesh/2/16">al-Darwīsh</a> where al-Daʻʻās says little, with endings checked against the <a href="https://corpus.quran.com">Quranic Arabic Corpus</a>. A page can teach the rule, but learn the sound itself from a teacher who can hear you.</p>
 </div></footer>
 <audio id="player" preload="none"></audio>
 
@@ -227,12 +233,12 @@ const EX=/*examples*/[
 {"a":"idgham/2_256_5","r":"jins","p":"دت","q":["","قَد تَّبَيَّنَ","ٱلرُّشْدُ مِنَ ٱلْغَىِّ"],"m":"has become clear","s":"Al-Baqarah 2:256","w":["قَد","تَبَيَّنَ"],"i":[["حرف تحقيق","particle that stresses it has happened"],["فعل ماضٍ، وفاعله «الرشد»","past verb; its subject is “the right way”"]],"say":"qat-tabayyana","h":[2,7]},
 {"a":"idgham/109_4_5","r":"jins","p":"دت","q":["وَلَآ أَنَا۠ عَابِدࣱ مَّا","عَبَدتُّمْ",""],"m":"you have worshipped","s":"Al-Kafirun 109:4","w":["عَبَدتُّمْ"],"i":[["فعل ماضٍ، والتاء فاعل، والميم لجمع المذكر","past verb; the tāʼ is the subject; the meem marks the masculine plural"]],"say":"ʻabattum","h":[4,8]},
 {"a":"idgham/43_39_4","r":"jins","p":"ذظ","q":["وَلَن يَنفَعَكُمُ ٱلْيَوْمَ","إِذ ظَّلَمْتُمْ",""],"m":"since you did wrong","s":"Az-Zukhruf 43:39","w":["إِذ","ظَلَمْتُمْ"],"i":[["ظرف لما مضى من الزمان، بدل من «اليوم»","adverb of past time, standing in place of “today” (badal)"],["فعل ماضٍ، والتاء فاعل، والميم لجمع المذكر","past verb; the tāʼ is the subject; the meem marks the masculine plural"]],"say":"iẓ-ẓalamtum","h":[2,7]},
-{"a":"idgham/7_176_20","r":"jins","p":"ثذ","q":["أَوْ تَتْرُكْهُ","يَلْهَث ذَّٰلِكَ","مَثَلُ ٱلْقَوْمِ ٱلَّذِينَ كَذَّبُوا۟ بِـَٔايَـٰتِنَا"],"m":"it pants. That is (the likeness)","s":"Al-A'raf 7:176","w":["يَلْهَث","ذَٰلِكَ"],"i":[["فعل مضارع مجزوم لأنه في جواب الشرط، وفاعله مستتر","present verb, jussive in the answer to the condition; hidden subject"],["اسم إشارة في محل رفع مبتدأ","pointing noun in the place of a nominative, the subject"]],"say":"yalhadh-dhālika","h":[6,12]},
-{"a":"idgham/11_42_14","r":"jins","p":"بم","q":["فِى مَعْزِلࣲ يَـٰبُنَىَّ","ٱرْكَب مَّعَنَا","وَلَا تَكُن مَّعَ ٱلْكَـٰفِرِينَ"],"m":"ride with us","s":"Hud 11:42","w":["ٱرْكَب","مَعَنَا"],"i":[["فعل أمر مبني على السكون، وفاعله مستتر تقديره «أنت»","command verb, built on a sukūn; hidden subject “you”"],["ظرف مكان منصوب، و«نا» مضاف إليه","adverb of place, accusative; nā is second in the iḍāfah"]],"say":"irkam-maʻanā","h":[5,10],"g":1},
+{"a":"idgham/7_176_20","r":"close","p":"ثذ","q":["أَوْ تَتْرُكْهُ","يَلْهَث ذَّٰلِكَ","مَثَلُ ٱلْقَوْمِ ٱلَّذِينَ كَذَّبُوا۟ بِـَٔايَـٰتِنَا"],"m":"it pants. That is (the likeness)","s":"Al-A'raf 7:176","w":["يَلْهَث","ذَٰلِكَ"],"i":[["فعل مضارع مجزوم لأنه في جواب الشرط، وفاعله مستتر","present verb, jussive in the answer to the condition; hidden subject"],["اسم إشارة في محل رفع مبتدأ","pointing noun in the place of a nominative, the subject"]],"say":"yalhadh-dhālika","h":[6,12],"x":1},
+{"a":"idgham/11_42_14","r":"close","p":"بم","q":["فِى مَعْزِلࣲ يَـٰبُنَىَّ","ٱرْكَب مَّعَنَا","وَلَا تَكُن مَّعَ ٱلْكَـٰفِرِينَ"],"m":"ride with us","s":"Hud 11:42","w":["ٱرْكَب","مَعَنَا"],"i":[["فعل أمر مبني على السكون، وفاعله مستتر تقديره «أنت»","command verb, built on a sukūn; hidden subject “you”"],["ظرف مكان منصوب، و«نا» مضاف إليه","adverb of place, accusative; nā is second in the iḍāfah"]],"say":"irkam-maʻanā","h":[5,10],"g":1,"x":1},
 {"a":"idgham/5_28_2","r":"jins","p":"طت","q":["لَئِنۢ","بَسَطتَ","إِلَىَّ يَدَكَ لِتَقْتُلَنِى مَآ أَنَا۠ بِبَاسِطࣲ يَدِىَ إِلَيْكَ لِأَقْتُلَكَ"],"m":"(if) you stretch out","s":"Al-Ma'idah 5:28","w":["بَسَطتَ"],"i":[["فعل ماضٍ في محل جزم فعل الشرط، والتاء فاعل","past verb in the place of a jussive, as the condition; the tāʼ is the subject"]],"h":[4,7],"n":1},
 {"a":"idgham/27_22_5","r":"jins","p":"طت","q":["فَقَالَ","أَحَطتُ","بِمَا لَمْ تُحِطْ"],"m":"I have come to know","s":"An-Naml 27:22","w":["أَحَطتُ"],"i":[["فعل ماضٍ، والتاء فاعل","past verb; the tāʼ is the subject"]],"h":[4,7],"n":1},
-{"a":"idgham/20_114_14","r":"close","p":"لر","q":["","وَقُل رَّبِّ","زِدْنِى عِلْمًا"],"m":"and say, ‘My Lord’","s":"Taha 20:114","w":["وَقُل","رَبِّ"],"i":[["الواو حرف عطف، وفعل أمر، وفاعله مستتر تقديره «أنت»","wāw joins; command verb; hidden subject “you”"],["منادى منصوب حُذفت منه «يا»، وهو مضاف إلى ياء المتكلم المحذوفة","the one called, accusative; “O” is dropped, and so is the yāʼ (my) that follows it in the iḍāfah"]],"say":"wa-qur-rabbi","h":[4,9]},
-{"a":"idgham/4_158_1","r":"close","p":"لر","q":["","بَل رَّفَعَهُ","ٱللَّهُ إِلَيْهِ"],"m":"No, He raised him","s":"An-Nisa 4:158","w":["بَل","رَفَعَهُ"],"i":[["حرف إضراب","particle that turns to a new point"],["فعل ماضٍ، والهاء مفعول به مقدَّم، وفاعله لفظ الجلالة","past verb; hāʼ is the object, placed first; its subject is the name of Allah"]],"say":"bar-rafaʻahu","h":[2,7]},
+{"a":"idgham/20_114_14","r":"jins","p":"لر","q":["","وَقُل رَّبِّ","زِدْنِى عِلْمًا"],"m":"and say, ‘My Lord’","s":"Taha 20:114","w":["وَقُل","رَبِّ"],"i":[["الواو حرف عطف، وفعل أمر، وفاعله مستتر تقديره «أنت»","wāw joins; command verb; hidden subject “you”"],["منادى منصوب حُذفت منه «يا»، وهو مضاف إلى ياء المتكلم المحذوفة","the one called, accusative; “O” is dropped, and so is the yāʼ (my) that follows it in the iḍāfah"]],"say":"wa-qur-rabbi","h":[4,9],"x":1},
+{"a":"idgham/4_158_1","r":"jins","p":"لر","q":["","بَل رَّفَعَهُ","ٱللَّهُ إِلَيْهِ"],"m":"No, He raised him","s":"An-Nisa 4:158","w":["بَل","رَفَعَهُ"],"i":[["حرف إضراب","particle that turns to a new point"],["فعل ماضٍ، والهاء مفعول به مقدَّم، وفاعله لفظ الجلالة","past verb; hāʼ is the object, placed first; its subject is the name of Allah"]],"say":"bar-rafaʻahu","h":[2,7],"x":1},
 {"a":"idgham/77_20_2","r":"close","p":"قك","q":["أَلَمْ","نَخْلُقكُّم","مِّن مَّآءࣲ مَّهِينٍ"],"m":"(did We not) create you","s":"Al-Mursalat 77:20","w":["نَخْلُقكُّم"],"i":[["فعل مضارع مجزوم بـ«لم»، وفاعله مستتر تقديره «نحن»، و«كم» مفعول به","present verb, jussive after lam; hidden subject “We”; kum is the object"]],"say":"nakhlukkum","h":[6,10]},
 {"a":"idgham/12_11_6","r":"kabir","p":"نن","q":["مَا لَكَ لَا","تَأْمَ۫نَّا","عَلَىٰ يُوسُفَ وَإِنَّا لَهُۥ لَنَـٰصِحُونَ"],"m":"(why do you not) trust us","s":"Yusuf 12:11","w":["تَأْمَ۫نَّا"],"i":[["فعل مضارع مرفوع بضمة مقدَّرة على النون المدغمة، وفاعله مستتر تقديره «أنت»، و«نا» مفعول به","present verb, indicative; its ḍammah belongs to the merged noon; hidden subject “you”; nā is the object"]],"h":[7,10],"y":"Two noons, the first with a ḍammah: taʼmanunā"},
 {"a":"idgham/18_95_3","r":"kabir","p":"نن","q":["قَالَ مَا","مَكَّنِّى","فِيهِ رَبِّى خَيْرٌ"],"m":"has given me power","s":"Al-Kahf 18:95","w":["مَكَّنِّى"],"i":[["فعل ماضٍ، والنون للوقاية، والياء مفعول به، وفاعله «ربي»","past verb; noon of protection; yāʼ (me) is the object; its subject is “my Lord”"]],"h":[5,8],"y":"Two noons, the first with a fatḥah: makkananī"},
@@ -252,31 +258,32 @@ const EX=/*examples*/[
 {"a":"75_27_2","q":["","مَنْ ۜ رَاقٍ",""],"m":"who can cure?","s":"Al-Qiyamah 75:27","w":["مَنْ","رَاقٍ"],"i":[["اسم استفهام مبني في محل رفع مبتدأ","question noun, the subject"],["خبر مرفوع بضمة مقدَّرة على الياء المحذوفة","predicate, nominative; its ḍammah is hidden on the dropped yāʼ"]],"r":"clear","p":"نر","h":[2,9],"y":"Noon would merge into rāʼ, but Ḥafṣ makes a short stop here without a breath (sakt)"},
 {"a":"87_16_4","q":["ٱلْحَيَوٰةَ","ٱلدُّنْيَا",""],"m":"the world","s":"Al-A'la 87:16","w":["ٱلدُّنْيَا"],"i":[["صفة لـ«الحياة» منصوبة بفتحة مقدَّرة على الألف","adjective of “life”, accusative; its fatḥah is hidden on the alif"]],"r":"clear","p":"ني","h":[5,9],"y":"Noon and yāʼ inside one word stay clear"}
 ]/*end*/;
+const BOOK=/*book*/{"same":[["idgham/2_60_6","ٱضْرِب بِّعَصَاكَ","strike with your staff","Al-Baqarah 2:60",14],["book/74_53_2","بَل لَّا يَخَافُونَ","No! They do not fear","Al-Muddaththir 74:53",14],["idgham/5_61_5","وَقَد دَّخَلُوا۟","though they came in","Al-Ma'idah 5:61",14],["idgham/21_87_3","إِذ ذَّهَبَ","when he went off","Al-Anbya 21:87",14]],"close":[["idgham/7_176_20","يَلْهَث ذَّٰلِكَ","it pants. That is…","Al-A'raf 7:176",14],["idgham/11_42_14","ٱرْكَب مَّعَنَا","ride with us","Hud 11:42",14],["idgham/77_20_2","نَخْلُقكُّم","(did We not) create you","Al-Mursalat 77:20",14]],"jins":[["idgham/5_28_2","بَسَطتَ","(if) you stretch out","Al-Ma'idah 5:28",15],["book/3_72_1","وَقَالَت طَّآئِفَةٌ","and a group said","Ali 'Imran 3:72",15],["book/7_189_20","أَثْقَلَت دَّعَوَا ٱللَّهَ","it grew heavy, they both called on Allah","Al-A'raf 7:189",15],["idgham/20_114_14","وَقُل رَّبِّ","say, “My Lord”","Taha 20:114",15],["book/4_64_11","إِذ ظَّلَمُوٓا۟","when they wronged (themselves)","An-Nisa 4:64",15]]}/*end*/;
 const TIMES=/*times*/{"طت":4,"دت":45,"تد":2,"تط":7,"ذظ":2,"ثذ":1,"بم":1,"لر":12,"قك":1}/*end*/,APART=/*apart*/[["وَأَخَذْتُمْ","Ali 'Imran 3:81"],["لَبِثْتُ","Al-Baqarah 2:259"],["عُذْتُ","Ad-Dukhan 44:20"],["قَدْ سَمِعَ","Al-Mujadila 58:1"],["وَإِذْ جَعَلْنَا","Al-Baqarah 2:125"],["بَعِدَتْ ثَمُودُ","Hud 11:95"]]/*end*/;
 const ar=(t,c='')=>`<span lang="ar" dir="rtl" class="${c}">${t}</span>`;
 const places=n=>n===1?'one place':`${n} places`;
 const RULES={
  same:{n:'Same letter',a:'إِدْغَامُ المُتَمَاثِلَيْنِ',short:'any letter that meets itself',
-  def:'المُتَمَاثِلَانِ: هُمَا الحَرْفَانِ اللَّذَانِ اتَّفَقَا اسْمًا وَرَسْمًا، كَالبَاءَيْنِ وَالدَّالَيْنِ.',
+  p:14,def:'إِدْغَامُ المُتَمَاثِلَيْنِ: هُوَ أَنْ يَتَّفِقَ الحَرْفَانِ صِفَةً وَمَخْرَجًا، وَحُكْمُهُ الإِدْغَامُ وُجُوبًا.',
   say:'There is one job: put the first into the second. Go into the letter once, hold it, and release it on its vowel. If the letter is ن or م, hum for two counts.',
   why:'To say the same letter twice, the tongue would have to leave a place and come straight back to it. Merging saves that work.',
   care:'Do not lift the tongue or lips between the two. Do not bounce ب or د here: ٱضْرِب بِّعَصَاكَ is one held bāʼ. A و after a fatḥah merges, as in عَصَوا۟ وَّكَانُوا۟.',
   mark:'The first letter has no sign, and the second has a shaddah. The pair can be inside one word, as in يُدْرِككُّمُ, or across two.',
   poem:[['إِنْ فِي الصِّفَاتِ وَالمَخَارِجِ اتَّفَقْ','حَرْفَانِ فَالمِثْلَانِ فِيهِمَا أَحَقّْ']],en:'“If two letters agree in their qualities and their places, the name ‘the two alike’ suits them best.”'},
+ close:{n:'Close letters',a:'إِدْغَامُ المُتَقَارِبَيْنِ',short:'near in place and qualities',
+  p:14,def:'إِدْغَامُ المُتَقَارِبَيْنِ: هُوَ مَا تَقَارَبَ مَخْرَجًا وَصِفَةً.',
+  say:'There are two jobs: change the first letter into the second, then merge them. In نَخْلُقكُّم the ق becomes ك, so you hear only a doubled ك.',
+  why:'The letters are near enough, in where and how they are made, for the first to slide into the second.',
+  care:'For noon: before ل and ر do not hum at all. Before ي and و keep the hum, and do not double the ي or و. In ٱرْكَب مَّعَنَا close the lips once and hum for two counts.',
+  mark:'The first letter has no sign, and the second has a shaddah. Only noon into ي or و has no shaddah, because the hum stays and the merging is incomplete.'},
  jins:{n:'Same place',a:'إِدْغَامُ المُتَجَانِسَيْنِ',short:'one place, different qualities',
-  def:'المُتَجَانِسَانِ: هُمَا الحَرْفَانِ اللَّذَانِ اتَّفَقَا مَخْرَجًا وَاخْتَلَفَا فِي بَعْضِ الصِّفَاتِ.',
-  say:'There are two jobs: change the first letter into the second, then merge them. In أُجِيبَت دَّعْوَتُكُمَا the ت becomes د, so you hear only a doubled د.',
+  p:14,def:'إِدْغَامُ المُتَجَانِسَيْنِ: هُوَ مَا اتَّحَدَ مَخْرَجًا وَاخْتَلَفَ صِفَةً.',
+  say:'There are two jobs again: change the first letter into the second, then merge them. In أُجِيبَت دَّعْوَتُكُمَا the ت becomes د, so you hear only a doubled د.',
   why:'Both letters are made in one place, so the tongue or the lips are already there. Only the qualities have to change.',
   care:'Do not bounce the د in قَد تَّبَيَّنَ. For ط into ت, start with the tongue raised and heavy as for ط, do not bounce it, then release a light ت. This one has to be learnt from a teacher.',
   mark:'The first letter has no sign, and the second has a shaddah. In أَحَطتُ the ت has no shaddah, because the merging is incomplete.',
   poem:[['وَإِنْ يَكُونَا مَخْرَجًا تَقَارَبَا','وَفِي الصِّفَاتِ اخْتَلَفَا يُلَقَّبَا'],['مُتَقَارِبَيْنِ أَوْ يَكُونَا اتَّفَقَا','فِي مَخْرَجٍ دُونَ الصِّفَاتِ حُقِّقَا'],['بِالمُتَجَانِسَيْنِ ثُمَّ إِنْ سَكَنْ','أَوَّلُ كُلٍّ فَالصَّغِيرَ سَمِّيَنْ']],
   en:'“If they are close in place and differ in qualities, they are called the two close ones. If they agree in place but not in qualities, they are the two of one kind. Then, if the first has no vowel, call it ṣaghīr.”'},
- close:{n:'Close letters',a:'إِدْغَامُ المُتَقَارِبَيْنِ',short:'near in place or in qualities',
-  def:'المُتَقَارِبَانِ: هُمَا الحَرْفَانِ اللَّذَانِ تَقَارَبَا مَخْرَجًا وَصِفَةً، أَوْ مَخْرَجًا لَا صِفَةً، أَوْ صِفَةً لَا مَخْرَجًا.',
-  say:'There are two jobs again: change the first letter into the second, then merge them. In وَقُل رَّبِّ the ل becomes ر, so you hear only a doubled ر.',
-  why:'The letters are not from one place, but they are near enough for the first to slide into the second.',
-  care:'Before ل and ر do not hum at all. Before ي and و keep the hum of the noon, and do not double the ي or و.',
-  mark:'The first letter has no sign, and the second has a shaddah. Only noon into ي or و has no shaddah, because the hum stays and the merging is incomplete.'},
  kabir:{n:'Kabīr: both had a vowel',a:'الإِدْغَامُ الكَبِيرُ',short:'only a few words in Ḥafṣ',
   def:'هُوَ أَنْ يَتَحَرَّكَ الحَرْفَانِ مَعًا، فَيُسَكَّنَ الأَوَّلُ ثُمَّ يُدْغَمَ فِي الثَّانِي.',
   say:'The first letter loses its vowel, then merges. In مَكَّنِّى you say one doubled noon with a kasrah, and hum for two counts.',
@@ -287,7 +294,7 @@ const RULES={
  clear:{n:'They meet, but stay clear',a:'مَا يُظْهَرُ وَلَا يُدْغَمُ',short:'no merging',
   def:'إِذَا كَانَ أَوَّلُ المِثْلَيْنِ حَرْفَ مَدٍّ وَجَبَ الإِظْهَارُ، لِئَلَّا يَذْهَبَ المَدُّ بِسَبَبِ الإِدْغَامِ.',
   say:'Say each letter fully, in its own place. In قَالُوا۟ وَهُمْ and فِى يَوْمٍ, hold the long vowel for two counts, then begin the next letter.',
-  why:'Two wāws or two yāʼs are still the same letter. They stay clear only because merging would swallow the long vowel. Other pairs, like ل before ن in قُلْ نَعَمْ, are close but are not among the pairs that merge.',
+  why:'Two wāws or two yāʼs are still the same letter. They stay clear only because merging would swallow the long vowel. Other pairs, like ل before ن in قُلْ نَعَمْ, are close but are not among the pairs that merge. The book says the ل of a verb is always clear, as in جَعَلْنَا and قُلْ نَعَمْ (page 13). Before ر it merges, as in قُل رَّبِّ.',
   care:'Watch بَلْ ۜ رَانَ and مَنْ ۜ رَاقٍ. They look like idghām, but Ḥafṣ makes a short stop without a breath (sakt), and that prevents the merging. In مَالِيَهْ ۜ هَلَكَ (69:28–29) there are two ways when you read on: a short stop, which is preferred, or merging the two hāʼs.',
   mark:'The first letter has a sukūn sign, or it is a long vowel with no sign, and the second has no shaddah. A small س marks the sakt.'}};
 const NAME={...Object.fromEntries(Object.entries(RULES).map(([k,r])=>[k,r.n]))};
@@ -316,25 +323,27 @@ document.addEventListener('click',e=>{
 $('slow').addEventListener('change',()=>{P.playbackRate=P.defaultPlaybackRate=$('slow').checked?.75:1});
 $('irab').addEventListener('change',e=>document.body.classList.toggle('noirab',!e.target.checked));
 
+const bk=k=>BOOK[k]?`<div class="exh"><h3>${BOOK[k].length} examples from the book</h3></div><div class="bks">${BOOK[k].map(([a,t,m,s])=>`<button class="bk" data-a="${a}"><span class="ico">${PLAY}</span><span>${ar(t)}<small>“${m}”, ${s}</small></span></button>`).join('')}</div>`:'';
+const src=p=>p?`<p class="src"><a href="https://archive.org/details/20211029_20211029_1751">Hidāyat al-Mustafīd</a>, page ${p}</p>`:'<p class="src">Hidāyat al-Mustafīd has no separate section on this. It is added from al-Marṣafī’s Hidāyat al-Qārī.</p>';
 const card=x=>`<article class="ex" style="--t:var(--${x.r})"><button class="say" data-a="${x.a}" aria-label="Play ${x.q.join(' ').trim()}"><span class="play">${PLAY}</span><span class="q" lang="ar">${q(x)}</span></button>
-  <div class="meta"><p class="why">${meets(x)}${x.say&&!x.y?`, said <i>${x.say}</i>`:''}</p><small>“${x.m}”, ${x.s}</small><p class="err" data-err="${x.a}" role="status"></p></div>
+  <div class="meta"><p class="why">${meets(x)}${x.say&&!x.y?`, said <i>${x.say}</i>`:''}</p><small>“${x.m}”, ${x.s}</small>${x.x?`<small>Grouped as in the book. Many other books call it “${x.r==='jins'?'close letters':'same place'}”.</small>`:''}<p class="err" data-err="${x.a}" role="status"></p></div>
   <div class="irab">${x.i.map(([a,e],k)=>`<div><p lang="ar" dir="rtl"><b>${x.w[k]}:</b> ${a}</p><p>${mix(e[0].toUpperCase()+e.slice(1))}.</p></div>`).join('')}</div></article>`;
 const row=(p,where,note)=>`<tr><th>${ar(p[0])} into ${ar(p[1])}</th><td data-l="Made at">${where}</td><td data-l="In the Qurʼan">${places(TIMES[p])}</td><td data-l="Note">${mix(note)}</td></tr>`;
-const T1='Tip of the tongue, roots of the top front teeth',T2='Tip of the tongue, edges of the top front teeth',L='The lips';
+const T1='Tip of the tongue, roots of the top front teeth',T2='Tip of the tongue, edges of the top front teeth';
 const EXTRA={
- jins:()=>`<h3 style="margin-top:22px">All the pairs</h3><table class="diff" style="margin-top:4px"><thead><tr><th>Pair</th><th>Made at</th><th>In the Qurʼan</th><th>Note</th></tr></thead><tbody>${row('دت',T1,'After قَدْ, and inside words such as أَرَدتُّمْ')}${row('تط',T1,'The tāʼ of the feminine before طَآئِفَة')}${row('تد',T1,'أُجِيبَت دَّعْوَتُكُمَا and أَثْقَلَت دَّعَوَا only')}${row('طت',T1,'Incomplete: بَسَطتَ, فَرَّطتُمْ, أَحَطتُ and فَرَّطتُ')}${row('ذظ',T2,'إِذ ظَّلَمْتُمْ and إِذ ظَّلَمُوٓا۟ only')}${row('ثذ',T2,'يَلْهَث ذَّٰلِكَ only')}${row('بم',L,'ٱرْكَب مَّعَنَا only, with a hum')}</tbody></table>
-  <p style="max-width:70ch;margin:16px 0 0">Everyone agrees on the first five. Readers differ on the last two. Ḥafṣ merges them by the way of al-Shāṭibiyyah, which this lesson follows. Another way from Ḥafṣ also allows reading them clearly, but only with its own set of rules. Meem before bāʼ is one place too, but it is hidden, not merged: see <a href="meem.html#ikhfa" style="color:inherit">ikhfāʼ shafawī</a>.</p>`,
- close:()=>`<h3 style="margin-top:22px">All the pairs</h3><ul style="max-width:72ch;margin:4px 0 0;padding-left:20px"><li>${mix(`ل into ر, after قُلْ and بَلْ: ${places(TIMES['لر'])} in the Qurʼan.`)}</li><li>${mix('Noon or tanween into ل ر م و ي. Noon into noon is “same letter”. ')}<a href="tajweed.html#idgham" style="color:inherit">See the noon lesson.</a></li><li>${mix('The ل of “al-” into thirteen sun letters, as in ٱلشَّمْس. Its fourteenth, ل into ل as in ٱلَّيْل, is “same letter”.')}</li><li>${mix('ق into ك, in نَخْلُقكُّم only. The complete way, a full doubled ك, is preferred. An incomplete way, which keeps the heaviness of ق without a bounce, is also correct.')}</li></ul>`,
+ jins:()=>`<h3 style="margin-top:22px">All the pairs</h3><table class="diff" style="margin-top:4px"><thead><tr><th>Pair</th><th>Made at</th><th>In the Qurʼan</th><th>Note</th></tr></thead><tbody>${row('دت',T1,'After قَدْ, and inside words such as أَرَدتُّمْ')}${row('تط',T1,'The tāʼ of the feminine before طَآئِفَة')}${row('تد',T1,'أُجِيبَت دَّعْوَتُكُمَا and أَثْقَلَت دَّعَوَا only')}${row('طت',T1,'Incomplete: بَسَطتَ, فَرَّطتُمْ, أَحَطتُ and فَرَّطتُ')}${row('ذظ',T2,'إِذ ظَّلَمْتُمْ and إِذ ظَّلَمُوٓا۟ only')}${row('لر','The tongue, near its tip','After قُلْ and بَلْ')}</tbody></table>
+  <p style="max-width:70ch;margin:16px 0 0">${mix('The book puts ل into ر here, in قُل رَّبِّ. Many other books, such as Hidāyat al-Qārī, call it close letters, because ل and ر have separate places. You read it the same way.')}</p>`,
+ close:()=>`<h3 style="margin-top:22px">All the pairs</h3><ul style="max-width:72ch;margin:4px 0 0;padding-left:20px"><li>${mix('ث into ذ, in يَلْهَث ذَّٰلِكَ only.')}</li><li>${mix('ب into م, in ٱرْكَب مَّعَنَا only, with a hum.')}</li><li>${mix('ق into ك, in نَخْلُقكُّم only. The complete way, a full doubled ك, is preferred. An incomplete way, which keeps the heaviness of ق without a bounce, is also correct.')}</li><li>${mix('Noon or tanween into ل ر م و ي. Noon into noon is “same letter”. ')}<a href="tajweed.html#idgham" style="color:inherit">See the noon lesson.</a></li><li>${mix('The ل of “al-” into thirteen sun letters, as in ٱلشَّمْس. Its fourteenth, ل into ل as in ٱلَّيْل, is “same letter”.')}</li></ul><p style="max-width:70ch;margin:14px 0 0">${mix('The first three are the book’s examples of close letters. Many other books call ث into ذ and ب into م “same place”, because each pair is made in one place. You read them the same way.')}</p><p style="max-width:70ch;margin:10px 0 0">Readers differ on whether to merge those two. Ḥafṣ merges them by the way of al-Shāṭibiyyah, which this lesson follows. Another way from Ḥafṣ also allows reading them clearly, but only with its own set of rules. Meem before bāʼ is hidden, not merged: see <a href="meem.html#ikhfa" style="color:inherit">ikhfāʼ shafawī</a>.</p>`,
  clear:()=>`<h3 style="margin-top:26px">Ḥafṣ also reads these clearly</h3><p style="max-width:70ch;margin:0">Other readers merge these, and students often copy them by mistake. In Ḥafṣ, give the first letter its full sukūn.</p><ul class="chips">${APART.map(([w,s])=>`<li>${ar(w)}<small>${s}</small></li>`).join('')}</ul>
   <p class="more" style="margin:18px 0 0">For words like ${ar('ٱلدُّنْيَا')}, see <a href="tajweed.html#special">iẓhār muṭlaq in the noon lesson</a>.</p>`};
 $('rules').innerHTML=Object.entries(RULES).map(([k,r])=>{const xs=EX.filter(x=>x.r===k);
   return `<section class="rule" id="${k}" style="--t:var(--${k})"><div class="top"><div class="in"><h2>${r.n} ${ar(r.a)}</h2></div></div>
-  <div class="in"><p class="def" lang="ar" dir="rtl" style="max-width:none">${r.def}</p><div class="pair"><div><h3>How to say it</h3><p>${mix(r.say)}</p><h3>Why</h3><p>${mix(r.why)}</p></div><div><h3>Take care</h3><p>${mix(r.care)}</p><h3>In the muṣḥaf</h3><p>${mix(r.mark)}</p></div></div>
+  <div class="in"><p class="def" lang="ar" dir="rtl" style="max-width:none">${r.def}</p>${src(r.p)}<div class="pair"><div><h3>How to say it</h3><p>${mix(r.say)}</p><h3>Why</h3><p>${mix(r.why)}</p></div><div><h3>Take care</h3><p>${mix(r.care)}</p><h3>In the muṣḥaf</h3><p>${mix(r.mark)}</p></div></div>
   ${r.poem?`<div class="poem"><p lang="ar" dir="rtl">${r.poem.map(v=>v.map(h=>`<span>${h}</span>`).join(' ')).join('<br>')}</p><p>${r.en} From Tuḥfat al-Aṭfāl by Sulaymān al-Jamzūrī.</p></div>`:''}${EXTRA[k]?EXTRA[k]():''}
-  <div class="exh"><h3>${xs.length} examples</h3><button class="btn" data-all="${k}"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg><span>Play all</span></button></div><div class="list">${xs.map(card).join('')}</div></div></section>`}).join('');
+  ${bk(k)}<div class="exh"><h3>${xs.length} ${BOOK[k]?"examples with iʻrāb":"examples"}</h3><button class="btn" data-all="${k}"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg><span>Play all</span></button></div><div class="list">${xs.map(card).join('')}</div></div></section>`}).join('');
 
 /* opening: pairs and arch */
-const TYPES=['same','jins','close'];let pick=EX.find(x=>x.p==='تد');
+const TYPES=['same','close','jins'];let pick=EX.find(x=>x.p==='تد');
 $('wall').innerHTML=TYPES.map(k=>{const seen=new Set(),xs=EX.filter(x=>x.r===k&&!seen.has(x.p)&&seen.add(x.p));
   return `<div class="group" style="--t:var(--${k})" role="group" aria-label="${NAME[k]}"><h2>${NAME[k]} <small>${RULES[k].short}</small></h2><div class="tiles">${xs.map(x=>`<button data-p="${x.a}" aria-label="${LET[x.p[0]]} into ${LET[x.p[1]]}"><i lang="ar">${x.p[0]}</i><i lang="ar">${x.p[1]}</i></button>`).join('')}</div></div>`}).join('');
 const size=x=>{const n=x.q.join('').replace(/[^\u0621-\u064A\u0671]/g,'').length;return n>22?' longer':n>9?' long':''};
@@ -348,7 +357,7 @@ $('wall').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const ASK={type:{t:'How are the two letters related?',o:TYPES.map(k=>NAME[k]),a:x=>TYPES.indexOf(x.r)},merge:{t:'Do the two letters merge?',o:['Yes, merge them','No, keep both clear'],a:x=>x.r==='clear'?1:0}};
 let Z;
-function fresh(){const by=k=>shuffle(EX.filter(x=>x.r===k)),m=TYPES.map(by),c=by('clear');
+function fresh(){const by=k=>shuffle(EX.filter(x=>x.r===k&&!x.x)),m=TYPES.map(by),c=by('clear');
   Z={qs:shuffle([...m.flatMap(l=>l.slice(0,2).map(x=>({x,k:'type'}))),...[...shuffle(m.map(l=>l[2])).slice(0,2),...c.slice(0,2)].map(x=>({x,k:'merge'}))]),i:0,m:[],p:null}}
 function quiz(focus){const now=Z.qs[Z.i],n=Z.qs.length;
   $('dots').innerHTML=Z.qs.map((_,i)=>`<i class="${Z.m[i]===undefined?(i===Z.i?'c':''):Z.m[i]?'y':'n'}"></i>`).join('');

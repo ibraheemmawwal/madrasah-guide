@@ -52,6 +52,12 @@ h1{margin:0;font-size:clamp(32px,4.6vw,54px);line-height:1.06;font-weight:800;le
 .keys a{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 8px;border-radius:999px;background:var(--deep);color:#fff;text-decoration:none;font-size:15px}
 .keys i{width:26px;height:26px;clip-path:var(--star);background:var(--t);filter:brightness(1.35)}
 
+.src{margin:0 0 16px;color:var(--soft);font-size:14px}.src a{color:inherit}
+.bks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px}
+.bk{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px;align-items:center;padding:8px 14px;border-radius:14px;background:var(--tint);text-align:start;min-height:64px}
+.bk .ico{width:34px;height:34px;display:grid;place-items:center;clip-path:var(--star);background:var(--t);color:#fff}.bk .ico svg{width:14px;height:14px;fill:currentColor}
+.bk [lang=ar]{display:block;font-size:27px;line-height:1.6;text-align:right;font-weight:500}.bk small{display:block;font-size:13.5px;line-height:1.4;color:var(--soft)}
+.bk.on{box-shadow:0 0 0 2px var(--t)}.bk.on .ico{background:var(--sun);color:var(--sun-ink)}
 /* toolbar */
 .tools{position:sticky;top:0;z-index:5;background:var(--plaster);border-bottom:1px solid var(--line)}
 .tools .in{display:flex;align-items:center;gap:6px 18px;min-height:60px}
@@ -190,7 +196,7 @@ footer{padding-block:24px;font-size:14px;color:var(--soft)}footer a{color:inheri
 <section class="quiz" id="quiz"><div class="in"><h2>Which rule is it?</h2><p style="margin:0">Judge only the words that are not grey.</p><div class="open"><div><div class="box" id="ask"></div><div class="dots" id="dots" aria-hidden="true"></div></div><div id="answer" aria-live="polite"></div></div></div></section>
 </main>
 <footer><div class="in">
-  <p>This lesson follows the reading of Ḥafṣ from ʻĀṣim, by the way of al-Shāṭibiyyah. Recitation: Sheikh Maḥmūd Khalīl al-Ḥuṣarī. Verse text and word timings: <a href="https://quran.com">Quran.com</a>. Iʻrāb follows <a href="https://tafsir.app/iraab-daas/112/4">al-Daʻʻās, Iʻrāb al-Qurʼān</a>, and <a href="https://tafsir.app/iraab-aldarweesh/89/20">al-Darwīsh</a> where al-Daʻʻās says little, with endings checked against the <a href="https://corpus.quran.com">Quranic Arabic Corpus</a>. A page can teach the rule, but learn the sound itself from a teacher who can hear you.</p>
+  <p>The main source is <a href="https://archive.org/details/20211029_20211029_1751">Hidāyat al-Mustafīd fī Aḥkām al-Tajwīd</a> by Muḥammad al-Maḥmūd, known as Abū Rīmah. The three rules, their names and the book’s examples follow it. The definition of meem sākinah, the special cases and the extra advice come from other books, mainly al-Marṣafī’s <a href="https://turath.io/book/22869">Hidāyat al-Qārī</a>. This lesson follows the reading of Ḥafṣ from ʻĀṣim, by the way of al-Shāṭibiyyah. Recitation: Sheikh Maḥmūd Khalīl al-Ḥuṣarī. Verse text and word timings: <a href="https://quran.com">Quran.com</a>. Iʻrāb follows <a href="https://tafsir.app/iraab-daas/112/4">al-Daʻʻās, Iʻrāb al-Qurʼān</a>, and <a href="https://tafsir.app/iraab-aldarweesh/89/20">al-Darwīsh</a> where al-Daʻʻās says little, with endings checked against the <a href="https://corpus.quran.com">Quranic Arabic Corpus</a>. A page can teach the rule, but learn the sound itself from a teacher who can hear you.</p>
 </div></footer>
 <audio id="player" preload="none"></audio>
 
@@ -255,24 +261,25 @@ const EX=/*examples*/[
 {"a":"meem/2_183_5","r":"wasl","l":"","t":1,"q":["كُتِبَ","عَلَيْكُمُ ٱلصِّيَامُ",""],"m":"fasting (is prescribed) for you","s":"Al-Baqarah 2:183","w":["عَلَيْكُمُ","ٱلصِّيَامُ"],"i":[["جار ومجرور متعلقان بالفعل «كُتب»، وحُرِّكت الميم بالضم لالتقاء الساكنين","preposition with its pronoun, linked to “prescribed”; the ḍammah is only there to join it to the next word"],["نائب فاعل مرفوع","stands in for the doer (nāʼib fāʻil), nominative"]],"say":"ʻalaykumuṣ-ṣiyām"},
 {"a":"meem/2_1_1","r":"letters","l":"م","t":0,"q":["","الٓمٓ",""],"m":"Alif, Lām, Mīm","s":"Al-Baqarah 2:1","w":["الٓمٓ"],"i":[["حروف مقطَّعة، لا محل لها من الإعراب في أحد الأقوال","separate letters; on one view they have no place in the iʻrāb"]],"say":"alif-lām-mīm"}
 ]/*end*/;
+const BOOK=/*book*/{"idgham":[["book/36_13_2","لَهُم مَّثَلًا","for them an example","Ya-Sin 36:13",11],["book/2_29_4","لَكُم مَّا فِى ٱلْأَرْضِ","for you all that is on earth","Al-Baqarah 2:29",11],["book/2_134_8","وَلَكُم مَّا كَسَبْتُمْ","and yours is what you earned","Al-Baqarah 2:134",11]],"ikhfa":[["meem/105_4_1","تَرْمِيهِم بِحِجَارَةࣲ","pelting them with stones","Al-Fil 105:4",11],["book/41_7_5","وَهُم بِٱلْـَٔاخِرَةِ","and in the Hereafter they","Fussilat 41:7",11]],"izhar":[["book/23_104_4","وَهُمْ فِيهَا","and in it they","Al-Mu'minun 23:104",11],["book/1_7_7","عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ","against them, nor those who go astray","Al-Fatihah 1:7",11]]}/*end*/;
 const ar=(t,c='')=>`<span lang="ar" dir="rtl" class="${c}">${t}</span>`;
 const RULES={
  ikhfa:{n:'Ikhfāʼ shafawī',a:'الإِخْفَاءُ الشَّفَوِيُّ',l:'ب',short:'hide it, with a hum',id:'ikhfa',
-  def:'هُوَ إِخْفَاءُ المِيمِ السَّاكِنَةِ عِنْدَ البَاءِ مَعَ بَقَاءِ الغُنَّةِ، وَلَا يَكُونُ إِلَّا فِي كَلِمَتَيْنِ.',
+  p:11,def:'تَخْفَى المِيمُ السَّاكِنَةُ عِنْدَ البَاءِ بِغُنَّةٍ، وَيُسَمَّى إِخْفَاءً شَفَوِيًّا.',
   say:'Bring the lips together lightly, hum through the nose for two counts, then open them on the bāʼ. It sounds the same as iqlāb in the noon lesson, because there the noon turns into this same hidden meem.',
   why:'Meem and bāʼ are both made with the lips, so a fully clear meem is heavy before bāʼ. But meem hums and bāʼ does not, so they do not merge completely either. Hiding is the middle way.',
   care:'Do not press the lips hard. Some teachers leave a very small gap between the lips, so follow the way your teacher received it. Some reciters read the meem clearly here, but Ibn al-Jazarī calls ikhfāʼ the chosen way.',
   mark:'The meem has no sign on it, and the bāʼ has no shaddah.',
   poem:[['فَالأَوَّلُ الإِخْفَاءُ عِنْدَ البَاءِ','وَسَمِّهِ الشَّفْوِيَّ لِلْقُرَّاءِ']],en:'“The first is ikhfāʼ, at the letter bāʼ. Call it shafawī, as the reciters do.”'},
  idgham:{n:'Idghām shafawī',a:'الإِدْغَامُ الشَّفَوِيُّ',l:'م',short:'merge and hum',id:'idgham',
-  def:'هُوَ إِدْغَامُ المِيمِ السَّاكِنَةِ فِي مِيمٍ مُتَحَرِّكَةٍ بَعْدَهَا، بِحَيْثُ تَصِيرَانِ مِيمًا وَاحِدَةً مُشَدَّدَةً مَعَ الغُنَّةِ.',
+  p:11,def:'تُدْغَمُ المِيمُ السَّاكِنَةُ فِي مِثْلِهَا بِغُنَّةٍ كَامِلَةٍ إِذَا وُجِدَ بَعْدَهَا مِيمٌ، وَيُسَمَّى إِدْغَامَ مُتَمَاثِلَيْنِ.',
   say:'Join the two meems into one doubled meem and hum through the nose for two counts. Then open the lips on its vowel.',
-  why:'They are the same letter, and the first has no vowel to hold it apart. So it is also called idghām mithlayn ṣaghīr: “mithlayn” means two alike, and “ṣaghīr” (small) means that only the first one is without a vowel.',
+  why:'They are the same letter, and the first has no vowel to hold it apart. The book calls this idghām mutamāthilayn, the merging of two alike. Others add the word ṣaghīr (small), which means that only the first one is without a vowel.',
   care:'Do not stop between the two words, and do not cut the hum short. Keep the lips closed for the whole two counts.',
   mark:'The first meem has no sign on it, and the second has a shaddah.',
   poem:[['وَالثَّانِ إِدْغَامٌ بِمِثْلِهَا أَتَى','وَسَمِّ إِدْغَامًا صَغِيرًا يَا فَتَى']],en:'“The second is idghām, when its own like comes after it. Call it small idghām, young one.”'},
  izhar:{n:'Iẓhār shafawī',a:'الإِظْهَارُ الشَّفَوِيُّ',l:'وفءتثجحخدذرزسشصضطظعغقكلنهي',short:'say it clearly',id:'izhar',
-  def:'هُوَ إِظْهَارُ المِيمِ السَّاكِنَةِ مِنْ غَيْرِ زِيَادَةٍ فِي الغُنَّةِ عِنْدَ بَاقِي الحُرُوفِ، وَهِيَ سِتَّةٌ وَعِشْرُونَ حَرْفًا، فِي كَلِمَةٍ أَوْ فِي كَلِمَتَيْنِ.',
+  p:11,def:'تَظْهَرُ المِيمُ السَّاكِنَةُ عِنْدَ بَاقِي الحُرُوفِ، لَكِنَّهَا عِنْدَ الوَاوِ وَالفَاءِ أَشَدُّ إِظْهَارًا، وَيُسَمَّى إِظْهَارًا شَفَوِيًّا.',
   say:'Close the lips fully, say a short clear meem, and go straight to the next letter. Do not stretch the hum.',
   why:'Most of these letters are made away from the lips, so nothing pulls the meem away from its own sound.',
   care:'Take most care before و and ف. Wāw is made with the lips like meem, and fāʼ is very close to them, so the meem is easily hidden by mistake. Finish the meem before you move the lips. Do not bounce it as if it had a vowel (“lama” for لَمْ).',
@@ -283,7 +290,7 @@ const ABC='ءبتثجحخدذرزسشصضطظعغفقكلمنهوي';
 const LET={ء:'hamzah',ب:'bāʼ',ت:'tāʼ',ث:'thāʼ',ج:'jīm',ح:'ḥāʼ',خ:'khāʼ',د:'dāl',ذ:'dhāl',ر:'rāʼ',ز:'zāy',س:'sīn',ش:'shīn',ص:'ṣād',ض:'ḍād',ط:'ṭāʼ',ظ:'ẓāʼ',ع:'ʻayn',غ:'ghayn',ف:'fāʼ',ق:'qāf',ك:'kāf',ل:'lām',م:'mīm',ن:'noon',ه:'hāʼ',و:'wāw',ي:'yāʼ'};
 const $=i=>document.getElementById(i),of=c=>Object.keys(RULES).find(k=>RULES[k].l.includes(c));
 /* Arabic inside English sentences */
-const mix=t=>t.replace(/[\u0621-\u064A][\u0621-\u0652]*(?: [\u0621-\u064A](?![\u0621-\u0652]))*/g,m=>ar(m));
+const mix=t=>t.replace(/[\u0621-\u064A\u0671][\u0621-\u065F\u0670\u0671\u06DF\u06EB]*(?: (?:\u06DC )?[\u0621-\u064A\u0671][\u0621-\u065F\u0670\u0671\u06DF\u06EB]*| \u06DC [\u0621-\u064A][\u0621-\u0652]*)*/g,m=>ar(m));
 const PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>',STOP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h12v14H6z"/></svg>';
 const q=x=>`${x.q[0]?`<span class="dim">${x.q[0]}</span> `:''}<b>${x.q[1]}</b>${x.q[2]?` <span class="dim">${x.q[2]}</span>`:''}`;
 const meets=x=>x.r==='wasl'?'Meem given a vowel':x.r==='letters'?'Lām’s meem merges into mīm':`Meem before ${ar(x.l)} ${LET[x.l]}, ${x.t?'two words':'in one word'}`;
@@ -304,14 +311,16 @@ document.addEventListener('click',e=>{
 $('slow').addEventListener('change',()=>{P.playbackRate=P.defaultPlaybackRate=$('slow').checked?.75:1});
 $('irab').addEventListener('change',e=>document.body.classList.toggle('noirab',!e.target.checked));
 
+const bk=k=>BOOK[k]?`<div class="exh"><h3>${BOOK[k].length} examples from the book</h3></div><div class="bks">${BOOK[k].map(([a,t,m,s])=>`<button class="bk" data-a="${a}"><span class="ico">${PLAY}</span><span>${ar(t)}<small>“${m}”, ${s}</small></span></button>`).join('')}</div>`:'';
+const src=p=>p?`<p class="src"><a href="https://archive.org/details/20211029_20211029_1751">Hidāyat al-Mustafīd</a>, page ${p}</p>`:'<p class="src">Hidāyat al-Mustafīd has no separate section on this. It is added from al-Marṣafī’s Hidāyat al-Qārī.</p>';
 const card=x=>`<article class="ex" style="--t:var(--${x.r})"><button class="say" data-a="${x.a}" aria-label="Play ${x.q.join(' ').trim()}"><span class="play">${PLAY}</span><span class="q" lang="ar">${q(x)}</span></button>
   <div class="meta"><p class="why">${meets(x)}${x.say?`, said <i>${x.say}</i>`:''}</p><small>“${x.m}”, ${x.s}${x.only?'. The only place in the Qurʼan where these two meet in one word':''}</small><p class="err" data-err="${x.a}" role="status"></p></div>
   <div class="irab">${x.i.map(([a,e],k)=>`<div><p lang="ar" dir="rtl"><b>${x.w[k]}:</b> ${a}</p><p>${mix(e[0].toUpperCase()+e.slice(1))}.</p></div>`).join('')}</div></article>`;
 $('rules').innerHTML=Object.entries(RULES).map(([k,r])=>{const l=[...r.l],xs=EX.filter(x=>x.r===k).sort((a,b)=>l.indexOf(a.l)-l.indexOf(b.l)||a.t-b.t);
   return `<section class="rule" id="${r.id}" style="--t:var(--${k})"><div class="top"><div class="in"><h2>${r.n} ${ar(r.a)}</h2><div class="stars">${l.map(c=>`<span lang="ar">${c}</span>`).join('')}</div></div></div>
-  <div class="in"><p class="def" lang="ar" dir="rtl" style="max-width:none">${r.def}</p><div class="pair"><div><h3>How to say it</h3><p>${mix(r.say)}</p><h3>Why</h3><p>${mix(r.why)}</p></div><div><h3>Take care</h3><p>${mix(r.care)}</p><h3>In the muṣḥaf</h3><p>${mix(r.mark)}</p></div></div>
+  <div class="in"><p class="def" lang="ar" dir="rtl" style="max-width:none">${r.def}</p>${src(r.p)}<div class="pair"><div><h3>How to say it</h3><p>${mix(r.say)}</p><h3>Why</h3><p>${mix(r.why)}</p></div><div><h3>Take care</h3><p>${mix(r.care)}</p><h3>In the muṣḥaf</h3><p>${mix(r.mark)}</p></div></div>
   <div class="poem">${r.poem.map(p=>`<p lang="ar" dir="rtl"><span>${p[0]}</span> <span>${p[1]}</span></p>`).join('')}<p>${r.en}</p></div>
-  <div class="exh"><h3>${xs.length} examples</h3><button class="btn" data-all="${k}"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg><span>Play all</span></button></div><div class="list">${xs.map(card).join('')}</div></div></section>`}).join('');
+  ${bk(k)}<div class="exh"><h3>${xs.length} ${BOOK[k]?"examples with iʻrāb":"examples"}</h3><button class="btn" data-all="${k}"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg><span>Play all</span></button></div><div class="list">${xs.map(card).join('')}</div></div></section>`}).join('');
 $('speciallist').innerHTML=EX.filter(x=>!RULES[x.r]).map(card).join('');
 
 /* opening wall */

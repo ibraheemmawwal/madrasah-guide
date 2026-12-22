@@ -51,6 +51,12 @@ h1{margin:0;font-size:clamp(32px,4.6vw,54px);line-height:1.06;font-weight:800;le
 .keys a{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 8px;border-radius:999px;background:var(--deep);color:#fff;text-decoration:none;font-size:15px}
 .keys i{width:26px;height:26px;clip-path:var(--star);background:var(--t);filter:brightness(1.35)}
 
+.src{margin:0 0 16px;color:var(--soft);font-size:14px}.src a{color:inherit}
+.bks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px}
+.bk{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px;align-items:center;padding:8px 14px;border-radius:14px;background:var(--tint);text-align:start;min-height:64px}
+.bk .ico{width:34px;height:34px;display:grid;place-items:center;clip-path:var(--star);background:var(--t);color:#fff}.bk .ico svg{width:14px;height:14px;fill:currentColor}
+.bk [lang=ar]{display:block;font-size:27px;line-height:1.6;text-align:right;font-weight:500}.bk small{display:block;font-size:13.5px;line-height:1.4;color:var(--soft)}
+.bk.on{box-shadow:0 0 0 2px var(--t)}.bk.on .ico{background:var(--sun);color:var(--sun-ink)}
 /* toolbar */
 .tools{position:sticky;top:0;z-index:5;background:var(--plaster);border-bottom:1px solid var(--line)}
 .tools .in{display:flex;align-items:center;gap:6px 18px;min-height:60px}
@@ -178,9 +184,9 @@ footer{padding-block:24px;font-size:14px;color:var(--soft)}footer a{color:inheri
 <section class="alt" id="special"><div class="in">
   <h2>Special cases</h2>
   <div class="pair">
-    <div><h3>Noon before yāʼ or wāw in one word</h3><p>Idghām does not happen inside one word. You say the noon clearly, which is called iẓhār muṭlaq. Merging would hide the noon and make the word sound like a different one. This happens in only four words in the Qurʼan, all shown below.</p>
+    <div><h3>Noon before yāʼ or wāw in one word</h3><p>Idghām does not happen inside one word. You say the noon clearly, which is called iẓhār muṭlaq. The book gives the reason: if you merged, the word could be mistaken for one with a doubled letter. This happens in only four words in the Qurʼan, all shown below.</p>
       <p lang="ar" dir="rtl" style="font-size:25px">إِلَّا إِذَا كَانَا بِكِلْمَةٍ فَلَا ۞ تُدْغِمْ كَدُنْيَا ثُمَّ صِنْوَانٍ تَلَا</p></div>
-    <div><h3>A silence that stops the merging</h3><p>In 75:27, Ḥafṣ (by the way of al-Shāṭibiyyah) pauses briefly on the noon without taking a breath. This is a sakt, marked with a small <span lang="ar" dir="rtl">س</span>. The pause keeps the noon from merging into the rāʼ.</p>
+    <div><h3>A silence that stops the merging</h3><p>In 75:27, Ḥafṣ (by the way of al-Shāṭibiyyah) pauses briefly on the noon without taking a breath. This is a sakt, marked with a small <span lang="ar" dir="rtl">س</span>. The pause keeps the noon from merging into the rāʼ. The book lists four sakts for Ḥafṣ: 18:1, 36:52, 75:27 and 83:14 (page 33).</p>
       <h3>The opening letters of some surahs</h3><p>In <span lang="ar" dir="rtl">يسٓ ۝ وَالْقُرْآنِ</span> (36:1–2) and <span lang="ar" dir="rtl">نٓ وَالْقَلَمِ</span> (68:1), Ḥafṣ by the same way keeps the noon clear when joining, even though a wāw follows. In <span lang="ar" dir="rtl">طسٓمٓ</span> (26:1 and 28:1), the noon at the end of “sīn” merges into “mīm”. These have no recording here.</p></div>
   </div>
   <div class="list" id="speciallist" style="margin-top:20px"></div>
@@ -189,7 +195,7 @@ footer{padding-block:24px;font-size:14px;color:var(--soft)}footer a{color:inheri
 <section class="quiz" id="quiz"><div class="in"><h2>Which rule is it?</h2><div class="open"><div><div class="box" id="ask"></div><div class="dots" id="dots" aria-hidden="true"></div></div><div id="answer" aria-live="polite"></div></div></div></section>
 </main>
 <footer><div class="in">
-  <p>This lesson follows the reading of Ḥafṣ from ʻĀṣim, by the way of al-Shāṭibiyyah. Recitation: Sheikh Maḥmūd Khalīl al-Ḥuṣarī. Verse text and word timings: <a href="https://quran.com">Quran.com</a>. Iʻrāb follows <a href="https://tafsir.app/iraab-daas/112/4">al-Daʻʻās, Iʻrāb al-Qurʼān</a>, and <a href="https://tafsir.app/iraab-aldarweesh/89/20">al-Darwīsh</a> where al-Daʻʻās says little, with endings checked against the <a href="https://corpus.quran.com">Quranic Arabic Corpus</a>. A page can teach the rule, but learn the sound itself from a teacher who can hear you.</p>
+  <p>The main source is <a href="https://archive.org/details/20211029_20211029_1751">Hidāyat al-Mustafīd fī Aḥkām al-Tajwīd</a> by Muḥammad al-Maḥmūd, known as Abū Rīmah. The definitions, the names and the book’s examples follow it. The meaning of noon sākinah and tanween, the special cases and the extra advice come from other books, mainly al-Marṣafī’s <a href="https://turath.io/book/22869">Hidāyat al-Qārī</a>. This lesson follows the reading of Ḥafṣ from ʻĀṣim, by the way of al-Shāṭibiyyah. Recitation: Sheikh Maḥmūd Khalīl al-Ḥuṣarī. Verse text and word timings: <a href="https://quran.com">Quran.com</a>. Iʻrāb follows <a href="https://tafsir.app/iraab-daas/112/4">al-Daʻʻās, Iʻrāb al-Qurʼān</a>, and <a href="https://tafsir.app/iraab-aldarweesh/89/20">al-Darwīsh</a> where al-Daʻʻās says little, with endings checked against the <a href="https://corpus.quran.com">Quranic Arabic Corpus</a>. A page can teach the rule, but learn the sound itself from a teacher who can hear you.</p>
 </div></footer>
 <audio id="player" preload="none"></audio>
 
@@ -259,38 +265,39 @@ const EX=/*examples*/[
 {"a":"4_57_19","r":"ikhfa","l":"ظ","t":1,"q":["","ظِلࣰّا ظَلِيلًا",""],"m":"deep shade","s":"An-Nisa 4:57","w":["ظِلًّا","ظَلِيلًا"],"i":[["مفعول به ثانٍ منصوب","second object, accusative"],["صفة منصوبة","adjective of “shade”, accusative"]]},
 {"a":"75_27_2","r":"sakt","l":"ر","t":0,"q":["","مَنْ ۜ رَاقٍ",""],"m":"who can cure?","s":"Al-Qiyamah 75:27","w":["مَنْ ۜ","رَاقٍ"],"i":[["اسم استفهام مبني في محل رفع مبتدأ","question noun, the subject"],["خبر مرفوع بضمة مقدَّرة على الياء المحذوفة","predicate, nominative; its ḍammah is hidden on the dropped yāʼ"]]}
 ]/*end*/;
+const BOOK=/*book*/{"izhar":[["2_62_8","مَنْ ءَامَنَ","whoever believed","Al-Baqarah 2:62",7],["book/26_107_3","رَسُولٌ أَمِينٌ","a trustworthy messenger","Ash-Shu'ara 26:107",7],["book/6_26_2","وَيَنْـَٔوْنَ","and they keep away","Al-An'am 6:26",7],["53_4_1","إِنْ هُوَ","it is not…","An-Najm 53:4",7],["book/9_109_16","جُرُفٍ هَارٍ","a crumbling edge","At-Tawbah 9:109",7],["book/6_26_2","يَنْهَوْنَ","they forbid","Al-An'am 6:26",7],["book/38_69_4","مِنْ عِلْمٍ","any knowledge","Sad 38:69",7],["2_181_12","سَمِيعٌ عَلِيمٌ","All-Hearing, All-Knowing","Al-Baqarah 2:181",7],["book/2_171_6","يَنْعِقُ","he shouts","Al-Baqarah 2:171",8],["book/4_79_3","مِنْ حَسَنَةٍ","any good","An-Nisa 4:79",8],["book/24_18_6","عَلِيمٌ حَكِيمٌ","All-Knowing, All-Wise","An-Nur 24:18",8],["book/15_82_2","يَنْحِتُونَ","they used to carve","Al-Hijr 15:82",8],["book/15_47_5","مِنْ غِلٍّ","any ill feeling","Al-Hijr 15:47",8],["book/35_28_16","عَزِيزٌ غَفُورٌ","Almighty, Most Forgiving","Fatir 35:28",8],["book/17_51_15","فَسَيُنْغِضُونَ","then they will shake (their heads)","Al-Isra 17:51",8],["book/3_115_3","مِنْ خَيْرٍ","any good","Ali 'Imran 3:115",8],["book/43_58_13","قَوْمٌ خَصِمُونَ","a people who love to argue","Az-Zukhruf 43:58",8],["book/5_3_12","وَٱلْمُنْخَنِقَةُ","and the strangled animal","Al-Ma'idah 5:3",8]],"ghunnah":[["book/29_2_5","أَن يَقُولُوٓا۟","that they say","Al-'Ankabut 29:2",9],["book/7_52_7","لِقَوْمࣲ يُؤْمِنُونَ","for people who believe","Al-A'raf 7:52",9],["book/42_47_15","مِن مَّلْجَإٍ","any refuge","Ash-Shuraa 42:47",9],["book/31_5_3","هُدࣰى مِّن رَّبِّهِمْ","guidance from their Lord","Luqman 31:5",9],["book/85_20_2","مِن وَرَآئِهِم","from behind them","Al-Buruj 85:20",9],["book/7_52_7","هُدࣰى وَرَحْمَةً","guidance and mercy","Al-A'raf 7:52",9],["book/11_54_1","إِن نَّقُولُ","we only say","Hud 11:54",9],["book/2_58_15","حِطَّةࣱ نَّغْفِرْ","“Relieve us”; We will forgive","Al-Baqarah 2:58",9]],"noghunnah":[["book/2_70_5","يُبَيِّن لَّنَا","to make clear to us","Al-Baqarah 2:70",9],["book/2_2_6","هُدࣰى لِّلْمُتَّقِينَ","guidance for those mindful of Allah","Al-Baqarah 2:2",9],["book/31_5_3","مِن رَّبِّهِمْ","from their Lord","Luqman 31:5",9],["book/2_192_5","غَفُورࣱ رَّحِيمٌ","Most Forgiving, Most Merciful","Al-Baqarah 2:192",9]],"iqlab":[["98_4_7","مِنۢ بَعْدِ","after","Al-Bayyinah 98:4",10],["book/16_11_1","يُنۢبِتُ لَكُم","He makes grow for you","An-Nahl 16:11",10],["58_1_17","سَمِيعُۢ بَصِيرٌ","All-Hearing, All-Seeing","Al-Mujadila 58:1",10],["book/2_10_9","أَلِيمُۢ بِمَا كَانُوا۟","painful, because they used to…","Al-Baqarah 2:10",10]],"ikhfa":[["book/107_5_3","عَن صَلَاتِهِمْ","about their prayer","Al-Ma'un 107:5",11],["book/2_250_12","وَٱنصُرْنَا","and help us","Al-Baqarah 2:250",11],["book/12_9_13","قَوْمࣰا صَـٰلِحِينَ","righteous people","Yusuf 12:9",11]]}/*end*/;
 const ar=(t,c='')=>`<span lang="ar" dir="rtl" class="${c}">${t}</span>`;
 const RULES={
  izhar:{n:'Iẓhār',a:'الإِظْهَارُ الحَلْقِيُّ',l:'ءهعحغخ',short:'say it clearly',id:'izhar',
-  def:'الإِظْهَارُ لُغَةً: البَيَانُ وَالإِيضَاحُ. وَاصْطِلَاحًا: إِخْرَاجُ الحَرْفِ مِنْ مَخْرَجِهِ مِنْ غَيْرِ زِيَادَةٍ فِي غُنَّتِهِ.',
-  say:'The word means “making clear”. Touch the tongue to the gum above the front teeth, say a plain “n”, and move straight to the next letter. Its own small hum is enough, so do not hold or stretch it.',
+  p:7,def:'الإِظْهَارُ لُغَةً: البَيَانُ. وَاصْطِلَاحًا: إِخْرَاجُ كُلِّ حَرْفٍ مِنْ مَخْرَجِهِ مِنْ غَيْرِ غُنَّةٍ.',
+  say:'The word means “making clear”. Touch the tongue to the gum above the front teeth, say a plain “n”, and move straight to the next letter. “Without ghunnah” means you add no hum. The small one inside the noon is enough, so do not hold or stretch it.',
   why:'These six letters come from the throat, and noon comes from the tip of the tongue. They are so far apart that nothing pulls the noon away from its own sound. The furthest are ء and ه, then ع and ح, then غ and خ.',
   care:'Do not bounce the noon as if it had a vowel (“mina” for مَنْ), and do not leave a gap after it.',
-  mark:'The muṣḥaf prints a sukūn sign on the noon, and the two tanween marks sit level, one above the other.',
+  mark:'The muṣḥaf prints a sukūn sign on the noon, and the two tanween marks sit level, one above the other. To remember the six letters, take the first letter of each word in أَخِي هَاكَ عِلْمًا حَازَهُ غَيْرُ خَاسِرِ: “My brother, take this knowledge, gained by one who does not lose.”',
   poem:[['فَالأَوَّلُ الإِظْهَارُ قَبْلَ أَحْرُفِ','لِلْحَلْقِ سِتٍّ رُتِّبَتْ فَلْتَعْرِفِ'],['هَمْزٌ فَهَاءٌ ثُمَّ عَيْنٌ حَاءُ','مُهْمَلَتَانِ ثُمَّ غَيْنٌ خَاءُ']],en:'“The first is iẓhār, before six letters of the throat, arranged in order, so know them: hamzah, then hāʼ, then ʻayn and ḥāʼ without dots, then ghayn and khāʼ.”'},
  ghunnah:{n:'Idghām with ghunnah',a:'الإِدْغَامُ بِغُنَّةٍ',l:'ينمو',short:'merge and hum',id:'idgham',
-  def:'الإِدْغَامُ لُغَةً: الإِدْخَالُ. وَاصْطِلَاحًا: الْتِقَاءُ حَرْفٍ سَاكِنٍ بِحَرْفٍ مُتَحَرِّكٍ بِحَيْثُ يَصِيرَانِ حَرْفًا وَاحِدًا مُشَدَّدًا كَالثَّانِي.',
+  p:8,def:'الإِدْغَامُ لُغَةً: إِدْخَالُ الشَّيْءِ فِي الشَّيْءِ. وَاصْطِلَاحًا: الْتِقَاءُ حَرْفٍ سَاكِنٍ بِمُتَحَرِّكٍ بِحَيْثُ يَصِيرَانِ حَرْفًا مُشَدَّدًا يَرْتَفِعُ اللِّسَانُ عِنْدَهُ ارْتِفَاعَةً وَاحِدَةً.',
   say:'The word means “putting in”. Before ن or م, say one doubled letter and hum for two counts. Before ي or و, let the hum of the noon last two counts as your mouth moves to the next letter, then say that letter once, not doubled. All six idghām letters are gathered in the word يَرْمَلُون, and these four in يَنْمُو.',
   why:'These letters are close to noon. Noon meets itself, mīm has the same hum, and yāʼ and wāw share enough of noon’s qualities to take it in.',
-  care:'With ي and و the hum of the noon stays, so the merging is called incomplete (nāqiṣ). With ن and م you hear only the doubled second letter. In ordinary words, merge only across two words.',
+  care:'The book calls all idghām with ghunnah incomplete (nāqiṣ), because the hum stays. Many scholars use that name only for ي and و, and call ن and م complete, because there you hear only the doubled second letter. You read them the same way whichever name you use. In ordinary words, merge only across two words.',
   mark:'The noon has no sign on it, and the tanween marks are staggered. The next letter has a shaddah when it is ن or م, but not when it is ي or و.',
   poem:[['وَالثَّانِ إِدْغَامٌ بِسِتَّةٍ أَتَتْ','فِي يَرْمَلُونَ عِنْدَهُمْ قَدْ ثَبَتَتْ'],['لَكِنَّهَا قِسْمَانِ قِسْمٌ يُدْغَمَا','فِيهِ بِغُنَّةٍ بِيَنْمُو عُلِمَا']],en:'“The second is idghām, with six letters fixed in the word yarmalūn. They are two groups: one merges with ghunnah, known by the word yanmū.”'},
  noghunnah:{n:'Idghām without ghunnah',a:'الإِدْغَامُ بِغَيْرِ غُنَّةٍ',l:'لر',short:'merge, no hum',id:'idgham-lam-ra',
-  def:'هُوَ إِدْخَالُ النُّونِ السَّاكِنَةِ أَوِ التَّنْوِينِ فِي اللَّامِ أَوِ الرَّاءِ إِدْخَالًا كَامِلًا مِنْ غَيْرِ غُنَّةٍ.',
+  p:'8–9',def:'هُوَ إِدْغَامُ النُّونِ السَّاكِنَةِ أَوِ التَّنْوِينِ فِي اللَّامِ وَالرَّاءِ بِلَا غُنَّةٍ، وَيُسَمَّى كَامِلًا.',
   say:'Drop the noon completely and go straight to a doubled lām or rāʼ. Nothing comes through the nose.',
   why:'Lām and rāʼ are made right beside noon, at the tip of the tongue. They take the noon in fully, so even its hum disappears.',
   care:'Humming here is the common mistake. Pinch your nose as you say it: the sound should not change. Do not roll the rāʼ again and again.',
   mark:'The noon has no sign on it, the tanween marks are staggered, and the lām or rāʼ has a shaddah.',
   poem:[['وَالثَّانِ إِدْغَامٌ بِغَيْرِ غُنَّهْ','فِي اللَّامِ وَالرَّا ثُمَّ كَرِّرَنَّهْ']],en:'“The second group is idghām without ghunnah, in lām and rāʼ. Then know the rāʼ by its repeating quality.” This names a quality of rāʼ. It is not telling you to roll it: keep the repeating hidden, above all when the rāʼ is doubled.'},
  iqlab:{n:'Iqlāb',a:'الإِقْلَابُ',l:'ب',short:'turn it into mīm',id:'iqlab',
-  def:'الإِقْلَابُ لُغَةً: تَحْوِيلُ الشَّيْءِ عَنْ وَجْهِهِ. وَاصْطِلَاحًا: قَلْبُ النُّونِ السَّاكِنَةِ أَوِ التَّنْوِينِ مِيمًا مُخْفَاةً بِغُنَّةٍ عِنْدَ البَاءِ.',
+  p:10,def:'الإِقْلَابُ لُغَةً: تَحْوِيلُ الشَّيْءِ عَنْ وَجْهِهِ. وَاصْطِلَاحًا: جَعْلُ حَرْفٍ مَكَانَ حَرْفٍ آخَرَ مَعَ مُرَاعَاةِ الغُنَّةِ.',
   say:'The word means “turning over”. Before بَاء, change the noon into a hidden mīm, hum for two counts with the lips lightly together, then open them on the bāʼ.',
   why:'Going from noon to bāʼ is heavy on the tongue. Mīm solves it: it comes from the lips like bāʼ, and it hums like noon.',
   care:'Do not press the lips hard, or it becomes a full mīm. Some teachers leave a very small gap between the lips, so follow the way your teacher received it.',
   mark:'A small mīm is printed over the noon, or in place of the second tanween mark.',
   poem:[['وَالثَّالِثُ الإِقْلَابُ عِنْدَ البَاءِ','مِيمًا بِغُنَّةٍ مَعَ الإِخْفَاءِ']],en:'“The third is iqlāb at the letter bāʼ: into a mīm, with ghunnah and with hiding.”'},
  ikhfa:{n:'Ikhfāʼ',a:'الإِخْفَاءُ الحَقِيقِيُّ',l:'صذثكجشقسدطزفتضظ',short:'hide it, with a hum',id:'ikhfa',
-  def:'الإِخْفَاءُ لُغَةً: السَّتْرُ. وَاصْطِلَاحًا: النُّطْقُ بِالحَرْفِ بِصِفَةٍ بَيْنَ الإِظْهَارِ وَالإِدْغَامِ، عَارِيًا عَنِ التَّشْدِيدِ، مَعَ بَقَاءِ الغُنَّةِ فِي الحَرْفِ الأَوَّلِ.',
+  p:10,def:'الإِخْفَاءُ لُغَةً: السَّتْرُ. وَاصْطِلَاحًا: عِبَارَةٌ عَنِ النُّطْقِ بِحَرْفٍ سَاكِنٍ عَارٍ عَنِ التَّشْدِيدِ عَلَى صِفَةٍ بَيْنَ الإِظْهَارِ وَالإِدْغَامِ مَعَ بَقَاءِ الغُنَّةِ فِي الحَرْفِ الأَوَّلِ، وَهُوَ النُّونُ السَّاكِنَةُ وَالتَّنْوِينُ.',
   say:'The word means “covering”. Do not let the tongue touch the place of noon. Move the mouth toward the next letter and hum through the nose for two counts, then say that letter with no doubling.',
   why:'These fifteen letters are not as far from noon as the throat letters, and not close enough to merge. So the noon is said in between: not clear and not merged.',
   care:'The hum takes the weight of the next letter. It is heavy before ص ض ط ظ ق and light before the rest. The noon is most hidden before ط د ت, least hidden before ق ك, and in between for the others.',
@@ -301,7 +308,7 @@ const ABC='ءبتثجحخدذرزسشصضطظعغفقكلمنهوي';
 const LET={ء:'hamzah',ب:'bāʼ',ت:'tāʼ',ث:'thāʼ',ج:'jīm',ح:'ḥāʼ',خ:'khāʼ',د:'dāl',ذ:'dhāl',ر:'rāʼ',ز:'zāy',س:'sīn',ش:'shīn',ص:'ṣād',ض:'ḍād',ط:'ṭāʼ',ظ:'ẓāʼ',ع:'ʻayn',غ:'ghayn',ف:'fāʼ',ق:'qāf',ك:'kāf',ل:'lām',م:'mīm',ن:'noon',ه:'hāʼ',و:'wāw',ي:'yāʼ'};
 const $=i=>document.getElementById(i),of=c=>Object.keys(RULES).find(k=>RULES[k].l.includes(c));
 /* Arabic inside English sentences */
-const mix=t=>t.replace(/[\u0621-\u064A][\u0621-\u0652]*(?: [\u0621-\u064A](?![\u0621-\u0652]))*/g,m=>ar(m));
+const mix=t=>t.replace(/[\u0621-\u064A\u0671][\u0621-\u065F\u0670\u0671\u06DF\u06EB]*(?: (?:\u06DC )?[\u0621-\u064A\u0671][\u0621-\u065F\u0670\u0671\u06DF\u06EB]*| \u06DC [\u0621-\u064A][\u0621-\u0652]*)*/g,m=>ar(m));
 const PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>',STOP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h12v14H6z"/></svg>';
 const q=x=>`${x.q[0]?`<span class="dim">${x.q[0]}</span> `:''}<b>${x.q[1]}</b>${x.q[2]?` <span class="dim">${x.q[2]}</span>`:''}`;
 const meets=x=>`${x.t?'Tanween':'Noon'} before ${ar(x.l)} ${LET[x.l]}`;
@@ -322,14 +329,16 @@ document.addEventListener('click',e=>{
 $('slow').addEventListener('change',()=>{P.playbackRate=P.defaultPlaybackRate=$('slow').checked?.75:1});
 $('irab').addEventListener('change',e=>document.body.classList.toggle('noirab',!e.target.checked));
 
+const bk=k=>BOOK[k]?`<div class="exh"><h3>${BOOK[k].length} examples from the book</h3></div><div class="bks">${BOOK[k].map(([a,t,m,s])=>`<button class="bk" data-a="${a}"><span class="ico">${PLAY}</span><span>${ar(t)}<small>“${m}”, ${s}</small></span></button>`).join('')}</div>`:'';
+const src=p=>p?`<p class="src"><a href="https://archive.org/details/20211029_20211029_1751">Hidāyat al-Mustafīd</a>, page ${p}</p>`:'<p class="src">Hidāyat al-Mustafīd has no separate section on this. It is added from al-Marṣafī’s Hidāyat al-Qārī.</p>';
 const card=x=>`<article class="ex" style="--t:var(--${x.r})"><button class="say" data-a="${x.a}" aria-label="Play ${x.q.join(' ').trim()}"><span class="play">${PLAY}</span><span class="q" lang="ar">${q(x)}</span></button>
   <div class="meta"><p class="why">${meets(x)}${x.say?`, said <i>${x.say}</i>`:''}</p><small>“${x.m}”, ${x.s}</small><p class="err" data-err="${x.a}" role="status"></p></div>
   <div class="irab">${x.i.map(([a,e],k)=>`<div><p lang="ar" dir="rtl"><b>${x.w[k]}:</b> ${a}</p><p>${mix(e[0].toUpperCase()+e.slice(1))}.</p></div>`).join('')}</div></article>`;
 $('rules').innerHTML=Object.entries(RULES).map(([k,r])=>{const l=[...r.l],xs=EX.filter(x=>x.r===k).sort((a,b)=>l.indexOf(a.l)-l.indexOf(b.l)||a.t-b.t);
   return `<section class="rule" id="${r.id}" style="--t:var(--${k})"><div class="top"><div class="in"><h2>${r.n} ${ar(r.a)}</h2><div class="stars">${l.map(c=>`<span lang="ar">${c}</span>`).join('')}</div></div></div>
-  <div class="in"><p class="def" lang="ar" dir="rtl" style="max-width:none">${r.def}</p><div class="pair"><div><h3>How to say it</h3><p>${mix(r.say)}</p><h3>Why</h3><p>${mix(r.why)}</p></div><div><h3>Take care</h3><p>${mix(r.care)}</p><h3>In the muṣḥaf</h3><p>${mix(r.mark)}</p></div></div>
+  <div class="in"><p class="def" lang="ar" dir="rtl" style="max-width:none">${r.def}</p>${src(r.p)}<div class="pair"><div><h3>How to say it</h3><p>${mix(r.say)}</p><h3>Why</h3><p>${mix(r.why)}</p></div><div><h3>Take care</h3><p>${mix(r.care)}</p><h3>In the muṣḥaf</h3><p>${mix(r.mark)}</p></div></div>
   <div class="poem">${r.poem.map(p=>`<p lang="ar" dir="rtl"><span>${p[0]}</span> <span>${p[1]}</span></p>`).join('')}<p>${r.en}</p></div>
-  <div class="exh"><h3>${xs.length} examples</h3><button class="btn" data-all="${k}"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg><span>Play all</span></button></div><div class="list">${xs.map(card).join('')}</div></div></section>`}).join('');
+  ${bk(k)}<div class="exh"><h3>${xs.length} ${BOOK[k]?"examples with iʻrāb":"examples"}</h3><button class="btn" data-all="${k}"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg><span>Play all</span></button></div><div class="list">${xs.map(card).join('')}</div></div></section>`}).join('');
 $('speciallist').innerHTML=EX.filter(x=>x.r==='mutlaq'||x.r==='sakt').map(card).join('');
 
 /* opening wall */

@@ -62,6 +62,12 @@ h1{margin:0;font-size:clamp(32px,4.6vw,54px);line-height:1.06;font-weight:800;le
 .two.v3{grid-template-columns:repeat(3,1fr)}.two.v3 button{gap:6px;font-size:15px}
 .more{font-weight:500}.more a{color:inherit}
 
+.src{margin:0 0 16px;color:var(--soft);font-size:14px}.src a{color:inherit}
+.bks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px}
+.bk{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px;align-items:center;padding:8px 14px;border-radius:14px;background:var(--tint);text-align:start;min-height:64px}
+.bk .ico{width:34px;height:34px;display:grid;place-items:center;clip-path:var(--star);background:var(--t);color:#fff}.bk .ico svg{width:14px;height:14px;fill:currentColor}
+.bk [lang=ar]{display:block;font-size:27px;line-height:1.6;text-align:right;font-weight:500}.bk small{display:block;font-size:13.5px;line-height:1.4;color:var(--soft)}
+.bk.on{box-shadow:0 0 0 2px var(--t)}.bk.on .ico{background:var(--sun);color:var(--sun-ink)}
 /* toolbar */
 .tools{position:sticky;top:0;z-index:5;background:var(--plaster);border-bottom:1px solid var(--line)}
 .tools .in{display:flex;align-items:center;gap:6px 18px;min-height:60px}
@@ -155,7 +161,7 @@ footer{padding-block:24px;font-size:14px;color:var(--soft)}footer a{color:inheri
   <h2>What they are</h2>
   <div class="pair">
     <div><h3>Ghunnah</h3><p class="def" lang="ar" dir="rtl">الغُنَّةُ: صَوْتٌ لَذِيذٌ مُرَكَّبٌ فِي جِسْمِ النُّونِ وَالمِيمِ، لَا عَمَلَ لِلِّسَانِ فِيهِ، وَمَخْرَجُهُ الخَيْشُومُ.</p>
-      <p>A pleasant hum that is part of every noon and meem. The tongue does not make it. It comes from the khayshūm, the passage at the back of the nose. To feel it, say <span lang="ar" dir="rtl">مّ</span> and pinch your nose: the sound stops.</p></div>
+      <p>A pleasant hum that is part of every noon and meem. The tongue does not make it. It comes from the khayshūm, the furthest part of the nose (Hidāyat al-Mustafīd, page 29). To feel it, say <span lang="ar" dir="rtl">مّ</span> and pinch your nose: the sound stops.</p></div>
     <div><h3>Noon and meem mushaddad</h3><p class="def" lang="ar" dir="rtl">النُّونُ وَالمِيمُ المُشَدَّدَتَانِ: يَجِبُ إِظْهَارُ غُنَّتِهِمَا بِمِقْدَارِ حَرَكَتَيْنِ، وَصْلًا وَوَقْفًا.</p>
       <p>A noon or meem with a shaddah: <span lang="ar" dir="rtl">نّ مّ</span>. Hum on it for two counts every time, whether you carry on reading or stop. Each one is called a letter of ghunnah.</p></div>
   </div>
@@ -163,7 +169,7 @@ footer{padding-block:24px;font-size:14px;color:var(--soft)}footer a{color:inheri
   <table class="diff" style="margin-top:4px"><thead><tr><th>Level</th><th>Where</th><th>Strength</th><th>Length</th></tr></thead><tbody>
     <tr><th>1. Shaddah</th><td data-l="Where"><span lang="ar" dir="rtl">نّ مّ</span></td><td data-l="Strength">Strongest</td><td data-l="Length">Two counts</td></tr><tr><th>2. Merged</th><td data-l="Where">Noon sākinah or tanween before <span lang="ar" dir="rtl">ي و</span></td><td data-l="Strength">Full</td><td data-l="Length">Two counts</td></tr><tr><th>3. Hidden</th><td data-l="Where">Ikhfāʼ, iqlāb and ikhfāʼ shafawī</td><td data-l="Strength">Full</td><td data-l="Length">Two counts</td></tr><tr><th>4. Clear</th><td data-l="Where">Noon or meem sākinah said with iẓhār</td><td data-l="Strength">Light</td><td data-l="Length">Not stretched</td></tr><tr><th>5. With a vowel</th><td data-l="Where">Noon or meem with a fatḥah, kasrah or ḍammah</td><td data-l="Strength">Lightest</td><td data-l="Length">Not stretched</td></tr>
   </tbody></table>
-  <p style="max-width:70ch;margin:18px 0 0">Most scholars count these five. Others count only the first three, and al-Shāṭibī’s words seem to say the same. They mean the full hum, not the small trace that is always there, so the difference is only in the wording.</p>
+  <p style="max-width:70ch;margin:18px 0 0">Hidāyat al-Mustafīd does not list these levels. They come from al-Marṣafī. Most scholars count these five. Others count only the first three, and al-Shāṭibī’s words seem to say the same. They mean the full hum, not the small trace that is always there, so the difference is only in the wording.</p>
 </div></section>
 
 <section class="alt"><div class="in">
@@ -200,7 +206,7 @@ footer{padding-block:24px;font-size:14px;color:var(--soft)}footer a{color:inheri
 <section class="quiz" id="quiz"><div class="in"><h2>Which level is it?</h2><p style="margin:0">Judge only the coloured letter.</p><div class="open"><div><div class="box" id="ask"></div><div class="dots" id="dots" aria-hidden="true"></div></div><div id="answer" aria-live="polite"></div></div></div></section>
 </main>
 <footer><div class="in">
-  <p>The five levels are as set out by al-Marṣafī in <a href="https://turath.io/book/22869?page=149">Hidāyat al-Qārī</a>. This lesson follows the reading of Ḥafṣ from ʻĀṣim, by the way of al-Shāṭibiyyah. Recitation: Sheikh Maḥmūd Khalīl al-Ḥuṣarī. Verse text and word timings: <a href="https://quran.com">Quran.com</a>. Iʻrāb follows <a href="https://tafsir.app/iraab-daas/112/4">al-Daʻʻās, Iʻrāb al-Qurʼān</a>, and <a href="https://tafsir.app/iraab-aldarweesh/89/20">al-Darwīsh</a> where al-Daʻʻās says little, with endings checked against the <a href="https://corpus.quran.com">Quranic Arabic Corpus</a>. A page can teach the rule, but learn the sound itself from a teacher who can hear you.</p>
+  <p>The main source is <a href="https://archive.org/details/20211029_20211029_1751">Hidāyat al-Mustafīd fī Aḥkām al-Tajwīd</a> by Muḥammad al-Maḥmūd, known as Abū Rīmah. The rule of the shaddah and the book’s examples follow it. The five levels are as set out by al-Marṣafī in <a href="https://turath.io/book/22869?page=149">Hidāyat al-Qārī</a>. This lesson follows the reading of Ḥafṣ from ʻĀṣim, by the way of al-Shāṭibiyyah. Recitation: Sheikh Maḥmūd Khalīl al-Ḥuṣarī. Verse text and word timings: <a href="https://quran.com">Quran.com</a>. Iʻrāb follows <a href="https://tafsir.app/iraab-daas/112/4">al-Daʻʻās, Iʻrāb al-Qurʼān</a>, and <a href="https://tafsir.app/iraab-aldarweesh/89/20">al-Darwīsh</a> where al-Daʻʻās says little, with endings checked against the <a href="https://corpus.quran.com">Quranic Arabic Corpus</a>. A page can teach the rule, but learn the sound itself from a teacher who can hear you.</p>
 </div></footer>
 <audio id="player" preload="none"></audio>
 
@@ -244,10 +250,11 @@ const EX=/*examples*/[
 {"a":"meem/112_3_1","l":"ي","q":["","لَمْ يَلِدْ","وَلَمْ يُولَدْ"],"m":"He does not beget","s":"Al-Ikhlas 112:3","w":["لَمْ","يَلِدْ"],"i":[["حرف نفي وجزم وقلب","negates the verb and makes it jussive"],["فعل مضارع مجزوم بـ«لم» وعلامة جزمه السكون، وفاعله مستتر","present verb, jussive after lam, shown by its sukūn; hidden subject"]],"r":"clear","c":"Meem","h":[2,4]},
 {"a":"meem/109_6_1","l":"د","q":["","لَكُمْ دِينُكُمْ","وَلِىَ دِينِ"],"m":"for you is your religion","s":"Al-Kafirun 109:6","w":["لَكُمْ","دِينُكُمْ"],"i":[["جار ومجرور خبر مقدَّم","preposition with its pronoun, the predicate placed first"],["مبتدأ مؤخَّر مرفوع، و«كم» مضاف إليه","subject placed last, nominative; kum is second in the iḍāfah"]],"r":"clear","c":"Meem","h":[4,6]}
 ]/*end*/;
+const BOOK=/*book*/{"shaddah":[["ghunnah/114_6_2","ٱلْجِنَّةِ","the jinn (and mankind)","An-Nas 114:6",12],["ghunnah/102_4_1","ثُمَّ","then","At-Takathur 102:4",12],["book/12_22_1","وَلَمَّا","and when","Yusuf 12:22",12]]}/*end*/;
 const ar=(t,c='')=>`<span lang="ar" dir="rtl" class="${c}">${t}</span>`;
 const RULES={
  shaddah:{n:'With a shaddah',a:'المُشَدَّدُ',l:'نم',short:'strongest hum, two counts',id:'shaddah',
-  def:'هُوَ النُّونُ وَالمِيمُ المُشَدَّدَتَانِ، فِي اسْمٍ أَوْ فِعْلٍ أَوْ حَرْفٍ، فِي وَسَطِ الكَلِمَةِ أَوْ آخِرِهَا، وَغُنَّتُهُمَا أَكْمَلُ مَا تَكُونُ.',
+  p:12,def:'حُكْمُ المِيمِ وَالنُّونِ المُشَدَّدَتَيْنِ: إِظْهَارُ غُنَّتِهِمَا حَالَ تَشْدِيدِهِمَا، فَالغُنَّةُ لَازِمَةٌ لَهُمَا.',
   say:'Go into the letter, hold it, and hum through the nose for two counts. Then release it on its vowel. For ن the tip of the tongue stays up. For م the lips stay closed.',
   why:'A letter with a shaddah is really two: the first without a vowel, the second with one. Holding both gives the hum its fullest room.',
   care:'Do not rush it, and do not stretch the vowel before it: إِنَّ is not “iinna”. Do not let the hum grow longer than two counts.',
@@ -281,7 +288,7 @@ const ABC='ءبتثجحخدذرزسشصضطظعغفقكلمنهوي';
 const LET={ء:'hamzah',ب:'bāʼ',ت:'tāʼ',ث:'thāʼ',ج:'jīm',ح:'ḥāʼ',خ:'khāʼ',د:'dāl',ذ:'dhāl',ر:'rāʼ',ز:'zāy',س:'sīn',ش:'shīn',ص:'ṣād',ض:'ḍād',ط:'ṭāʼ',ظ:'ẓāʼ',ع:'ʻayn',غ:'ghayn',ف:'fāʼ',ق:'qāf',ك:'kāf',ل:'lām',م:'mīm',ن:'noon',ه:'hāʼ',و:'wāw',ي:'yāʼ'};
 const $=i=>document.getElementById(i),of=c=>Object.keys(RULES).find(k=>RULES[k].l.includes(c));
 /* Arabic inside English sentences */
-const mix=t=>t.replace(/[\u0621-\u064A][\u0621-\u0652]*(?: [\u0621-\u064A](?![\u0621-\u0652]))*/g,m=>ar(m));
+const mix=t=>t.replace(/[\u0621-\u064A\u0671][\u0621-\u065F\u0670\u0671\u06DF\u06EB]*(?: (?:\u06DC )?[\u0621-\u064A\u0671][\u0621-\u065F\u0670\u0671\u06DF\u06EB]*| \u06DC [\u0621-\u064A][\u0621-\u0652]*)*/g,m=>ar(m));
 const PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>',STOP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h12v14H6z"/></svg>';
 const q=x=>{const [a,b]=x.h,t=x.q[1];return `${x.q[0]?`<span class="dim">${x.q[0]}</span> `:''}<b>${t.slice(0,a)}<mark>${t.slice(a,b)}</mark>${t.slice(b)}</b>${x.q[2]?` <span class="dim">${x.q[2]}</span>`:''}`};
 const next=x=>`${ar(x.l)} ${LET[x.l]}`;
@@ -303,14 +310,16 @@ document.addEventListener('click',e=>{
 $('slow').addEventListener('change',()=>{P.playbackRate=P.defaultPlaybackRate=$('slow').checked?.75:1});
 $('irab').addEventListener('change',e=>document.body.classList.toggle('noirab',!e.target.checked));
 
+const bk=k=>BOOK[k]?`<div class="exh"><h3>${BOOK[k].length} examples from the book</h3></div><div class="bks">${BOOK[k].map(([a,t,m,s])=>`<button class="bk" data-a="${a}"><span class="ico">${PLAY}</span><span>${ar(t)}<small>“${m}”, ${s}</small></span></button>`).join('')}</div>`:'';
+const src=p=>p?`<p class="src"><a href="https://archive.org/details/20211029_20211029_1751">Hidāyat al-Mustafīd</a>, page ${p}</p>`:'<p class="src">Hidāyat al-Mustafīd has no separate section on this. It is added from al-Marṣafī’s Hidāyat al-Qārī.</p>';
 const card=x=>`<article class="ex" style="--t:var(--${x.r})"><button class="say" data-a="${x.a}" aria-label="Play ${x.q.join(' ').trim()}"><span class="play">${PLAY}</span><span class="q" lang="ar">${q(x)}</span></button>
   <div class="meta"><p class="why">${meets(x)}${x.say?`, said <i>${x.say}</i>`:''}</p><small>“${x.m}”, ${x.s}</small><p class="err" data-err="${x.a}" role="status"></p></div>
   <div class="irab">${x.i.map(([a,e],k)=>`<div><p lang="ar" dir="rtl"><b>${x.w[k]}:</b> ${a}</p><p>${mix(e[0].toUpperCase()+e.slice(1))}.</p></div>`).join('')}</div></article>`;
 $('rules').innerHTML=Object.entries(RULES).map(([k,r])=>{const l=[...r.l],xs=EX.filter(x=>x.r===k&&!x.v);
   return `<section class="rule" id="${r.id}" style="--t:var(--${k})"><div class="top"><div class="in"><h2>${r.n} ${ar(r.a)}</h2><div class="stars">${l.map(c=>`<span lang="ar">${c}</span>`).join('')}</div></div></div>
-  <div class="in"><p class="def" lang="ar" dir="rtl" style="max-width:none">${r.def}</p><div class="pair"><div><h3>How to say it</h3><p>${mix(r.say)}</p><h3>Why</h3><p>${mix(r.why)}</p></div><div><h3>Take care</h3><p>${mix(r.care)}</p><h3>In the muṣḥaf</h3><p>${mix(r.mark)}</p></div></div>
+  <div class="in"><p class="def" lang="ar" dir="rtl" style="max-width:none">${r.def}</p>${src(r.p)}<div class="pair"><div><h3>How to say it</h3><p>${mix(r.say)}</p><h3>Why</h3><p>${mix(r.why)}</p></div><div><h3>Take care</h3><p>${mix(r.care)}</p><h3>In the muṣḥaf</h3><p>${mix(r.mark)}</p></div></div>
   ${r.more?`<p class="more" style="margin-top:14px">Learn the full rule: ${r.more}.</p>`:''}
-  <div class="exh"><h3>${xs.length} examples</h3><button class="btn" data-all="${k}"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg><span>Play all</span></button></div><div class="list">${xs.map(card).join('')}</div></div></section>`}).join('');
+  ${bk(k)}<div class="exh"><h3>${xs.length} ${BOOK[k]?"examples with iʻrāb":"examples"}</h3><button class="btn" data-all="${k}"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg><span>Play all</span></button></div><div class="list">${xs.map(card).join('')}</div></div></section>`}).join('');
 $('speciallist').innerHTML=['heavy','light','stop'].flatMap(v=>EX.filter(x=>x.v===v)).map(card).join('');
 
 /* opening ladder */
