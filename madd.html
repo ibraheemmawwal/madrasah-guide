@@ -155,7 +155,7 @@ footer{padding-block:24px;font-size:14px;color:var(--soft)}footer a{color:inheri
 <main>
 <div class="stage"><div class="in">
   <h1>Madd</h1>
-  <p class="sub">Madd means stretching the sound on a letter of madd. There is one natural madd and thirteen longer kinds. Tap a kind to hear it.</p>
+  <p class="sub">Madd means stretching the sound on a letter of madd. There is one natural madd and thirteen other kinds. Tap a kind to hear it.</p>
   <div class="open">
     <div><div class="kinds" id="kinds" role="group" aria-label="The kinds of madd, in the order of the book"></div>
       <div class="legend" aria-hidden="true"><span style="--t:var(--none)"><i></i>No cause</span><span style="--t:var(--hamz)"><i></i>Hamzah</span><span style="--t:var(--sukun)"><i></i>Sukūn</span><span style="--t:var(--other)"><i></i>Special cases</span></div></div>
@@ -217,7 +217,7 @@ footer{padding-block:24px;font-size:14px;color:var(--soft)}footer a{color:inheri
   <h2>All the kinds in one table</h2>
   <p style="max-width:70ch;margin:0">The order and names are the book’s. Tap a word to hear it, or a name to go to its section.</p>
   <table class="diff"><thead><tr><th>Kind</th><th>What causes it</th><th>Counts</th><th>Hear it</th></tr></thead><tbody id="table"></tbody></table>
-  <p class="src" style="margin-top:14px">An asterisk marks a length that the book does not give in its section on that kind. They are added from Hidāyat al-Qārī by al-Marṣafī: pages <a href="https://turath.io/book/22869?page=294">294</a> (badal), <a href="https://turath.io/book/22869?page=291">291</a> (līn), <a href="https://turath.io/book/22869?page=301">301</a> (farq) and <a href="https://turath.io/book/22869?page=234">234</a> (natural madd, which tamkīn follows).</p>
+  <p class="src" style="margin-top:14px">An asterisk marks a length that is not the book’s. For muttaṣil the book says 5, for munfaṣil 2, 4 or 5 by speed, and for long ṣilah 5 or 2. The lengths here are the ones read by the way of al-Shāṭibiyyah. For badal, līn, farq and tamkīn the book gives no length. All of these come from Hidāyat al-Qārī by al-Marṣafī: pages <a href="https://turath.io/book/22869?page=241">241</a> (muttaṣil), <a href="https://turath.io/book/22869?page=244">244</a> (munfaṣil), <a href="https://turath.io/book/22869?page=321">321</a> (ṣilah), <a href="https://turath.io/book/22869?page=294">294</a> (badal), <a href="https://turath.io/book/22869?page=291">291</a> (līn), <a href="https://turath.io/book/22869?page=301">301</a> (farq) and <a href="https://turath.io/book/22869?page=234">234</a> (natural madd, which tamkīn follows).</p>
 </div></section>
 
 <div id="rules"></div>
@@ -311,7 +311,7 @@ const RULES={
   care:'The book says that making it shorter than one alif is ḥarām. If you shorten the alif of قَالَ, you lose a letter of the Qurʼan. Do not stretch it to three or four counts either.',
   mark:'The madd letter has no maddah sign ( ٓ ) above it. A small alif, wāw or yāʼ counts as a full letter of madd.',
   poem:[['وَالمَدُّ أَصْلِيٌّ وَفَرْعِيٌّ لَهُ','وَسَمِّ أَوَّلًا طَبِيعِيًّا وَهُوْ'],['مَا لَا تَوَقُّفٌ لَهُ عَلَى سَبَبْ','وَلَا بِدُونِهِ الحُرُوفُ تُجْتَلَبْ'],'Madd is original or branch. Call the first natural. It does not depend on a cause, and the letters cannot be produced without it.']},
- muttasil:{g:'hamz',s:'Muttaṣil',n:'Joined madd',tl:'al-madd al-wājib al-muttaṣil',a:'المَدُّ الوَاجِبُ المُتَّصِلُ',c:[4,5],len:'4 or 5 counts',p:17,
+ muttasil:{g:'hamz',s:'Muttaṣil',n:'Joined madd',tl:'al-madd al-wājib al-muttaṣil',a:'المَدُّ الوَاجِبُ المُتَّصِلُ',c:[4,5],len:'4 or 5 counts',star:1,p:17,
   def:'هُوَ أَنْ يَكُونَ المَدُّ وَالهَمْزَةُ فِي كَلِمَةٍ وَاحِدَةٍ، وَقَدْرُ مَدِّهِ خَمْسُ حَرَكَاتٍ.',tr:'It is when the madd and the hamzah are in one word. Its length is five counts.',
   cause:'A hamzah after the madd letter',where:'Both in the same word',
   say:'Stretch the madd letter for the full length, then say the hamzah clearly.',
@@ -320,7 +320,7 @@ const RULES={
   mark:'A maddah sign is above the madd letter, and a hamzah follows it.',
   add:`The book says five. For Ḥafṣ by the way of al-Shāṭibiyyah, four and five are both read, and four is better known. When you stop on a hamzah at the end of a word, as in جَآءَ, six counts are also allowed (${HQ(241)}).`,
   poem:[['فَوَاجِبٌ إِنْ جَاءَ هَمْزٌ بَعْدَ مَدْ','فِي كِلْمَةٍ وَذَا بِمُتَّصِلٍ يُعَدْ'],'It is required when a hamzah comes after a madd in one word, and this is counted as joined.']},
- munfasil:{g:'hamz',s:'Munfaṣil',n:'Separated madd',tl:'al-madd al-jāʼiz al-munfaṣil',a:'المَدُّ الجَائِزُ المُنْفَصِلُ',c:[4,5],len:'4 or 5 counts',p:17,
+ munfasil:{g:'hamz',s:'Munfaṣil',n:'Separated madd',tl:'al-madd al-jāʼiz al-munfaṣil',a:'المَدُّ الجَائِزُ المُنْفَصِلُ',c:[4,5],len:'4 or 5 counts',star:1,p:17,
   def:'هُوَ مَا كَانَ حَرْفُ المَدِّ فِي كَلِمَةٍ وَالهَمْزَةُ فِي كَلِمَةٍ أُخْرَى.',tr:'It is when the letter of madd is in one word and the hamzah is in another word.',
   cause:'A hamzah after the madd letter',where:'The madd letter ends one word, and the hamzah starts the next',
   say:'The book gives the length by speed: two counts in quick reading (ḥadr), four in medium reading (tadwīr) and five in slow reading (tartīl).',
@@ -369,7 +369,7 @@ const RULES={
   name:'Mukhaffaf means light, because the letter after the madd has a sukūn and no shaddah.',
   care:'The word آلْآنَ is the only example, twice in Sūrat Yūnus. Only its first alif is lāzim. The alif after the lām is two counts.',
   mark:'A maddah sign above the first alif, then a lām with a sukūn.',
-  add:`There is a second correct way here: soften the second hamzah (tas-hīl), and then the first madd is not there at all. The alif after the lām keeps its two counts (${HQ(257)}). Learn that sound from a teacher.`},
+  add:`There is a second correct way here: soften the second hamzah (tas-hīl) (${HQ(257)}). Then the first madd is not there at all, and only the alif after the lām keeps its two counts. Learn that sound from a teacher.`},
  harfi:{g:'sukun',s:'Lāzim ḥarfī',n:'Required madd in a letter name',tl:'al-madd al-lāzim al-ḥarfī al-mushbaʻ',a:'المَدُّ اللَّازِمُ الحَرْفِيُّ المُشْبَعُ',c:[6],len:'6 counts',p:'19 and 20',
   def:'هُوَ أَنْ يُوجَدَ حَرْفٌ فِي فَوَاتِحِ السُّوَرِ هِجَاؤُهُ ثَلَاثَةُ أَحْرُفٍ، أَوْسَطُهَا حَرْفُ مَدٍّ، وَالثَّالِثُ سَاكِنٌ.',tr:'It is when one of the letters that open the surahs has a name of three letters: the middle one is a letter of madd and the third is silent.',
   cause:'A sukūn at the end of the letter’s name',where:'The separate letters that open some surahs',
@@ -398,7 +398,7 @@ const RULES={
   mark:'A sukūn sign on و or ي, with a fatḥah before it. No maddah sign is printed.',
   add:`The book names the two letters but gives no length. When you stop, two, four and six counts are all allowed (${HQ(291)}).`,
   poem:[['وَاللِّينُ مِنْهَا اليَا وَوَاوٌ سُكِّنَا','إِنِ انْفِتَاحٌ قَبْلَ كُلٍّ أُعْلِنَا'],'From them, yāʼ and wāw are letters of līn when they are silent and a fatḥah is heard before each.']},
- silah:{g:'other',s:'Ṣilah',n:'Madd of the pronoun hāʼ',tl:'madd al-ṣilah',a:'مَدُّ الصِّلَةِ',c:[2,5],len:'Short: 2 counts. Long: 4 or 5',p:'21 and 22',
+ silah:{g:'other',s:'Ṣilah',n:'Madd of the pronoun hāʼ',tl:'madd al-ṣilah',a:'مَدُّ الصِّلَةِ',c:[2,5],len:'Short: 2 counts. Long: 4 or 5',star:1,p:'21 and 22',
   def:'هُوَ حَرْفُ مَدٍّ زَائِدٌ مُقَدَّرٌ بَعْدَ هَاءِ الضَّمِيرِ.',tr:'It is an extra letter of madd, understood but not written in full, after the hāʼ of the pronoun.',
   cause:'The pronoun hāʼ, “him” or “it”, between two letters with vowels',where:'The end of a word, when you join it to the next',
   say:'A hāʼ with a ḍammah sounds as if a wāw follows it: lahū. A hāʼ with a kasrah sounds as if a yāʼ follows it: bihī.',
@@ -484,7 +484,7 @@ $('kinds').addEventListener('click',e=>{const b=e.target.closest('button');if(b)
 
 /* quiz: names that could also be argued for a word are never offered beside the right one */
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const NEAR=[['natural','badal','iwad','harfitwo','tamkin','silah'],['arid','lin'],['farq','kalimi','kalimilight','badal'],['harfi','harfitwo','kalimi','kalimilight'],['munfasil','silah']];
+const NEAR=[['natural','badal','iwad','harfitwo','tamkin','silah'],['arid','lin'],['farq','kalimi','kalimilight','badal'],['harfi','harfitwo','kalimi','kalimilight'],['harfi','lin'],['munfasil','silah']];
 const clash=(a,b)=>NEAR.some(g=>g.includes(a)&&g.includes(b));
 let Z;
 function fresh(){Z={qs:shuffle(KEYS).slice(0,10).map(k=>{const x=shuffle(EX.filter(x=>x.r===k&&x.v!=='none'))[0];return {x,o:shuffle([k,...shuffle(KEYS.filter(o=>o!==k&&!clash(o,k))).slice(0,3)])}}),i:0,m:[],p:null}}
