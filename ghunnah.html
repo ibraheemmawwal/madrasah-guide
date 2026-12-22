@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shaddah and ghunnah</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;700;800&family=Scheherazade+New:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--sun:#ffc93f;--sun-ink:#2b1a00;
+--plaster:light-dark(#fff,#141a2c);--ink:light-dark(#171d30,#eef1fa);--soft:light-dark(#545d75,#aeb8d0);--line:light-dark(#d9deea,#2f3953);--tint:light-dark(#edf1f8,#1d2640);--below:light-dark(#edf1f8,#0c1120);
+--izhar:#1f4b99;--ghunnah:#27703f;--noghunnah:#0f7079;--iqlab:#8a2f6b;--shaddah:#8c1f3c;--merged:#27703f;--hidden:#9c570c;--clear:#1f4b99;--vowelled:#4a429f;
+--wall:light-dark(#22356b,#121b38);--deep:light-dark(#152349,#0a1024);
+--star:polygon(100% 50%,85.36% 64.64%,85.36% 85.36%,64.64% 85.36%,50% 100%,35.36% 85.36%,14.64% 85.36%,14.64% 64.64%,0 50%,14.64% 35.36%,14.64% 14.64%,35.36% 14.64%,50% 0,64.64% 14.64%,85.36% 14.64%,85.36% 35.36%)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--plaster);color:var(--ink);font:16px/1.6 Alexandria,system-ui,sans-serif;overflow-x:clip}
+[lang=ar]{font-family:"Scheherazade New","Noto Naskh Arabic","Geeza Pro",serif;line-height:1.8}
+p [lang=ar],li [lang=ar],td [lang=ar]{font-size:1.5em;line-height:1.3}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.in{width:100%;max-width:1200px;margin-inline:auto;padding-inline:max(3vw,16px)}
+header{background:var(--deep);color:#fff}
+header .in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
+.brand{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:700}.brand i{width:30px;height:30px;background:var(--sun);clip-path:var(--star)}
+nav.site{display:flex;gap:4px;padding:4px;border-radius:999px;background:rgb(0 0 0/.3)}
+nav.site a{display:flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;color:#fff;text-decoration:none;font-weight:500}
+nav.site a[aria-current]{background:#fff;color:#171d30}
+
+/* opening: letter wall and arch */
+.stage{color:#fff;background:var(--wall) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 100 100'%3E%3Cpath d='M100 50 85.36 64.64V85.36H64.64L50 100 35.36 85.36H14.64V64.64L0 50 14.64 35.36V14.64H35.36L50 0 64.64 14.64H85.36V35.36Z' fill='none' stroke='%23fff' stroke-opacity='.08' stroke-width='1.2'/%3E%3C/svg%3E");padding-block:28px 40px}
+h1{margin:0;font-size:clamp(32px,4.6vw,54px);line-height:1.06;font-weight:800;letter-spacing:-.015em}
+.stage .sub{margin:10px 0 26px;font-size:18px;max-width:60ch}
+.open{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.niche{position:relative;container-type:inline-size;color:var(--ink)}
+.niche>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.frame{fill:var(--deep)}.rim{fill:none;stroke:var(--sun);stroke-width:2.5}.shade{fill:light-dark(#c9d1e2,#070a14)}.face{fill:var(--plaster)}
+#show{position:relative;min-height:min(470px,92cqi);padding:74px 7.5% 24px;text-align:center;display:flex;flex-direction:column;justify-content:flex-end}
+#show .q{margin:auto 0;font-size:clamp(40px,13cqi,74px);line-height:1.6;font-weight:500}
+#show .q.long{font-size:clamp(27px,8.2cqi,46px);margin-top:44px}#show .q.longer{font-size:clamp(23px,6.6cqi,37px);margin-top:44px}
+#show .r{margin:0 0 2px;font-weight:700;font-size:20px}#show .m{margin:0 0 14px;color:var(--soft)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.two button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;border-radius:12px;background:var(--tint);font-weight:700}
+.two button[aria-pressed=true]{background:var(--t);color:#fff}
+.letters{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));direction:rtl;container-type:inline-size}
+.letters button{position:relative;aspect-ratio:1;color:#fff;isolation:isolate}
+.letters button::before,.letters button::after{content:"";position:absolute;inset:2.5%;clip-path:var(--star);background:var(--t);z-index:-2}
+.letters button::after{inset:9%;z-index:-1;background:linear-gradient(145deg,rgb(255 255 255/.24),rgb(255 255 255/.03) 55%)}
+.letters span{font-size:clamp(24px,6.6cqi,42px);line-height:1;font-weight:700;display:block;margin-top:-.18em}
+.letters button[aria-pressed=true]{color:var(--sun-ink)}.letters button[aria-pressed=true]::before{background:var(--sun);inset:0}
+.letters button:focus-visible{outline:0}.letters button:focus-visible::before{background:var(--sun)}.letters button:focus-visible{color:var(--sun-ink)}
+.keys{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.keys a{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 8px;border-radius:999px;background:var(--deep);color:#fff;text-decoration:none;font-size:15px}
+.keys i{width:26px;height:26px;clip-path:var(--star);background:var(--t);filter:brightness(1.35)}
+
+.ladder{display:grid;gap:10px}
+.ladder button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;min-height:66px;width:calc(100% - var(--n)*8%);padding:8px 18px 8px 10px;border-radius:16px;background:var(--deep);color:#fff;text-align:start;line-height:1.3}
+.ladder .no{width:48px;height:48px;display:grid;place-items:center;clip-path:var(--star);background:var(--t);filter:brightness(1.3);font-weight:800;font-size:19px}
+.ladder b{display:block;font-size:17px}.ladder small{font-size:14px;color:#cfd8f0}
+.pips{display:flex;gap:4px;align-items:flex-end}.pips i{width:6px;border-radius:3px;background:#fff;opacity:.2}.pips i.f{opacity:1;background:var(--sun)}
+.ladder button[aria-pressed=true]{background:#fff;color:#171d30}.ladder button[aria-pressed=true] small{color:#545d75}.ladder button[aria-pressed=true] .pips i{background:#171d30}
+.q b{color:var(--ink)!important}.q mark{background:none;color:light-dark(var(--t),color-mix(in oklab,var(--t),#fff 50%))}
+.two.v3{grid-template-columns:repeat(3,1fr)}.two.v3 button{gap:6px;font-size:15px}
+.more{font-weight:500}.more a{color:inherit}
+
+/* toolbar */
+.tools{position:sticky;top:0;z-index:5;background:var(--plaster);border-bottom:1px solid var(--line)}
+.tools .in{display:flex;align-items:center;gap:6px 18px;min-height:60px}
+.jump{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}
+.jump a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px}.jump a:hover{background:var(--tint)}
+.switch{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:15px;cursor:pointer;flex:none}
+.switch input{appearance:none;width:44px;height:26px;margin:0;border-radius:99px;background:light-dark(#a9b3c9,#46527a);position:relative;cursor:pointer}
+.switch input::after{content:"";position:absolute;inset:3px auto 3px 3px;width:20px;border-radius:50%;background:#fff}.switch input:checked{background:var(--ghunnah)}.switch input:checked::after{left:21px}
+
+section{padding-block:44px}
+h2{margin:0 0 14px;font-size:clamp(28px,3.6vw,42px);line-height:1.1;font-weight:800;letter-spacing:-.01em}
+h3{margin:0 0 4px;font-size:18px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:28px clamp(24px,4vw,56px)}
+.pair p,.rule p{margin:0 0 12px;max-width:66ch}
+.def{font-size:25px;line-height:1.75!important;margin:0 0 8px!important}
+table{width:100%;border-collapse:collapse;margin-top:18px}
+th,td{text-align:start;padding:12px 14px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{border-bottom:2px solid var(--ink)}tbody th{width:19%;font-weight:700}
+.case{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.case div{padding:14px 18px;border-radius:14px;background:var(--plaster)}.case [lang=ar]{display:block;font-size:44px;line-height:1.7}
+.alt{background:var(--below)}
+
+.rule{padding:0 0 46px}
+.top{background:var(--t);color:#fff;padding-block:26px;margin-bottom:26px}
+.top .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 30px}
+.top h2{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px}.top h2 [lang=ar]{font-size:1.15em;line-height:1.3;font-weight:700}
+.stars{display:flex;flex-wrap:wrap;direction:rtl}.stars span{width:50px;height:50px;display:grid;place-items:center;background:#fff;color:var(--t);clip-path:var(--star);font-size:25px;line-height:1;font-weight:700;padding-bottom:8px}
+.poem{margin:20px 0 26px;padding:16px 22px;border-radius:16px;background:var(--tint);text-align:center}
+.poem [lang=ar]{margin:0;max-width:none;font-size:clamp(21px,2.7vw,28px);line-height:1.8}.poem [lang=ar] span{display:inline-block;padding-inline:14px}.poem p:last-child{margin:6px auto 0;color:var(--soft);font-size:15px}
+.exh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:26px 0 12px}.exh h3{margin:0;font-size:22px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 18px;border-radius:12px;background:var(--t,var(--izhar));color:#fff;font-weight:700}
+.btn.sun{background:var(--sun);color:var(--sun-ink)}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:14px}
+.ex{border:1px solid var(--line);border-radius:18px;background:var(--plaster);overflow:hidden;display:flex;flex-direction:column}
+.say{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px;width:100%;padding:12px 18px 8px 14px;text-align:start}
+.say:hover{background:var(--tint)}.say:focus-visible{outline-offset:-4px;border-radius:18px}
+.play{width:56px;height:56px;display:grid;place-items:center;clip-path:var(--star);background:var(--t);color:#fff}
+.play svg{width:20px;height:20px;fill:currentColor}
+.on .play{background:var(--sun);color:var(--sun-ink)}.ex.on{border-color:var(--t);box-shadow:0 0 0 2px var(--t)}
+.say .q{direction:rtl;font-size:35px;line-height:1.75;font-weight:500;text-align:right}
+.q .dim{color:light-dark(#7a839a,#8f9ab8)}.q b{font-weight:inherit;color:light-dark(var(--t),color-mix(in oklab,var(--t),#fff 58%))}
+.meta{padding:0 18px 12px;font-size:15px}.meta p{margin:0}.meta small{display:block;font-size:14px;color:var(--soft)}
+.why{font-weight:500}
+.irab{margin-top:auto;padding:10px 18px 14px;background:var(--tint);font-size:14.5px;line-height:1.5}
+.irab div+div{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}.irab p{margin:0}.irab [lang=ar]{font-size:20px;line-height:1.65;text-align:right}
+.noirab .irab{display:none}.err{color:light-dark(#b3142f,#ff9aa5);font-weight:500}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:0;margin:20px 0 0;list-style:none}
+.steps li{padding:20px;border-radius:18px;background:var(--plaster)}.steps b{display:block;font-size:18px;margin-bottom:4px}
+
+.quiz{background:var(--wall);color:#fff}.quiz .open{align-items:start;margin-top:20px}
+.quiz .box{padding:24px;border-radius:22px;background:var(--plaster);color:var(--ink);text-align:center;min-height:270px;display:grid;align-content:center;justify-items:center;gap:10px}
+.quiz .q{font-size:clamp(38px,6vw,64px);line-height:1.7;direction:rtl}
+.opts{display:grid;gap:10px}.opts button{min-height:60px;padding:0 20px;border-radius:14px;background:var(--plaster);color:var(--ink);font-weight:700;font-size:17px;text-align:start;display:flex;justify-content:space-between;align-items:center}
+.opts button:disabled{cursor:default}.opts .right{background:var(--sun);color:var(--sun-ink)}.opts .wrong{background:#8c1a30;color:#fff}.opts small{font-weight:500;font-size:14px}
+.tell{min-height:56px;margin:14px 0}.dots{display:flex;gap:2px;margin-top:14px}.dots i{width:30px;height:30px;clip-path:var(--star);background:var(--deep)}.dots .y{background:#fff}.dots .n{background:#d2405c}.dots .c{background:var(--sun)}
+footer{padding-block:24px;font-size:14px;color:var(--soft)}footer a{color:inherit}
+@media(max-width:860px){.open,.pair{grid-template-columns:minmax(0,1fr)}.stage .open{gap:24px}.niche{max-width:500px;width:100%;margin-inline:auto}.steps{grid-template-columns:1fr}.quiz .box{min-height:0}}
+@media(max-width:600px){.ladder button{width:calc(100% - var(--n)*4%);padding-right:12px;gap:10px}header .in{min-height:56px}.brand span{display:none}nav.site a{padding:0 12px;font-size:15px}section{padding-block:34px}.rule{padding:0 0 34px}
+ .tools .in{flex-wrap:wrap;padding-block:4px;gap:0 16px}.jump{flex:1 0 100%}html{scroll-padding-top:110px}.switch{font-size:14px}
+ #show{min-height:0;padding-top:58px}.case{grid-template-columns:1fr}.case div{display:grid;grid-template-columns:auto 1fr;column-gap:20px;align-items:center}.stars span{width:42px;height:42px;font-size:21px}
+ .diff thead{display:none}.diff tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.diff th,.diff td{border:0;padding:2px 0;width:auto}.diff td::before{content:attr(data-l) ": ";font-weight:500;color:var(--soft)}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.on .play{animation:beat 1s ease-in-out infinite}@keyframes beat{50%{transform:scale(1.12) rotate(22.5deg)}}}
+</style>
+</head>
+<body>
+<header><div class="in"><div class="brand"><i></i><span>Madrasah guide</span></div>
+  <nav class="site" aria-label="Guide"><a href="index.html">Verbs</a><a href="tajweed.html">Noon</a><a href="meem.html">Meem</a><a href="ghunnah.html" aria-current="page">Ghunnah</a></nav></div></header>
+<main>
+<div class="stage"><div class="in">
+  <h1>Shaddah and ghunnah</h1>
+  <p class="sub">Noon and meem always hum. The shaddah makes that hum strongest. Tap a level to hear it.</p>
+  <div class="open">
+    <div class="ladder" id="ladder" role="group" aria-label="The five levels of ghunnah, strongest first"></div>
+    <div class="niche">
+      <svg viewBox="0 0 600 480" preserveAspectRatio="none" aria-hidden="true"><defs><path id="arch" d="M18 480V208C18 132 104 104 186 76 244 56 282 34 300 6 318 34 356 56 414 76 496 104 582 132 582 208V480Z"/><clipPath id="cut"><use href="#arch"/></clipPath></defs>
+        <use href="#arch" class="frame" transform="translate(300 480) scale(1.055 1.045) translate(-300 -480)"/><use href="#arch" class="rim" vector-effect="non-scaling-stroke" transform="translate(300 480) scale(1.03 1.024) translate(-300 -480)"/>
+        <use href="#arch" class="shade"/><g clip-path="url(#cut)"><use href="#arch" class="face" transform="translate(11 13)"/></g></svg>
+      <div id="show" aria-live="polite"></div>
+    </div>
+  </div>
+</div></div>
+
+<div class="tools"><div class="in">
+  <nav class="jump" aria-label="Lesson parts"><a href="#meaning">Meaning</a><a href="#shaddah">Shaddah</a><a href="#merged">Merged</a><a href="#hidden">Hidden</a><a href="#clear">Clear</a><a href="#vowelled">With a vowel</a><a href="#special">Heavy and light</a><a href="#quiz">Quiz</a></nav>
+  <label class="switch"><input type="checkbox" id="slow">Slower</label>
+  <label class="switch"><input type="checkbox" id="irab" checked>Iʻrāb</label>
+</div></div>
+
+<section id="meaning"><div class="in">
+  <h2>What they are</h2>
+  <div class="pair">
+    <div><h3>Ghunnah</h3><p class="def" lang="ar" dir="rtl">الغُنَّةُ: صَوْتٌ لَذِيذٌ مُرَكَّبٌ فِي جِسْمِ النُّونِ وَالمِيمِ، لَا عَمَلَ لِلِّسَانِ فِيهِ، وَمَخْرَجُهُ الخَيْشُومُ.</p>
+      <p>A pleasant hum that is part of every noon and meem. The tongue does not make it. It comes from the khayshūm, the passage at the back of the nose. To feel it, say <span lang="ar" dir="rtl">مّ</span> and pinch your nose: the sound stops.</p></div>
+    <div><h3>Noon and meem mushaddad</h3><p class="def" lang="ar" dir="rtl">النُّونُ وَالمِيمُ المُشَدَّدَتَانِ: يَجِبُ إِظْهَارُ غُنَّتِهِمَا بِمِقْدَارِ حَرَكَتَيْنِ، وَصْلًا وَوَقْفًا.</p>
+      <p>A noon or meem with a shaddah: <span lang="ar" dir="rtl">نّ مّ</span>. Hum on it for two counts every time, whether you carry on reading or stop. Each one is called a letter of ghunnah.</p></div>
+  </div>
+  <h3 style="margin-top:26px">The five levels of ghunnah</h3>
+  <table class="diff" style="margin-top:4px"><thead><tr><th>Level</th><th>Where</th><th>Strength</th><th>Length</th></tr></thead><tbody>
+    <tr><th>1. Shaddah</th><td data-l="Where"><span lang="ar" dir="rtl">نّ مّ</span></td><td data-l="Strength">Strongest</td><td data-l="Length">Two counts</td></tr><tr><th>2. Merged</th><td data-l="Where">Noon sākinah or tanween before <span lang="ar" dir="rtl">ي و</span></td><td data-l="Strength">Full</td><td data-l="Length">Two counts</td></tr><tr><th>3. Hidden</th><td data-l="Where">Ikhfāʼ, iqlāb and ikhfāʼ shafawī</td><td data-l="Strength">Full</td><td data-l="Length">Two counts</td></tr><tr><th>4. Clear</th><td data-l="Where">Noon or meem sākinah said with iẓhār</td><td data-l="Strength">Light</td><td data-l="Length">Not stretched</td></tr><tr><th>5. With a vowel</th><td data-l="Where">Noon or meem with a fatḥah, kasrah or ḍammah</td><td data-l="Strength">Lightest</td><td data-l="Length">Not stretched</td></tr>
+  </tbody></table>
+  <p style="max-width:70ch;margin:18px 0 0">Most scholars count these five. Others count only the first three, and al-Shāṭibī’s words seem to say the same. They mean the full hum, not the small trace that is always there, so the difference is only in the wording.</p>
+</div></section>
+
+<section class="alt"><div class="in">
+  <h2>What iʻrāb tells you about the shaddah</h2>
+  <p style="max-width:70ch">The shaddah on a noon or meem often tells you what kind of word you are reading. Every example below has its iʻrāb in Arabic and English.</p>
+  <div class="case" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))">
+    <div><span lang="ar" dir="rtl">إِنَّ، أَنَّ</span><span><b>Inna and its sisters</b>. They make the noun after them (their ism) accusative, as in “inna Allāha”.</span></div>
+    <div><span lang="ar" dir="rtl">لَتَرَوُنَّ</span><span><b>Noon of emphasis</b>. Added to the end of a verb to mean “surely”.</span></div>
+    <div><span lang="ar" dir="rtl">هُنَّ</span><span><b>Feminine plural pronoun</b>. Its form is fixed (mabnī).</span></div>
+    <div><span lang="ar" dir="rtl">عَمَّ</span><span><b>Two words joined</b>. ʻAn and mā: the noon has merged into the meem.</span></div>
+    <div><span lang="ar" dir="rtl">ٱلنَّاسِ</span><span><b>After “al”</b>. The lām is not said before noon, so the noon is doubled.</span></div>
+    <div><span lang="ar" dir="rtl">أُمّ</span><span><b>Part of the word</b>. The letter is doubled in the root itself, whatever the case ending.</span></div>
+  </div>
+  <h2 style="margin-top:44px">Find the level in three steps</h2>
+  <ol class="steps"><li><b>Is there a shaddah?</b>If the noon or meem has a shaddah, this is level 1. Hum for two counts.</li>
+    <li><b>No vowel, or a tanween?</b>Look at the next letter. Merged into ن or م, it becomes level 1. Merged into ي or و is level 2, and hidden is level 3. All three take two counts. Clear is level 4, not stretched. Before ل and ر there is no hum at all.</li>
+    <li><b>Does it have a vowel?</b>This is level 5. Say it normally. The hum is there, but you add nothing.</li></ol>
+  <div class="poem" style="background:var(--plaster)"><p lang="ar" dir="rtl"><span>وَغُنَّ مِيمًا ثُمَّ نُونًا شُدِّدَا</span> <span>وَسَمِّ كُلًّا حَرْفَ غُنَّةٍ بَدَا</span></p><p>“Hum on a meem and on a noon that have a shaddah, and call each one a letter of ghunnah.” From Tuḥfat al-Aṭfāl by Sulaymān al-Jamzūrī.</p></div>
+</div></section>
+
+<div id="rules"></div>
+
+<section class="alt" id="special"><div class="in">
+  <h2>Heavy and light ghunnah</h2>
+  <div class="pair">
+    <div><h3>In ikhfāʼ, the hum follows the next letter</h3><p>Before a heavy letter the hum is heavy (mufakhkhamah). In ikhfāʼ these are <span lang="ar" dir="rtl">ص ض ط ظ ق</span>. Raise the back of the tongue as you hum, ready for the letter.</p>
+      <p>Before the other ikhfāʼ letters the hum is light (muraqqaqah). Keep the tongue low.</p></div>
+    <div><h3>With a shaddah, it is always light</h3><p>Noon and meem are light letters, so their own hum stays light, even beside a heavy letter.</p>
+      <h3>When you stop on a shaddah</h3><p>Keep the full two counts. Do not drop the hum because the word has ended.</p></div>
+  </div>
+  <div class="list" id="speciallist" style="margin-top:20px"></div>
+</div></section>
+
+<section class="quiz" id="quiz"><div class="in"><h2>Which level is it?</h2><p style="margin:0">Judge only the coloured letter.</p><div class="open"><div><div class="box" id="ask"></div><div class="dots" id="dots" aria-hidden="true"></div></div><div id="answer" aria-live="polite"></div></div></div></section>
+</main>
+<footer><div class="in">
+  <p>The five levels are as set out by al-Marṣafī in <a href="https://turath.io/book/22869?page=149">Hidāyat al-Qārī</a>. This lesson follows the reading of Ḥafṣ from ʻĀṣim, by the way of al-Shāṭibiyyah. Recitation: Sheikh Maḥmūd Khalīl al-Ḥuṣarī. Verse text and word timings: <a href="https://quran.com">Quran.com</a>. Iʻrāb follows <a href="https://tafsir.app/iraab-daas/112/4">al-Daʻʻās, Iʻrāb al-Qurʼān</a>, and <a href="https://tafsir.app/iraab-aldarweesh/89/20">al-Darwīsh</a> where al-Daʻʻās says little, with endings checked against the <a href="https://corpus.quran.com">Quranic Arabic Corpus</a>. A page can teach the rule, but learn the sound itself from a teacher who can hear you.</p>
+</div></footer>
+<audio id="player" preload="none"></audio>
+
+<script>
+{
+const EX=/*examples*/[
+{"a":"ghunnah/114_1_4","r":"shaddah","c":"Noon","l":"","q":["قُلْ أَعُوذُ بِرَبِّ","ٱلنَّاسِ",""],"m":"mankind","s":"An-Nas 114:1","w":["ٱلنَّاسِ"],"i":[["مضاف إليه مجرور","second part of an iḍāfah, genitive"]],"h":[2,5]},
+{"a":"ghunnah/108_1_1","r":"shaddah","c":"Noon","l":"","q":["","إِنَّآ","أَعْطَيْنَـٰكَ ٱلْكَوْثَرَ"],"m":"truly We","s":"Al-Kawthar 108:1","w":["إِنَّآ"],"i":[["«إنَّ» حرف ناسخ للتوكيد، و«نا» اسمها","inna gives emphasis; nā (We) is its ism"]],"h":[2,5]},
+{"a":"ghunnah/84_14_2","r":"shaddah","c":"Noon","l":"","q":["إِنَّهُۥ","ظَنَّ","أَن لَّن يَحُورَ"],"m":"he thought","s":"Al-Inshiqaq 84:14","w":["ظَنَّ"],"i":[["فعل ماضٍ، وفاعله مستتر، والجملة خبر «إنَّ»","past verb; hidden subject; the sentence is the predicate of inna"]],"h":[2,5]},
+{"a":"ghunnah/102_6_1","r":"shaddah","c":"Noon","l":"","q":["","لَتَرَوُنَّ","ٱلْجَحِيمَ"],"m":"you will surely see","s":"At-Takathur 102:6","w":["لَتَرَوُنَّ"],"i":[["اللام واقعة في جواب قسم محذوف، وفعل مضارع مرفوع بثبوت النون المحذوفة لتوالي الأمثال، والواو فاعل، والنون للتوكيد","lām answers a hidden oath; present verb, indicative (its own noon is dropped because three noons would meet); wāw is the subject; the doubled noon is for emphasis"]],"h":[8,11]},
+{"a":"ghunnah/114_6_2","r":"shaddah","c":"Noon","l":"","q":["مِنَ","ٱلْجِنَّةِ","وَٱلنَّاسِ"],"m":"the jinn","s":"An-Nas 114:6","w":["ٱلْجِنَّةِ"],"i":[["اسم مجرور بـ«مِن»","noun after min, genitive"]],"h":[5,8]},
+{"a":"ghunnah/78_1_1","r":"shaddah","c":"Meem","l":"","q":["","عَمَّ","يَتَسَآءَلُونَ"],"m":"about what?","s":"An-Naba 78:1","w":["عَمَّ"],"i":[["«عن» حرف جر، و«ما» اسم استفهام في محل جر، وحُذفت ألفها","ʻan is a preposition; mā is a question noun after it, and its alif is dropped"]],"h":[2,5]},
+{"a":"ghunnah/102_4_1","r":"shaddah","c":"Meem","l":"","q":["","ثُمَّ","كَلَّا سَوْفَ تَعْلَمُونَ"],"m":"then","s":"At-Takathur 102:4","w":["ثُمَّ"],"i":[["حرف عطف","joining particle"]],"h":[2,5]},
+{"a":"ghunnah/101_9_1","r":"shaddah","c":"Meem","l":"","q":["","فَأُمُّهُۥ","هَاوِيَةٌ"],"m":"his home (literally “mother”)","s":"Al-Qari'ah 101:9","w":["فَأُمُّهُۥ"],"i":[["الفاء رابطة، ومبتدأ مرفوع، والهاء مضاف إليه","fāʼ links the answer; subject, nominative; hāʼ is second in the iḍāfah"]],"h":[4,7]},
+{"a":"ghunnah/93_9_1","r":"shaddah","c":"Meem","l":"","q":["","فَأَمَّا","ٱلْيَتِيمَ فَلَا تَقْهَرْ"],"m":"so as for","s":"Ad-Duhaa 93:9","w":["فَأَمَّا"],"i":[["الفاء الفصيحة، و«أمَّا» حرف شرط وتفصيل","fāʼ draws a conclusion; ammā is a particle of condition and detail"]],"h":[4,7]},
+{"a":"ghunnah/6_115_1","r":"shaddah","c":"Meem","l":"","q":["","وَتَمَّتْ","كَلِمَتُ رَبِّكَ"],"m":"and it is complete","s":"Al-An'am 6:115","w":["وَتَمَّتْ"],"i":[["الواو استئنافية، وفعل ماضٍ، والتاء للتأنيث، وفاعله «كلمة»","wāw starts a new sentence; past verb; the tāʼ marks the feminine; its subject is “word”"]],"h":[4,7]},
+{"a":"ghunnah/55_39_8","r":"shaddah","c":"Noon","l":"","q":["إِنسࣱ وَلَا","جَآنٌّ",""],"m":"(nor) any jinn","s":"Ar-Rahman 55:39","w":["جَآنٌّ"],"i":[["معطوف على «إنس» مرفوع","joined to “human”, nominative"]],"v":"stop","h":[4,7]},
+{"a":"ghunnah/21_88_5","r":"shaddah","c":"Meem","l":"","q":["فَٱسْتَجَبْنَا لَهُۥ وَنَجَّيْنَـٰهُ مِنَ","ٱلْغَمِّ",""],"m":"distress","s":"Al-Anbya 21:88","w":["ٱلْغَمِّ"],"i":[["اسم مجرور بـ«مِن»","noun after min, genitive"]],"v":"stop","h":[5,8]},
+{"a":"ghunnah/1_5_2","r":"vowelled","c":"Noon","l":"","q":["إِيَّاكَ","نَعْبُدُ","وَإِيَّاكَ نَسْتَعِينُ"],"m":"we worship","s":"Al-Fatihah 1:5","w":["نَعْبُدُ"],"i":[["فعل مضارع مرفوع، وفاعله مستتر تقديره «نحن»","present verb, indicative; hidden subject “we”"]],"h":[0,2]},
+{"a":"ghunnah/1_6_1","r":"vowelled","c":"Noon","l":"","q":["","ٱهْدِنَا","ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ"],"m":"guide us","s":"Al-Fatihah 1:6","w":["ٱهْدِنَا"],"i":[["فعل أمر مبني على حذف حرف العلة، وفاعله مستتر، و«نا» مفعول به","command verb, shown by dropping its last letter; hidden subject; nā (us) is the object"]],"h":[5,7]},
+{"a":"ghunnah/1_4_1","r":"vowelled","c":"Meem","l":"","q":["","مَـٰلِكِ","يَوْمِ ٱلدِّينِ"],"m":"Master","s":"Al-Fatihah 1:4","w":["مَـٰلِكِ"],"i":[["صفة للفظ الجلالة مجرورة","adjective of the name of Allah, genitive"]],"h":[0,2]},
+{"a":"ghunnah/114_2_1","r":"vowelled","c":"Meem","l":"","q":["","مَلِكِ","ٱلنَّاسِ"],"m":"King","s":"An-Nas 114:2","w":["مَلِكِ"],"i":[["بدل من «رب» أو صفة له، مجرور","stands in place of “Lord” (badal) or describes it, genitive"]],"h":[0,2]},
+{"a":"92_19_4","l":"ن","q":["","مِن نِّعْمَةٍ",""],"m":"any favour","s":"Al-Layl 92:19","w":["مِن","نِعْمَةٍ"],"i":[["حرف جر زائد للتوكيد","extra preposition, for emphasis"],["مجرور لفظًا، مرفوع محلًّا على أنه مبتدأ مؤخَّر","genitive in form, but it stands as the subject placed last"]],"r":"shaddah","c":"Noon","say":"min-niʻmah","h":[2,7]},
+{"a":"meem/106_4_2","l":"م","q":["","أَطْعَمَهُم مِّن","جُوعٍ"],"m":"fed them against hunger","s":"Quraysh 106:4","w":["أَطْعَمَهُم","مِن"],"i":[["فعل ماضٍ فاعله مستتر، و«هم» مفعول به","past verb with a hidden subject; hum is the object"],["حرف جر","preposition"]],"r":"shaddah","c":"Meem","say":"aṭʻamahum-min","h":[10,15]},
+{"a":"99_7_1","l":"ي","q":["","فَمَن يَعْمَلْ",""],"m":"so whoever does","s":"Az-Zalzalah 99:7","w":["فَمَن","يَعْمَلْ"],"i":[["الفاء استئنافية، و«مَن» اسم شرط جازم في محل رفع مبتدأ","fāʼ starts a new sentence; man is a conditional noun, the subject"],["فعل مضارع مجزوم لأنه فعل الشرط، وفاعله مستتر","present verb, jussive as the condition; hidden subject"]],"r":"merged","c":"Noon","say":"fa-may-yaʻmal","h":[4,5]},
+{"a":"13_11_34","l":"و","q":["","مِن وَالٍ",""],"m":"any protector","s":"Ar-Ra'd 13:11","w":["مِن","وَالٍ"],"i":[["حرف جر زائد للتوكيد","extra preposition, for emphasis"],["مجرور لفظًا، مرفوع محلًّا على أنه مبتدأ مؤخَّر، والكسرة مقدَّرة على الياء المحذوفة","genitive in form, but it stands as the subject placed last; its final yāʼ is dropped"]],"r":"merged","c":"Noon","say":"miw-wāl","h":[2,3]},
+{"a":"99_7_5","l":"ي","q":["","خَيْرࣰا يَرَهُۥ",""],"m":"good, he will see it","s":"Az-Zalzalah 99:7","w":["خَيْرًا","يَرَهُۥ"],"i":[["تمييز منصوب","specification (tamyīz), accusative"],["فعل مضارع مجزوم جواب الشرط بحذف حرف العلة، والهاء مفعول به","present verb, jussive as the answer to the condition (its last letter is dropped); hāʼ is the object"]],"r":"merged","c":"Tanween","say":"khayray-yarah","h":[4,7]},
+{"a":"111_1_4","l":"و","q":["أَبِى","لَهَبࣲ وَتَبَّ",""],"m":"Lahab, and he perished","s":"Al-Masad 111:1","w":["لَهَبٍ","وَتَبَّ"],"i":[["مضاف إليه مجرور","second part of an iḍāfah, genitive"],["الواو حرف عطف، وفعل ماضٍ، وفاعله مستتر","wāw joins; past verb with a hidden subject"]],"r":"merged","c":"Tanween","say":"lahabiw-watabb","h":[4,6]},
+{"a":"98_4_7","l":"ب","q":["","مِنۢ بَعْدِ",""],"m":"after","s":"Al-Bayyinah 98:4","w":["مِن","بَعْدِ"],"i":[["حرف جر","preposition"],["اسم مجرور بـ«مِن»، وهو مضاف","noun after min, genitive, and first part of an iḍāfah"]],"r":"hidden","c":"Noon","iq":1,"say":"mim-baʻdi","h":[2,4]},
+{"a":"58_1_17","l":"ب","q":["","سَمِيعُۢ بَصِيرٌ",""],"m":"All-Hearing, All-Seeing","s":"Al-Mujadila 58:1","w":["سَمِيعٌ","بَصِيرٌ"],"i":[["خبر «إنَّ» أول مرفوع","first predicate of inna, nominative"],["خبر «إنَّ» ثانٍ مرفوع","second predicate of inna, nominative"]],"r":"hidden","c":"Tanween","iq":1,"say":"samīʻum-baṣīr","h":[5,8]},
+{"a":"109_3_2","l":"ت","q":["وَلَآ","أَنتُمْ",""],"m":"you (all)","s":"Al-Kafirun 109:3","w":["أَنتُمْ"],"i":[["ضمير منفصل في محل رفع مبتدأ","pronoun in the place of a nominative, the subject"]],"r":"hidden","c":"Noon","v":"light","h":[2,3]},
+{"a":"94_7_3","l":"ص","q":["فَرَغْتَ","فَٱنصَبْ",""],"m":"then strive","s":"Ash-Sharh 94:7","w":["فَٱنصَبْ"],"i":[["الفاء رابطة لجواب الشرط، وفعل أمر مبني على السكون، وفاعله مستتر","fāʼ introduces the answer to “when”; command verb with a hidden subject"]],"r":"hidden","c":"Noon","v":"heavy","h":[3,4]},
+{"a":"77_30_1","l":"ط","q":["","ٱنطَلِقُوٓا۟","إِلَىٰ"],"m":"go on!","s":"Al-Mursalat 77:30","w":["ٱنطَلِقُوٓا۟"],"i":[["فعل أمر مبني على حذف النون، والواو ضمير في محل رفع فاعل","command verb, its nūn dropped; the wāw is the subject"]],"r":"hidden","c":"Noon","v":"heavy","h":[1,2]},
+{"a":"84_9_1","l":"ق","q":["","وَيَنقَلِبُ",""],"m":"and he will return","s":"Al-Inshiqaq 84:9","w":["وَيَنقَلِبُ"],"i":[["الواو حرف عطف، وفعل مضارع مرفوع، وفاعله مستتر","wāw joins; present verb, indicative, with a hidden subject"]],"r":"hidden","c":"Noon","v":"heavy","h":[4,5]},
+{"a":"80_12_1","l":"ش","q":["","فَمَن شَآءَ",""],"m":"so whoever wills","s":"'Abasa 80:12","w":["فَمَن","شَآءَ"],"i":[["الفاء استئنافية، و«مَن» اسم شرط جازم في محل رفع مبتدأ","fāʼ starts a new sentence; man is a conditional noun, the subject"],["فعل ماضٍ في محل جزم فعل الشرط، وفاعله مستتر","past verb in the place of a jussive, as the condition; hidden subject"]],"r":"hidden","c":"Noon","v":"light","h":[4,5]},
+{"a":"meem/105_4_1","l":"ب","q":["","تَرْمِيهِم بِحِجَارَةࣲ","مِّن سِجِّيلٍ"],"m":"pelting them with stones","s":"Al-Fil 105:4","w":["تَرْمِيهِم","بِحِجَارَةٍ"],"i":[["فعل مضارع مرفوع بضمة مقدَّرة على الياء، فاعله مستتر، و«هم» مفعول به","present verb, indicative; its ḍammah is hidden on the yāʼ; hidden subject; the pronoun “them” is the object"],["جار ومجرور متعلقان بالفعل «ترمي»","preposition and its noun, linked to “pelting”"]],"r":"hidden","c":"Meem","h":[9,10]},
+{"a":"meem/100_11_2","l":"ب","q":["إِنَّ","رَبَّهُم بِهِمْ",""],"m":"their Lord (is aware) of them","s":"Al-'Adiyat 100:11","w":["رَبَّهُم","بِهِمْ"],"i":[["اسم «إنَّ» منصوب، و«هم» مضاف إليه","ism of inna, accusative; hum is second in the iḍāfah"],["جار ومجرور متعلقان بـ«خبير»","preposition with its pronoun, linked to “aware”"]],"r":"hidden","c":"Meem","h":[7,8]},
+{"a":"2_62_8","l":"ء","q":["","مَنْ ءَامَنَ",""],"m":"whoever believed","s":"Al-Baqarah 2:62","w":["مَنْ","ءَامَنَ"],"i":[["اسم موصول مبني على السكون في محل نصب بدل، ويجوز أن يكون اسم شرط مبتدأ","relative noun, in the place of an accusative as badal (it may also be read as a conditional subject)"],["فعل ماضٍ، وفاعله مستتر تقديره «هو»","past verb; its subject is a hidden “he”"]],"r":"clear","c":"Noon","h":[2,4]},
+{"a":"108_2_3","l":"ح","q":["لِرَبِّكَ","وَٱنْحَرْ",""],"m":"and sacrifice","s":"Al-Kawthar 108:2","w":["وَٱنْحَرْ"],"i":[["الواو حرف عطف، وفعل أمر مبني على السكون، وفاعله مستتر تقديره «أنت»","wāw joins it to the verb before; command verb with a hidden subject “you”"]],"r":"clear","c":"Noon","h":[3,5]},
+{"a":"112_4_4","l":"ء","q":["","كُفُوًا أَحَدٌ",""],"m":"any equal","s":"Al-Ikhlas 112:4","w":["كُفُوًا","أَحَدٌ"],"i":[["خبر «يكن» مقدَّم منصوب","predicate of yakun placed first, accusative"],["اسم «يكن» مؤخَّر مرفوع","subject (ism) of yakun placed last, nominative"]],"r":"clear","c":"Tanween","h":[4,7]},
+{"a":"meem/112_3_1","l":"ي","q":["","لَمْ يَلِدْ","وَلَمْ يُولَدْ"],"m":"He does not beget","s":"Al-Ikhlas 112:3","w":["لَمْ","يَلِدْ"],"i":[["حرف نفي وجزم وقلب","negates the verb and makes it jussive"],["فعل مضارع مجزوم بـ«لم» وعلامة جزمه السكون، وفاعله مستتر","present verb, jussive after lam, shown by its sukūn; hidden subject"]],"r":"clear","c":"Meem","h":[2,4]},
+{"a":"meem/109_6_1","l":"د","q":["","لَكُمْ دِينُكُمْ","وَلِىَ دِينِ"],"m":"for you is your religion","s":"Al-Kafirun 109:6","w":["لَكُمْ","دِينُكُمْ"],"i":[["جار ومجرور خبر مقدَّم","preposition with its pronoun, the predicate placed first"],["مبتدأ مؤخَّر مرفوع، و«كم» مضاف إليه","subject placed last, nominative; kum is second in the iḍāfah"]],"r":"clear","c":"Meem","h":[4,6]}
+]/*end*/;
+const ar=(t,c='')=>`<span lang="ar" dir="rtl" class="${c}">${t}</span>`;
+const RULES={
+ shaddah:{n:'With a shaddah',a:'المُشَدَّدُ',l:'نم',short:'strongest hum, two counts',id:'shaddah',
+  def:'هُوَ النُّونُ وَالمِيمُ المُشَدَّدَتَانِ، فِي اسْمٍ أَوْ فِعْلٍ أَوْ حَرْفٍ، فِي وَسَطِ الكَلِمَةِ أَوْ آخِرِهَا، وَغُنَّتُهُمَا أَكْمَلُ مَا تَكُونُ.',
+  say:'Go into the letter, hold it, and hum through the nose for two counts. Then release it on its vowel. For ن the tip of the tongue stays up. For م the lips stay closed.',
+  why:'A letter with a shaddah is really two: the first without a vowel, the second with one. Holding both gives the hum its fullest room.',
+  care:'Do not rush it, and do not stretch the vowel before it: إِنَّ is not “iinna”. Do not let the hum grow longer than two counts.',
+  mark:'Look for the shaddah on ن or م. It is also there when a ن or م without a vowel has merged into another ن or م, as in the last two examples.'},
+ merged:{n:'Merged',a:'المُدْغَمُ',l:'يو',short:'full hum, two counts',id:'merged',
+  def:'هُوَ النُّونُ السَّاكِنَةُ أَوِ التَّنْوِينُ إِذَا أُدْغِمَا فِي اليَاءِ أَوِ الوَاوِ إِدْغَامًا نَاقِصًا مَعَ بَقَاءِ الغُنَّةِ.',
+  say:'The noon goes into the ي or و, but its hum stays behind for two counts.',
+  why:'The merging is not complete (nāqiṣ), so the hum is a little less full than with a shaddah.',
+  care:'Let the hum come through the nose while the mouth is already shaped for ي or و.',
+  mark:'The noon has no sign on it, and the ي or و has no shaddah.',more:'<a href="tajweed.html#idgham">Idghām with ghunnah</a> in the noon lesson'},
+ hidden:{n:'Hidden',a:'المُخْفَى',l:'صذثكجشقسدطزفتضظب',short:'full hum, two counts',id:'hidden',
+  def:'هُوَ النُّونُ السَّاكِنَةُ وَالتَّنْوِينُ عِنْدَ الإِخْفَاءِ وَالإِقْلَابِ، وَالمِيمُ السَّاكِنَةُ عِنْدَ البَاءِ.',
+  say:'For ikhfāʼ of noon, do not let the tongue close on the place of noon. For iqlāb and ikhfāʼ shafawī, bring the lips together lightly. Hum for two counts, then say the next letter.',
+  why:'Only the hum is left to stand for the hidden letter, so you must give it its full time.',
+  care:'The hum can be heavy or light here, depending on the next letter. See “Heavy and light” below.',
+  mark:'The noon or meem has no sukūn sign. In iqlāb a small meem is printed.',more:'<a href="tajweed.html#ikhfa">Ikhfāʼ</a> and <a href="tajweed.html#iqlab">iqlāb</a> in the noon lesson, and <a href="meem.html#ikhfa">ikhfāʼ shafawī</a> in the meem lesson'},
+ clear:{n:'Clear',a:'السَّاكِنُ المُظْهَرُ',l:'',short:'light hum, not stretched',id:'clear',
+  def:'هُوَ النُّونُ السَّاكِنَةُ وَالتَّنْوِينُ وَالمِيمُ السَّاكِنَةُ عِنْدَ الإِظْهَارِ، وَفِيهِ أَصْلُ الغُنَّةِ لَا كَمَالُهَا.',
+  say:'Say the noon or meem clearly and move on. The small hum inside the letter is enough.',
+  why:'The letter keeps its own place and sound, so nothing needs a longer hum.',
+  care:'Do not stretch it. A two-count hum here is a common mistake, especially on م before و and ف.',
+  mark:'The noon or meem has a sukūn sign, and the two tanween marks sit level.',more:'<a href="tajweed.html#izhar">Iẓhār</a> in the noon lesson and <a href="meem.html#izhar">iẓhār shafawī</a> in the meem lesson'},
+ vowelled:{n:'With a vowel',a:'المُتَحَرِّكُ',l:'',short:'lightest hum, not stretched',id:'vowelled',
+  def:'هُوَ النُّونُ وَالمِيمُ المُتَحَرِّكَتَانِ بِلَا تَشْدِيدٍ، وَغُنَّتُهُمَا أَنْقَصُ مَا تَكُونُ.',
+  say:'Say the letter with its vowel as normal.',
+  why:'The hum belongs to the body of noon and meem, so a trace is always there. That is why a blocked nose changes how they sound.',
+  care:'Do not push the vowel after it through the nose. In نَا and مَا, only the ن and م hum, not the alif.',
+  mark:'The letter has a single fatḥah, kasrah or ḍammah and no shaddah.'}};
+const NAME={...Object.fromEntries(Object.entries(RULES).map(([k,r])=>[k,r.n]))};
+const ABC='ءبتثجحخدذرزسشصضطظعغفقكلمنهوي';
+const LET={ء:'hamzah',ب:'bāʼ',ت:'tāʼ',ث:'thāʼ',ج:'jīm',ح:'ḥāʼ',خ:'khāʼ',د:'dāl',ذ:'dhāl',ر:'rāʼ',ز:'zāy',س:'sīn',ش:'shīn',ص:'ṣād',ض:'ḍād',ط:'ṭāʼ',ظ:'ẓāʼ',ع:'ʻayn',غ:'ghayn',ف:'fāʼ',ق:'qāf',ك:'kāf',ل:'lām',م:'mīm',ن:'noon',ه:'hāʼ',و:'wāw',ي:'yāʼ'};
+const $=i=>document.getElementById(i),of=c=>Object.keys(RULES).find(k=>RULES[k].l.includes(c));
+/* Arabic inside English sentences */
+const mix=t=>t.replace(/[\u0621-\u064A][\u0621-\u0652]*(?: [\u0621-\u064A](?![\u0621-\u0652]))*/g,m=>ar(m));
+const PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>',STOP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h12v14H6z"/></svg>';
+const q=x=>{const [a,b]=x.h,t=x.q[1];return `${x.q[0]?`<span class="dim">${x.q[0]}</span> `:''}<b>${t.slice(0,a)}<mark>${t.slice(a,b)}</mark>${t.slice(b)}</b>${x.q[2]?` <span class="dim">${x.q[2]}</span>`:''}`};
+const next=x=>`${ar(x.l)} ${LET[x.l]}`;
+const meets=x=>({shaddah:()=>x.l?`${x.c} merged into ${next(x)}, so it has a shaddah`:`${x.c} with a shaddah${x.v?', stopping on it':''}`,merged:()=>`${x.c} merged into ${next(x)}`,hidden:()=>x.iq?`${x.c} turned into a hidden mīm before ${next(x)}`:`${x.c} hidden before ${next(x)}${x.v?`: ${x.v} hum`:''}`,clear:()=>`${x.c} clear before ${next(x)}`,vowelled:()=>`${x.c} with a vowel`})[x.r]();
+
+/* one player for the whole page */
+const P=$('player');let now=null,queue=[];
+const paint=()=>document.querySelectorAll('[data-a]').forEach(b=>{const on=b.dataset.a===now;(b.closest('.ex')||b).classList.toggle('on',on);const i=b.querySelector('.play,.ico');if(i)i.innerHTML=on?STOP:PLAY});
+const fail=a=>document.querySelectorAll(`[data-err="${a}"]`).forEach(e=>{e.textContent='This recording did not load. Check that the audio folder is beside this page.'});
+function stop(){P.pause();now=null;queue=[];paint();bulk()}
+function play(a,rest=[]){queue=rest;now=a;P.src=`audio/${a}.mp3`;P.playbackRate=P.defaultPlaybackRate=$('slow').checked?.75:1;P.preservesPitch=true;paint();bulk();
+  P.play().catch(e=>{if(e.name!=='AbortError'&&now===a){fail(a);stop()}})}
+P.addEventListener('ended',()=>{const [n,...r]=queue;if(n){play(n,r);document.querySelector(`.ex [data-a="${n}"]`)?.closest('.ex').scrollIntoView({block:'nearest'})}else stop()});
+P.addEventListener('error',()=>{if(now){fail(now);stop()}});
+const bulk=()=>document.querySelectorAll('[data-all]').forEach(b=>{const on=queue.length&&b.dataset.all===b.dataset.live;if(!queue.length)b.dataset.live='';b.lastChild.textContent=on?'Stop':'Play all'});
+document.addEventListener('click',e=>{
+  const all=e.target.closest('[data-all]');if(all){if(all.dataset.live){stop();return}stop();const l=EX.filter(x=>x.r===all.dataset.all&&!x.v).map(x=>x.a);all.dataset.live=all.dataset.all;play(l[0],l.slice(1));return}
+  const b=e.target.closest('[data-a]');if(b)b.dataset.a===now?stop():play(b.dataset.a)});
+$('slow').addEventListener('change',()=>{P.playbackRate=P.defaultPlaybackRate=$('slow').checked?.75:1});
+$('irab').addEventListener('change',e=>document.body.classList.toggle('noirab',!e.target.checked));
+
+const card=x=>`<article class="ex" style="--t:var(--${x.r})"><button class="say" data-a="${x.a}" aria-label="Play ${x.q.join(' ').trim()}"><span class="play">${PLAY}</span><span class="q" lang="ar">${q(x)}</span></button>
+  <div class="meta"><p class="why">${meets(x)}${x.say?`, said <i>${x.say}</i>`:''}</p><small>“${x.m}”, ${x.s}</small><p class="err" data-err="${x.a}" role="status"></p></div>
+  <div class="irab">${x.i.map(([a,e],k)=>`<div><p lang="ar" dir="rtl"><b>${x.w[k]}:</b> ${a}</p><p>${mix(e[0].toUpperCase()+e.slice(1))}.</p></div>`).join('')}</div></article>`;
+$('rules').innerHTML=Object.entries(RULES).map(([k,r])=>{const l=[...r.l],xs=EX.filter(x=>x.r===k&&!x.v);
+  return `<section class="rule" id="${r.id}" style="--t:var(--${k})"><div class="top"><div class="in"><h2>${r.n} ${ar(r.a)}</h2><div class="stars">${l.map(c=>`<span lang="ar">${c}</span>`).join('')}</div></div></div>
+  <div class="in"><p class="def" lang="ar" dir="rtl" style="max-width:none">${r.def}</p><div class="pair"><div><h3>How to say it</h3><p>${mix(r.say)}</p><h3>Why</h3><p>${mix(r.why)}</p></div><div><h3>Take care</h3><p>${mix(r.care)}</p><h3>In the muṣḥaf</h3><p>${mix(r.mark)}</p></div></div>
+  ${r.more?`<p class="more" style="margin-top:14px">Learn the full rule: ${r.more}.</p>`:''}
+  <div class="exh"><h3>${xs.length} examples</h3><button class="btn" data-all="${k}"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg><span>Play all</span></button></div><div class="list">${xs.map(card).join('')}</div></div></section>`}).join('');
+$('speciallist').innerHTML=['heavy','light','stop'].flatMap(v=>EX.filter(x=>x.v===v)).map(card).join('');
+
+/* opening ladder */
+const KEYS=Object.keys(RULES),FULL=[5,4,4,2,1];let pick='shaddah',who='Noon';
+$('ladder').innerHTML=KEYS.map((k,i)=>`<button data-k="${k}" style="--t:var(--${k});--n:${i}"><span class="no">${i+1}</span><span><b>${RULES[k].n}</b><small>${RULES[k].short}</small></span><span class="pips" aria-hidden="true">${[1,2,3,4,5].map(p=>`<i class="${p<=FULL[i]?'f':''}" style="height:${8+p*4}px"></i>`).join('')}</span></button>`).join('');
+const size=x=>{const n=x.q.join('').replace(/[^\u0621-\u064A\u0671]/g,'').length;return n>22?' longer':n>9?' long':''};
+function arch(sound){const xs=EX.filter(x=>x.r===pick&&!x.v),kinds=['Noon','Tanween','Meem'].filter(c=>xs.some(x=>x.c===c));if(!kinds.includes(who))who=kinds[0];const x=xs.find(x=>x.c===who);
+  document.querySelectorAll('#ladder button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===pick));
+  $('show').style.setProperty('--t',`var(--${pick})`);
+  $('show').innerHTML=`<p class="q${size(x)}" lang="ar" dir="rtl">${q(x)}</p><p class="r">${RULES[pick].n}: ${RULES[pick].short}</p><p class="m">${meets(x)}. ${x.s}</p><div class="two${kinds.length>2?' v3':''}">${kinds.map(c=>`<button data-c="${c}" aria-pressed="${c===who}"><span class="ico" style="width:18px;height:18px;display:grid;fill:currentColor">${PLAY}</span>${c}</button>`).join('')}</div><p class="err" data-err="${x.a}" role="status" style="margin:0"></p>`;
+  document.querySelectorAll('.two button').forEach(b=>b.onclick=()=>{who=b.dataset.c;arch(true);document.querySelector(`.two [data-c="${who}"]`).focus({preventScroll:true})});
+  if(sound)play(x.a)}
+$('ladder').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pick=b.dataset.k;arch(true)}});
+
+/* quiz */
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const OPT=KEYS.map(k=>RULES[k].n),ans=x=>KEYS.indexOf(x.r);
+let Z;
+function fresh(){Z={qs:shuffle(KEYS.flatMap(k=>shuffle(EX.filter(x=>x.r===k)).slice(0,2))),i:0,m:[],p:null}}
+function quiz(focus){const x=Z.qs[Z.i],n=Z.qs.length;
+  $('dots').innerHTML=Z.qs.map((_,i)=>`<i class="${Z.m[i]===undefined?(i===Z.i?'c':''):Z.m[i]?'y':'n'}"></i>`).join('');
+  if(!x){const r=Z.m.filter(Boolean).length;$('ask').innerHTML=`<p style="margin:0;font-size:44px;font-weight:800">${r} of ${n} right</p>`;$('answer').innerHTML=`<p class="tell">${r===n?'Every level correct.':'Go back to the levels you missed, listen to their examples, then try again.'}</p><button class="btn sun" id="more">New quiz</button>`;$('more').onclick=()=>{fresh();quiz(true)};if(focus)$('more').focus({preventScroll:true});return}
+  const done=Z.p!==null,A=ans(x);
+  $('ask').style.setProperty('--t',done?`var(--${x.r})`:'light-dark(#c2185b,#ffc93f)');
+  $('ask').innerHTML=`<span class="q" lang="ar">${q(x)}</span><button class="btn sun" data-a="${x.a}"><span class="ico" style="width:18px;height:18px;display:grid;fill:currentColor">${PLAY}</span>Listen</button><p class="err" data-err="${x.a}" role="status" style="margin:0"></p>`;
+  $('answer').innerHTML=`<div class="opts">${OPT.map((o,i)=>`<button data-o="${i}"${done?' disabled':''} class="${done?(i===A?'right':i===Z.p?'wrong':''):''}">${o}${done&&i===A?'<small>Right answer</small>':done&&i===Z.p?'<small>Your answer</small>':''}</button>`).join('')}</div>${done?`<p class="tell"><b>${Z.p===A?'Correct.':'Not quite.'}</b> ${meets(x)}${`: ${RULES[x.r].short}`}.</p><button class="btn sun" id="go">${Z.i+1<n?'Next question':'See result'}</button>`:''}`;
+  document.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{Z.p=+b.dataset.o;Z.m[Z.i]=Z.p===A;quiz();$('go').focus({preventScroll:true})});
+  if(done)$('go').onclick=()=>{stop();Z.i++;Z.p=null;quiz(true)};else if(focus)document.querySelector('.opts button').focus({preventScroll:true})}
+arch(false);fresh();quiz();
+}
+</script>
+</body>
+</html>
