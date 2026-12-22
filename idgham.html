@@ -52,7 +52,7 @@ h1{margin:0;font-size:clamp(32px,4.6vw,54px);line-height:1.06;font-weight:800;le
 .keys a{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 8px;border-radius:999px;background:var(--deep);color:#fff;text-decoration:none;font-size:15px}
 .keys i{width:26px;height:26px;clip-path:var(--star);background:var(--t);filter:brightness(1.35)}
 
-.group+.group{margin-top:18px}.group h2{font-size:18px;margin:0 0 8px;display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline;letter-spacing:0;line-height:1.4}.group h2 small{font-weight:400;font-size:15px;color:#cfd8f0}
+.group+.group{margin-top:18px}.group h2{font-size:18px;margin:0 0 8px;display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline;letter-spacing:0;line-height:1.4}.group h2 em{font-weight:500;font-style:normal;color:var(--sun)}.group h2 small{font-weight:400;font-size:15px;color:#cfd8f0}
 .tiles{display:flex;flex-wrap:wrap;gap:6px 8px;direction:rtl}
 .tiles button{display:flex;padding:3px 5px;border-radius:14px;min-height:50px;align-items:center;color:#fff}
 .tiles i{width:44px;height:44px;display:grid;place-items:center;clip-path:var(--star);background:var(--t);filter:brightness(1.3);font-style:normal;font-size:25px;line-height:1;font-weight:700;padding-bottom:7px}
@@ -66,11 +66,15 @@ h1{margin:0;font-size:clamp(32px,4.6vw,54px);line-height:1.06;font-weight:800;le
 .more{font-weight:500}.more a{color:inherit}
 
 .src{margin:0 0 16px;color:var(--soft);font-size:14px}.src a{color:inherit}
-.bks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px}
-.bk{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px;align-items:center;padding:8px 14px;border-radius:14px;background:var(--tint);text-align:start;min-height:64px}
-.bk .ico{width:34px;height:34px;display:grid;place-items:center;clip-path:var(--star);background:var(--t);color:#fff}.bk .ico svg{width:14px;height:14px;fill:currentColor}
-.bk [lang=ar]{display:block;font-size:27px;line-height:1.6;text-align:right;font-weight:500}.bk small{display:block;font-size:13.5px;line-height:1.4;color:var(--soft)}
-.bk.on{box-shadow:0 0 0 2px var(--t)}.bk.on .ico{background:var(--sun);color:var(--sun-ink)}
+.tr{margin:0 0 4px!important;font-weight:500}.top h2 .tl{flex:1 0 100%;font-size:19px;font-weight:500;line-height:1.4;letter-spacing:0}
+.ty{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:center;margin:0 0 8px!important;font-size:14px}.ty b{background:var(--t);color:#fff;padding:3px 12px;border-radius:99px}.ty [lang=ar]{font-size:22px;line-height:1.4}.ty small{margin-left:auto;font-size:13px}
+.look{background:var(--plaster);border-radius:18px;padding:18px 22px}.look h3{font-size:22px;margin-bottom:8px}.look h3 [lang=ar]{font-size:1.25em;line-height:1.3}.look h3 i{font-weight:500}.look p:last-child{margin-bottom:0}
+details{margin-top:14px;border-radius:14px;background:var(--plaster);padding:0 20px}details[open]{padding-bottom:16px}summary{cursor:pointer;min-height:52px;display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px}summary::before{content:"+";font-size:24px;width:18px}details[open] summary::before{content:"–"}details td [lang=ar],details li [lang=ar]{font-size:1.5em;line-height:1.4}details li{margin-bottom:4px}
+.kinds .bt{display:inline-flex;align-items:center;gap:10px;text-align:start}.kinds .bt .ico{flex:none;width:34px;height:34px;display:grid;place-items:center;clip-path:var(--star);background:var(--t);color:#fff}.kinds .bt svg{width:14px;height:14px;fill:currentColor}.kinds .on .ico{background:var(--sun);color:var(--sun-ink)}.kinds th b{display:block}.kinds th [lang=ar]{font-size:1.5em;line-height:1.4}.kinds th small{font-weight:500;font-size:15px}
+.chk{margin:8px 0 6px;padding:8px 0 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.5}.chk div{display:grid;grid-template-columns:64px 1fr;gap:10px}.chk dt{font-weight:700}.chk dd{margin:0}.chk [lang=ar]{font-size:1.5em;line-height:1.2}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:14px 0 22px}.sum div{background:var(--tint);border-radius:14px;padding:12px 18px}.sum small{display:block;color:var(--soft);font-size:14px}.sum b{font-size:18px}
+#show .chk{border:0;margin:0 0 12px;padding:0;text-align:start}
+.three{margin:0;padding-left:20px}
 /* toolbar */
 .tools{position:sticky;top:0;z-index:5;background:var(--plaster);border-bottom:1px solid var(--line)}
 .tools .in{display:flex;align-items:center;gap:6px 18px;min-height:60px}
@@ -117,7 +121,7 @@ thead th{border-bottom:2px solid var(--ink)}tbody th{width:19%;font-weight:700}
 .irab{margin-top:auto;padding:10px 18px 14px;background:var(--tint);font-size:14.5px;line-height:1.5}
 .irab div+div{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}.irab p{margin:0}.irab [lang=ar]{font-size:20px;line-height:1.65;text-align:right}
 .noirab .irab{display:none}.err{color:light-dark(#b3142f,#ff9aa5);font-weight:500}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:0;margin:20px 0 0;list-style:none}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:14px;padding:0;margin:20px 0 0;list-style:none}
 .steps li{padding:20px;border-radius:18px;background:var(--plaster)}.steps b{display:block;font-size:18px;margin-bottom:4px}
 
 .quiz{background:var(--wall);color:#fff}.quiz .open{align-items:start;margin-top:20px}
@@ -155,7 +159,7 @@ footer{padding-block:24px;font-size:14px;color:var(--soft)}footer a{color:inheri
 </div></div>
 
 <div class="tools"><div class="in">
-  <nav class="jump" aria-label="Lesson parts"><a href="#meaning">Meaning</a><a href="#names">Names</a><a href="#same">Same letter</a><a href="#close">Close letters</a><a href="#jins">Same place</a><a href="#kabir">Kabīr</a><a href="#clear">Stays clear</a><a href="#quiz">Quiz</a></nav>
+  <nav class="jump" aria-label="Lesson parts"><a href="#meaning">Meaning</a><a href="#check">Place and quality</a><a href="#names">Names</a><a href="#same">Same letter</a><a href="#close">Close letters</a><a href="#jins">Same place</a><a href="#kabir">Kabīr</a><a href="#clear">Stays clear</a><a href="#quiz">Quiz</a></nav>
   <label class="switch"><input type="checkbox" id="slow">Slower</label>
   <label class="switch"><input type="checkbox" id="irab" checked>Iʻrāb</label>
 </div></div>
@@ -164,20 +168,37 @@ footer{padding-block:24px;font-size:14px;color:var(--soft)}footer a{color:inheri
   <h2>What idghām is</h2>
   <div class="pair">
     <div><p class="def" lang="ar" dir="rtl">الإِدْغَامُ: هُوَ عِبَارَةٌ عَنْ خَلْطِ الحَرْفَيْنِ وَإِدْخَالِ أَحَدِهِمَا فِي الآخَرِ.</p><p class="src"><a href="https://archive.org/details/20211029_20211029_1751">Hidāyat al-Mustafīd</a>, page 13</p>
-      <p>“Idghām is mixing the two letters and putting one of them into the other.” The first has no vowel and the second has one. They become one doubled letter, like the second.</p><p>The book divides it into three: same letter, close letters and same place.</p></div>
+      <p>“Idghām is mixing the two letters and putting one of them into the other.” The first has no vowel and the second has one. They become one doubled letter, like the second.</p><p>The book divides it into three:</p><ul class="three"><li><b>Same letter</b>, mutamāthilān <span lang="ar" dir="rtl">مُتَمَاثِلَانِ</span></li><li><b>Close letters</b>, mutaqāribān <span lang="ar" dir="rtl">مُتَقَارِبَانِ</span></li><li><b>Same place</b>, mutajānisān <span lang="ar" dir="rtl">مُتَجَانِسَانِ</span></li></ul></div>
     <div><h3>Why letters merge</h3><p>To make reading lighter. One doubled letter is easier on the tongue than two separate letters that are the same or nearly the same.</p>
       <h3>When it happens</h3><p>Inside one word, always. Across two words, only when you read on. If you stop on the first word, there is no idghām, and you say its last letter clearly.</p></div>
   </div>
-  <h3 style="margin-top:26px">The type depends on how the two letters are related</h3>
-  <table class="diff" style="margin-top:4px"><thead><tr><th>Type</th><th>Arabic name</th><th>The two letters</th><th>Do they merge?</th></tr></thead><tbody>
-    <tr><th>Same letter</th><td data-l="Arabic name"><span lang="ar" dir="rtl">مُتَمَاثِلَان</span> mutamāthilān</td><td data-l="The two letters">One letter, twice</td><td data-l="Merges">Always, except when the first is a long vowel</td></tr>
-    <tr><th>Close letters</th><td data-l="Arabic name"><span lang="ar" dir="rtl">مُتَقَارِبَان</span> mutaqāribān</td><td data-l="The two letters">Near each other in place and qualities</td><td data-l="Merges">Only certain pairs</td></tr>
-    <tr><th>Same place</th><td data-l="Arabic name"><span lang="ar" dir="rtl">مُتَجَانِسَان</span> mutajānisān</td><td data-l="The two letters">Made in one place, but with different qualities</td><td data-l="Merges">Only certain pairs</td></tr>
-    <tr><th>Far apart</th><td data-l="Arabic name"><span lang="ar" dir="rtl">مُتَبَاعِدَان</span> mutabāʻidān</td><td data-l="The two letters">Made in places far from each other</td><td data-l="Merges">Never</td></tr>
-  </tbody></table>
 </div></section>
 
-<section class="alt" id="names"><div class="in">
+<section class="alt" id="check"><div class="in">
+  <h2>The two things to check</h2>
+  <p style="max-width:70ch;margin:0 0 18px">When two letters meet, compare them in two ways: the <b>place</b> each one is made, and the <b>quality</b> of its sound. The answer gives you the type. The book uses these two words in all three of its definitions.</p>
+  <div class="pair">
+    <div class="look"><h3>1. Place <span lang="ar" dir="rtl">المَخْرَج</span> <i>makhraj</i></h3>
+      <p>The point of articulation: the spot in the throat, tongue, lips or nose where the sound of the letter is made.</p>
+      <p><b>How to find it.</b> The book’s way:</p>
+      <p class="def" lang="ar" dir="rtl">هِيَ أَنْ تُسْكِنَ الحَرْفَ أَوْ تُشَدِّدَهُ وَتُدْخِلَ عَلَيْهِ هَمْزَةَ الوَصْلِ ثُمَّ تُصْغِيَ إِلَيْهِ، فَحَيْثُ انْقَطَعَ الصَّوْتُ كَانَ مَخْرَجُهُ.</p>
+      <p>“Take the vowel off the letter, or double it, put a hamzah before it, and listen. Where the sound stops is its place.”</p><p class="src"><a href="https://archive.org/details/20211029_20211029_1751">Hidāyat al-Mustafīd</a>, page 26</p>
+      <p><b>Try it.</b> Say <span lang="ar" dir="rtl">أَتْ</span>, <span lang="ar" dir="rtl">أَدْ</span>, <span lang="ar" dir="rtl">أَطْ</span>. The tongue stops at the same spot each time, so these three share one place. Now say <span lang="ar" dir="rtl">أَقْ</span>. It stops far back, so its place is different.</p></div>
+    <div class="look"><h3>2. Quality <span lang="ar" dir="rtl">الصِّفَة</span> <i>ṣifah</i></h3>
+      <p>How the letter sounds at its place: with breath or without, stopped or running on, heavy or light.</p>
+      <p><b>What it is.</b> The book’s definition:</p>
+      <p class="def" lang="ar" dir="rtl">كَيْفِيَّةٌ عَارِضَةٌ لِلْحَرْفِ عِنْدَ حُصُولِهِ فِي المَخْرَجِ مِنَ الجَهْرِ وَالرَّخَاوَةِ وَالهَمْسِ وَالشِّدَّةِ وَنَحْوِهَا.</p>
+      <p>“A manner the letter takes on when it is made at its place, such as jahr, rakhāwah, hams, shiddah and the like.”</p><p class="src"><a href="https://archive.org/details/20211029_20211029_1751">Hidāyat al-Mustafīd</a>, page 30</p>
+      <p><b>Try it.</b> Hold your hand in front of your mouth and say <span lang="ar" dir="rtl">أَتْ</span>, then <span lang="ar" dir="rtl">أَدْ</span>. The place is the same, but breath comes out with <span lang="ar" dir="rtl">ت</span> and not with <span lang="ar" dir="rtl">د</span>. So the place matches and the quality does not.</p></div>
+  </div>
+  <h3 style="margin-top:26px">Put the two answers together</h3>
+  <table class="diff kinds" style="margin-top:4px"><thead><tr><th>Type</th><th>Place</th><th>Quality</th><th>Example</th><th>Do they merge?</th></tr></thead><tbody id="kinds"></tbody></table>
+  <details><summary>All 17 places</summary><p>The book counts 17 places in five areas: the open space (jawf), the throat, the tongue, the lips and the nose.</p><table class="diff"><thead><tr><th>No.</th><th>Place</th><th>Letters</th></tr></thead><tbody><tr><th>1</th><td data-l="Place">The open space of mouth and throat</td><td data-l="Letters"><span lang="ar" dir="rtl">ا و ي</span> the three long vowels</td></tr><tr><th>2</th><td data-l="Place">Deepest part of the throat</td><td data-l="Letters"><span lang="ar" dir="rtl">ء ه</span></td></tr><tr><th>3</th><td data-l="Place">Middle of the throat</td><td data-l="Letters"><span lang="ar" dir="rtl">ع ح</span></td></tr><tr><th>4</th><td data-l="Place">Top of the throat, nearest the mouth</td><td data-l="Letters"><span lang="ar" dir="rtl">غ خ</span></td></tr><tr><th>5</th><td data-l="Place">Back of the tongue, with the roof above it</td><td data-l="Letters"><span lang="ar" dir="rtl">ق</span></td></tr><tr><th>6</th><td data-l="Place">Back of the tongue, a little below <span lang="ar" dir="rtl">ق</span></td><td data-l="Letters"><span lang="ar" dir="rtl">ك</span></td></tr><tr><th>7</th><td data-l="Place">Middle of the tongue, with the middle of the roof</td><td data-l="Letters"><span lang="ar" dir="rtl">ج ش ي</span></td></tr><tr><th>8</th><td data-l="Place">Edge of the tongue, with the side teeth</td><td data-l="Letters"><span lang="ar" dir="rtl">ض</span></td></tr><tr><th>9</th><td data-l="Place">Edge of the tongue up to its tip, with the gum</td><td data-l="Letters"><span lang="ar" dir="rtl">ل</span></td></tr><tr><th>10</th><td data-l="Place">Tip of the tongue, a little below <span lang="ar" dir="rtl">ل</span></td><td data-l="Letters"><span lang="ar" dir="rtl">ن</span></td></tr><tr><th>11</th><td data-l="Place">Near <span lang="ar" dir="rtl">ن</span>, a little further in on the tongue</td><td data-l="Letters"><span lang="ar" dir="rtl">ر</span></td></tr><tr><th>12</th><td data-l="Place">Tip of the tongue, roots of the top front teeth</td><td data-l="Letters"><span lang="ar" dir="rtl">ط د ت</span></td></tr><tr><th>13</th><td data-l="Place">Tip of the tongue, just above the front teeth</td><td data-l="Letters"><span lang="ar" dir="rtl">ص ز س</span></td></tr><tr><th>14</th><td data-l="Place">Tip of the tongue, edges of the top front teeth</td><td data-l="Letters"><span lang="ar" dir="rtl">ظ ث ذ</span></td></tr><tr><th>15</th><td data-l="Place">Inside of the lower lip, edges of the top front teeth</td><td data-l="Letters"><span lang="ar" dir="rtl">ف</span></td></tr><tr><th>16</th><td data-l="Place">The two lips</td><td data-l="Letters"><span lang="ar" dir="rtl">و ب م</span> open for <span lang="ar" dir="rtl">و</span>, closed for <span lang="ar" dir="rtl">ب</span> and <span lang="ar" dir="rtl">م</span></td></tr><tr><th>17</th><td data-l="Place">The nose passage (khayshūm)</td><td data-l="Letters">the hum of <span lang="ar" dir="rtl">ن</span> and <span lang="ar" dir="rtl">م</span></td></tr></tbody></table><p class="src"><a href="https://archive.org/details/20211029_20211029_1751">Hidāyat al-Mustafīd</a>, pages 26–30</p></details>
+  <details><summary>All 17 qualities</summary><p>Ten come in five opposite pairs, and every letter takes one from each pair. Seven have no opposite.</p><table class="diff q17"><thead><tr><th>Quality</th><th>Opposite</th></tr></thead><tbody><tr><td data-l="Quality"><b>Hams</b> <span lang="ar" dir="rtl">الهَمْس</span><br>breath flows: <span lang="ar" dir="rtl">ف ح ث ه ش خ ص س ك ت</span></td><td data-l="Opposite"><b>Jahr</b> <span lang="ar" dir="rtl">الجَهْر</span><br>breath is held back: all the others</td></tr><tr><td data-l="Quality"><b>Shiddah</b> <span lang="ar" dir="rtl">الشِّدَّة</span><br>sound stops: <span lang="ar" dir="rtl">ء ج د ق ط ب ك ت</span></td><td data-l="Opposite"><b>Rakhāwah</b> <span lang="ar" dir="rtl">الرَّخَاوَة</span><br>sound runs on: the others. <span lang="ar" dir="rtl">ل ن ع م ر</span> are in between</td></tr><tr><td data-l="Quality"><b>Istiʻlāʼ</b> <span lang="ar" dir="rtl">الِاسْتِعْلَاء</span><br>tongue rises, heavy sound: <span lang="ar" dir="rtl">خ ص ض غ ط ق ظ</span></td><td data-l="Opposite"><b>Istifāl</b> <span lang="ar" dir="rtl">الِاسْتِفَال</span><br>tongue stays low, light sound: all the others</td></tr><tr><td data-l="Quality"><b>Iṭbāq</b> <span lang="ar" dir="rtl">الإِطْبَاق</span><br>tongue presses up to the roof: <span lang="ar" dir="rtl">ص ض ط ظ</span></td><td data-l="Opposite"><b>Infitāḥ</b> <span lang="ar" dir="rtl">الِانْفِتَاح</span><br>space between tongue and roof: all the others</td></tr><tr><td data-l="Quality"><b>Idhlāq</b> <span lang="ar" dir="rtl">الإِذْلَاق</span><br>quick, from tip of tongue or lip: <span lang="ar" dir="rtl">ف ر م ن ل ب</span></td><td data-l="Opposite"><b>Iṣmāt</b> <span lang="ar" dir="rtl">الإِصْمَات</span><br>not quick: all the others</td></tr></tbody></table><h3 style="margin-top:20px">With no opposite</h3><ul><li><b>Ṣafīr</b> <span lang="ar" dir="rtl">الصَّفِير</span>: whistle. <span lang="ar" dir="rtl">ص ز س</span></li><li><b>Qalqalah</b> <span lang="ar" dir="rtl">القَلْقَلَة</span>: bounce. <span lang="ar" dir="rtl">ق ط ب ج د</span></li><li><b>Līn</b> <span lang="ar" dir="rtl">اللِّين</span>: ease. <span lang="ar" dir="rtl">و ي</span> without a vowel, after a fatḥah</li><li><b>Inḥirāf</b> <span lang="ar" dir="rtl">الِانْحِرَاف</span>: leaning toward another place. <span lang="ar" dir="rtl">ل ر</span></li><li><b>Takrīr</b> <span lang="ar" dir="rtl">التَّكْرِير</span>: trembling, which you must hold back. <span lang="ar" dir="rtl">ر</span></li><li><b>Tafashshī</b> <span lang="ar" dir="rtl">التَّفَشِّي</span>: air spreading in the mouth. <span lang="ar" dir="rtl">ش</span></li><li><b>Istiṭālah</b> <span lang="ar" dir="rtl">الِاسْتِطَالَة</span>: stretching along the edge of the tongue. <span lang="ar" dir="rtl">ض</span></li></ul>
+    <p class="src">Names and number: <a href="https://archive.org/details/20211029_20211029_1751">Hidāyat al-Mustafīd</a>, pages 30–31. The book leaves the meanings and the letters to another work, so they are added here from <a href="https://turath.io/book/22869?page=62">Hidāyat al-Qārī</a>. The comparisons in this lesson leave out idhlāq and iṣmāt, because they have no part in how you recite.</p></details>
+</div></section>
+
+<section id="names"><div class="in">
   <h2>Other names for the same merging</h2>
   <p style="max-width:70ch">Teachers also name idghām in three other ways. The names complete, incomplete, with and without ghunnah are in the book (page 8). Ṣaghīr, kabīr and muṭlaq come from other books. One example can carry several names. <span lang="ar" dir="rtl">مِن وَالٍ</span> is close letters, ṣaghīr, with ghunnah, and incomplete.</p>
   <table class="diff"><thead><tr><th>Question</th><th>Name</th><th>Meaning</th></tr></thead><tbody>
@@ -191,7 +212,7 @@ footer{padding-block:24px;font-size:14px;color:var(--soft)}footer a{color:inheri
   </tbody></table>
 </div></section>
 
-<section><div class="in">
+<section class="alt"><div class="in">
   <h2>What iʻrāb tells you about the first letter</h2>
   <p style="max-width:70ch">For the usual idghām, the first letter must have no vowel. The grammar shows you why it has none. Every example below has its iʻrāb in Arabic and English.</p>
   <div class="case" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))">
@@ -202,10 +223,11 @@ footer{padding-block:24px;font-size:14px;color:var(--soft)}footer a{color:inheri
     <div class="tinted"><span lang="ar" dir="rtl">قَدْ، بَلْ، إِذْ، مِنْ</span><span><b>Words with a fixed form</b> (mabnī). They end in a sukūn whatever comes before them.</span></div>
     <div class="tinted"><span lang="ar" dir="rtl">عَصَوْا</span><span><b>Wāw of the plural after a fatḥah</b>. It is not a long vowel here, so it can merge.</span></div>
   </div>
-  <h2 style="margin-top:44px">Decide in three steps</h2>
-  <ol class="steps"><li class="tinted"><b>Look at the first letter</b>It must have no vowel, and the next letter must have one. If not, there is no idghām.</li>
-    <li class="tinted"><b>Same letter?</b>Merge them. The exception is a long vowel: <span lang="ar" dir="rtl">و</span> after a ḍammah or <span lang="ar" dir="rtl">ي</span> after a kasrah stays long and clear.</li>
-    <li class="tinted"><b>Different letters?</b>Merge only if the pair is one of those in this lesson. If it is not, read both clearly, or follow the noon and meem rules.</li></ol>
+  <h2 style="margin-top:44px">Decide in four steps</h2>
+  <ol class="steps"><li class="tinted"><b>1. Look at the vowels</b>The first letter must have no vowel, and the next one must have a vowel. If not, there is no idghām.</li>
+    <li class="tinted"><b>2. Compare the place</b>Are the two letters made in the same place, in places near each other, or far apart?</li>
+    <li class="tinted"><b>3. Compare the quality</b>Same place and same quality: same letter. Same place, different quality: same place. Near in both: close letters.</li>
+    <li class="tinted"><b>4. Check the list</b>The same letter always merges, unless the first is a long vowel (<span lang="ar" dir="rtl">و</span> after a ḍammah, <span lang="ar" dir="rtl">ي</span> after a kasrah). The other two types merge only in the pairs listed in this lesson.</li></ol>
   <div class="poem"><p lang="ar" dir="rtl"><span>وَأَوَّلَيْ مِثْلٍ وَجِنْسٍ إِنْ سَكَنْ</span> <span>أَدْغِمْ كَقُلْ رَبِّ وَبَلْ لَا وَأَبِنْ</span><br><span>فِي يَوْمِ مَعْ قَالُوا وَهُمْ وَقُلْ نَعَمْ</span> <span>سَبِّحْهُ لَا تُزِغْ قُلُوبَ فَالْتَقَمْ</span></p><p>“When the first of two that are the same, or of one kind, has no vowel, merge it, as in <i>qul rabbi</i> and <i>bal lā</i>. But keep these clear: <i>fī yawm</i>, <i>qālū wa-hum</i>, <i>qul naʻam</i>, <i>sabbiḥhu</i>, <i>lā tuzigh qulūb</i>, <i>fa-ltaqam</i>.” From the Muqaddimah of Ibn al-Jazarī.</p></div>
 </div></section>
 
@@ -258,25 +280,25 @@ const EX=/*examples*/[
 {"a":"75_27_2","q":["","مَنْ ۜ رَاقٍ",""],"m":"who can cure?","s":"Al-Qiyamah 75:27","w":["مَنْ","رَاقٍ"],"i":[["اسم استفهام مبني في محل رفع مبتدأ","question noun, the subject"],["خبر مرفوع بضمة مقدَّرة على الياء المحذوفة","predicate, nominative; its ḍammah is hidden on the dropped yāʼ"]],"r":"clear","p":"نر","h":[2,9],"y":"Noon would merge into rāʼ, but Ḥafṣ makes a short stop here without a breath (sakt)"},
 {"a":"87_16_4","q":["ٱلْحَيَوٰةَ","ٱلدُّنْيَا",""],"m":"the world","s":"Al-A'la 87:16","w":["ٱلدُّنْيَا"],"i":[["صفة لـ«الحياة» منصوبة بفتحة مقدَّرة على الألف","adjective of “life”, accusative; its fatḥah is hidden on the alif"]],"r":"clear","p":"ني","h":[5,9],"y":"Noon and yāʼ inside one word stay clear"}
 ]/*end*/;
-const BOOK=/*book*/{"same":[["idgham/2_60_6","ٱضْرِب بِّعَصَاكَ","strike with your staff","Al-Baqarah 2:60",14],["book/74_53_2","بَل لَّا يَخَافُونَ","No! They do not fear","Al-Muddaththir 74:53",14],["idgham/5_61_5","وَقَد دَّخَلُوا۟","though they came in","Al-Ma'idah 5:61",14],["idgham/21_87_3","إِذ ذَّهَبَ","when he went off","Al-Anbya 21:87",14]],"close":[["idgham/7_176_20","يَلْهَث ذَّٰلِكَ","it pants. That is…","Al-A'raf 7:176",14],["idgham/11_42_14","ٱرْكَب مَّعَنَا","ride with us","Hud 11:42",14],["idgham/77_20_2","نَخْلُقكُّم","(did We not) create you","Al-Mursalat 77:20",14]],"jins":[["idgham/5_28_2","بَسَطتَ","(if) you stretch out","Al-Ma'idah 5:28",15],["book/3_72_1","وَقَالَت طَّآئِفَةٌ","and a group said","Ali 'Imran 3:72",15],["book/7_189_20","أَثْقَلَت دَّعَوَا ٱللَّهَ","it grew heavy, they both called on Allah","Al-A'raf 7:189",15],["idgham/20_114_14","وَقُل رَّبِّ","say, “My Lord”","Taha 20:114",15],["book/4_64_11","إِذ ظَّلَمُوٓا۟","when they wronged (themselves)","An-Nisa 4:64",15]]}/*end*/;
+const BOOK=/*book*/{"same":[{"a":"idgham/2_60_6","b":14},{"a":"book/74_53_2","b":14,"q":["كَلَّا","بَل لَّا يَخَافُونَ","ٱلْـَٔاخِرَةَ"],"m":"No! They do not fear","s":"Al-Muddaththir 74:53","say":"bal-lā yakhāfūn","w":["بَل","لَا","يَخَافُونَ"],"i":[["حرف إضراب","particle that turns to a new point"],["حرف نفي","particle of negation"],["فعل مضارع مرفوع بثبوت النون، والواو فاعل","present verb, indicative, shown by keeping its noon; the wāw is the subject"]],"p":"لل","h":[2,7]},{"a":"idgham/5_61_5","b":14},{"a":"idgham/21_87_3","b":14}],"close":[{"a":"idgham/7_176_20","b":14},{"a":"idgham/11_42_14","b":14},{"a":"idgham/77_20_2","b":14}],"jins":[{"a":"idgham/5_28_2","b":15},{"a":"book/3_72_1","b":15,"q":["","وَقَالَت طَّآئِفَةࣱ","مِّنْ أَهْلِ ٱلْكِتَـٰبِ"],"m":"and a group said","s":"Ali 'Imran 3:72","say":"wa-qālaṭ-ṭā’ifah","w":["وَقَالَت","طَآئِفَةٌ"],"i":[["الواو استئنافية، وفعل ماضٍ، والتاء للتأنيث","wāw starts a new sentence; past verb; the tāʼ marks the feminine"],["فاعل مرفوع","subject, nominative"]],"p":"تط","h":[7,12]},{"a":"book/7_189_20","b":15,"q":["فَلَمَّآ","أَثْقَلَت دَّعَوَا ٱللَّهَ","رَبَّهُمَا"],"m":"it grew heavy, they both called on Allah","s":"Al-A'raf 7:189","say":"athqalad-daʻawa-llāh","w":["أَثْقَلَت","دَعَوَا","ٱللَّهَ"],"i":[["فعل ماضٍ، والتاء للتأنيث، وفاعله مستتر تقديره «هي»","past verb; the tāʼ marks the feminine; hidden subject “she”"],["فعل ماضٍ، وألف الاثنين فاعل","past verb; the alif of two is the subject"],["لفظ الجلالة مفعول به منصوب","the name of Allah, object, accusative"]],"p":"تد","h":[8,13]},{"a":"idgham/20_114_14","b":15},{"a":"book/4_64_11","b":15,"q":["وَلَوْ أَنَّهُمْ","إِذ ظَّلَمُوٓا۟","أَنفُسَهُمْ"],"m":"when they wronged (themselves)","s":"An-Nisa 4:64","say":"iẓ-ẓalamū","w":["إِذ","ظَلَمُوٓا۟"],"i":[["ظرف زمان مبني على السكون في محل نصب","adverb of time, built on a sukūn, in the place of an accusative"],["فعل ماضٍ، والواو فاعل","past verb; the wāw is the subject"]],"p":"ذظ","h":[2,7]}]}/*end*/;
 const TIMES=/*times*/{"طت":4,"دت":45,"تد":2,"تط":7,"ذظ":2,"ثذ":1,"بم":1,"لر":12,"قك":1}/*end*/,APART=/*apart*/[["وَأَخَذْتُمْ","Ali 'Imran 3:81"],["لَبِثْتُ","Al-Baqarah 2:259"],["عُذْتُ","Ad-Dukhan 44:20"],["قَدْ سَمِعَ","Al-Mujadila 58:1"],["وَإِذْ جَعَلْنَا","Al-Baqarah 2:125"],["بَعِدَتْ ثَمُودُ","Hud 11:95"]]/*end*/;
 const ar=(t,c='')=>`<span lang="ar" dir="rtl" class="${c}">${t}</span>`;
 const places=n=>n===1?'one place':`${n} places`;
 const RULES={
- same:{n:'Same letter',a:'إِدْغَامُ المُتَمَاثِلَيْنِ',short:'any letter that meets itself',
+ same:{ts:'mutamāthilān',as:'مُتَمَاثِلَانِ',sum:[['Place (makhraj)','The same'],['Quality (ṣifah)','The same'],['What you do','Always merge']],tl:'Idghām al-mutamāthilayn',tr:'Idghām al-mutamāthilayn is when the two letters agree in quality and in place. Its ruling: the merging is obligatory.',n:'Same letter',a:'إِدْغَامُ المُتَمَاثِلَيْنِ',short:'same place, same quality',
   p:14,def:'إِدْغَامُ المُتَمَاثِلَيْنِ: هُوَ أَنْ يَتَّفِقَ الحَرْفَانِ صِفَةً وَمَخْرَجًا، وَحُكْمُهُ الإِدْغَامُ وُجُوبًا.',
   say:'There is one job: put the first into the second. Go into the letter once, hold it, and release it on its vowel. If the letter is ن or م, hum for two counts.',
   why:'To say the same letter twice, the tongue would have to leave a place and come straight back to it. Merging saves that work.',
   care:'Do not lift the tongue or lips between the two. Do not bounce ب or د here: ٱضْرِب بِّعَصَاكَ is one held bāʼ. A و after a fatḥah merges, as in عَصَوا۟ وَّكَانُوا۟.',
   mark:'The first letter has no sign, and the second has a shaddah. The pair can be inside one word, as in يُدْرِككُّمُ, or across two.',
   poem:[['إِنْ فِي الصِّفَاتِ وَالمَخَارِجِ اتَّفَقْ','حَرْفَانِ فَالمِثْلَانِ فِيهِمَا أَحَقّْ']],en:'“If two letters agree in their qualities and their places, the name ‘the two alike’ suits them best.”'},
- close:{n:'Close letters',a:'إِدْغَامُ المُتَقَارِبَيْنِ',short:'near in place and qualities',
+ close:{ts:'mutaqāribān',as:'مُتَقَارِبَانِ',sum:[['Place (makhraj)','Near each other'],['Quality (ṣifah)','Near each other'],['What you do','Merge the listed pairs']],tl:'Idghām al-mutaqāribayn',tr:'Idghām al-mutaqāribayn is when the two letters are near each other in place and in quality.',n:'Close letters',a:'إِدْغَامُ المُتَقَارِبَيْنِ',short:'near in place and quality',
   p:14,def:'إِدْغَامُ المُتَقَارِبَيْنِ: هُوَ مَا تَقَارَبَ مَخْرَجًا وَصِفَةً.',
   say:'There are two jobs: change the first letter into the second, then merge them. In نَخْلُقكُّم the ق becomes ك, so you hear only a doubled ك.',
   why:'The letters are near enough, in where and how they are made, for the first to slide into the second.',
   care:'For noon: before ل and ر do not hum at all. Before ي and و keep the hum, and do not double the ي or و. In ٱرْكَب مَّعَنَا close the lips once and hum for two counts.',
   mark:'The first letter has no sign, and the second has a shaddah. Only noon into ي or و has no shaddah, because the hum stays and the merging is incomplete.'},
- jins:{n:'Same place',a:'إِدْغَامُ المُتَجَانِسَيْنِ',short:'one place, different qualities',
+ jins:{ts:'mutajānisān',as:'مُتَجَانِسَانِ',sum:[['Place (makhraj)','The same'],['Quality (ṣifah)','Different'],['What you do','Merge the listed pairs']],tl:'Idghām al-mutajānisayn',tr:'Idghām al-mutajānisayn is when the two letters share one place but differ in quality.',n:'Same place',a:'إِدْغَامُ المُتَجَانِسَيْنِ',short:'same place, different quality',
   p:14,def:'إِدْغَامُ المُتَجَانِسَيْنِ: هُوَ مَا اتَّحَدَ مَخْرَجًا وَاخْتَلَفَ صِفَةً.',
   say:'There are two jobs again: change the first letter into the second, then merge them. In أُجِيبَت دَّعْوَتُكُمَا the ت becomes د, so you hear only a doubled د.',
   why:'Both letters are made in one place, so the tongue is already there. Only the qualities have to change.',
@@ -284,14 +306,14 @@ const RULES={
   mark:'The first letter has no sign, and the second has a shaddah. In أَحَطتُ the ت has no shaddah, because the merging is incomplete.',
   poem:[['وَإِنْ يَكُونَا مَخْرَجًا تَقَارَبَا','وَفِي الصِّفَاتِ اخْتَلَفَا يُلَقَّبَا'],['مُتَقَارِبَيْنِ أَوْ يَكُونَا اتَّفَقَا','فِي مَخْرَجٍ دُونَ الصِّفَاتِ حُقِّقَا'],['بِالمُتَجَانِسَيْنِ ثُمَّ إِنْ سَكَنْ','أَوَّلُ كُلٍّ فَالصَّغِيرَ سَمِّيَنْ']],
   en:'“If they are close in place and differ in qualities, they are called the two close ones. If they agree in place but not in qualities, they are the two of one kind. Then, if the first has no vowel, call it ṣaghīr.”'},
- kabir:{n:'Kabīr: both had a vowel',a:'الإِدْغَامُ الكَبِيرُ',short:'only a few words in Ḥafṣ',
+ kabir:{ts:'kabīr',as:'إِدْغَامٌ كَبِير',tl:'al-idghām al-kabīr',tr:'It is when both letters have a vowel, so the first is made silent and then merged into the second.',n:'Kabīr: both had a vowel',a:'الإِدْغَامُ الكَبِيرُ',short:'only a few words in Ḥafṣ',
   def:'هُوَ أَنْ يَتَحَرَّكَ الحَرْفَانِ مَعًا، فَيُسَكَّنَ الأَوَّلُ ثُمَّ يُدْغَمَ فِي الثَّانِي.',
   say:'The first letter loses its vowel, then merges. In مَكَّنِّى you say one doubled noon with a kasrah, and hum for two counts.',
   why:'Some other readers use this kind of idghām often. Ḥafṣ reads such letters clearly, as in مَنَاسِكَكُمْ, apart from a very few words. Al-Marṣafī names the two below.',
   care:'تَأْمَ۫نَّا can be read in two ways. One is idghām with ishmām: merge the noons, hum, and round the lips as if for a ḍammah, without any sound of it. The other is ikhtilās: say the first noon with a quick, partial ḍammah, and then there is no idghām. Al-Marṣafī puts ikhtilās first.',
   mark:'In تَأْمَ۫نَّا a small mark before the noon tells you to do this. Ishmām is seen on the lips, not heard, so a recording cannot teach it. Learn both ways from a teacher.',
   poem:[['أَوْ حُرِّكَ الحَرْفَانِ فِي كُلٍّ فَقُلْ','كُلٌّ كَبِيرٌ وَافْهَمَنْهُ بِالمُثُلْ']],en:'“Or if both letters have a vowel, in any of them, then say: each is kabīr. Understand it through the examples.”'},
- clear:{n:'They meet, but stay clear',a:'مَا يُظْهَرُ وَلَا يُدْغَمُ',short:'no merging',
+ clear:{ts:'iẓhār',as:'إِظْهَار',tl:'mā yuẓharu wa-lā yudgham',tr:'When the first of two alike is a long vowel, it must stay clear, so that the long vowel is not lost through merging.',n:'They meet, but stay clear',a:'مَا يُظْهَرُ وَلَا يُدْغَمُ',short:'no merging',
   def:'إِذَا كَانَ أَوَّلُ المِثْلَيْنِ حَرْفَ مَدٍّ وَجَبَ الإِظْهَارُ، لِئَلَّا يَذْهَبَ المَدُّ بِسَبَبِ الإِدْغَامِ.',
   say:'Say each letter fully, in its own place. In قَالُوا۟ وَهُمْ and فِى يَوْمٍ, hold the long vowel for two counts, then begin the next letter.',
   why:'Two wāws or two yāʼs are still the same letter. They stay clear only because merging would swallow the long vowel. Other pairs, like ل before ن in قُلْ نَعَمْ, are close but are not among the pairs that merge. The book says the ل of a verb is always clear, as in جَعَلْنَا and قُلْ نَعَمْ (page 13). Before ر it merges, as in قُل رَّبِّ.',
@@ -318,16 +340,31 @@ P.addEventListener('ended',()=>{const [n,...r]=queue;if(n){play(n,r);document.qu
 P.addEventListener('error',()=>{if(now){fail(now);stop()}});
 const bulk=()=>document.querySelectorAll('[data-all]').forEach(b=>{const on=queue.length&&b.dataset.all===b.dataset.live;if(!queue.length)b.dataset.live='';b.lastChild.textContent=on?'Stop':'Play all'});
 document.addEventListener('click',e=>{
-  const all=e.target.closest('[data-all]');if(all){if(all.dataset.live){stop();return}stop();const l=EX.filter(x=>x.r===all.dataset.all).map(x=>x.a);all.dataset.live=all.dataset.all;play(l[0],l.slice(1));return}
+  const all=e.target.closest('[data-all]');if(all){if(all.dataset.live){stop();return}stop();const l=[...new Set([...all.closest('.exh').nextElementSibling.querySelectorAll('.say')].map(b=>b.dataset.a))];all.dataset.live=all.dataset.all;play(l[0],l.slice(1));return}
   const b=e.target.closest('[data-a]');if(b)b.dataset.a===now?stop():play(b.dataset.a)});
 $('slow').addEventListener('change',()=>{P.playbackRate=P.defaultPlaybackRate=$('slow').checked?.75:1});
 $('irab').addEventListener('change',e=>document.body.classList.toggle('noirab',!e.target.checked));
 
-const bk=k=>BOOK[k]?`<div class="exh"><h3>${BOOK[k].length} examples from the book</h3></div><div class="bks">${BOOK[k].map(([a,t,m,s])=>`<button class="bk" data-a="${a}"><span class="ico">${PLAY}</span><span>${ar(t)}<small>“${m}”, ${s}</small></span></button>`).join('')}</div>`:'';
+/* the book's own examples come first, then the others */
+const BK=k=>(BOOK[k]||[]).map(b=>b.q?{...b,r:k}:{...EX.find(x=>x.a===b.a),b:b.b});
+/* place and quality of each letter, to compare any pair. Places: the book, pages 26-30 */
+const PL={5:'back of the tongue',6:'back of the tongue, just below ق',7:'middle of the tongue',9:'edge of the tongue up to its tip',10:'tip of the tongue, just below ل',11:'tip of the tongue, a little further in than ن',12:'tip of the tongue at the roots of the top front teeth',14:'tip of the tongue at the edges of the top front teeth',16:'the two lips'};
+const AT={ق:5,ك:6,ش:7,ي:7,ل:9,ن:10,ر:11,ط:12,د:12,ت:12,ظ:14,ث:14,ذ:14,و:16,ب:16,م:16};
+const has=(s,c)=>s.includes(c),QUAL=[c=>has('فحثهشخصسكت',c)?'breath flows (hams)':'breath held back (jahr)',c=>has('ءجدقطبكت',c)?'sound stops (shiddah)':has('لنعمر',c)?'sound half runs on (between)':'sound runs on (rakhāwah)',c=>has('خصضغطقظ',c)?'heavy (istiʻlāʼ)':'light (istifāl)',c=>has('صضطظ',c)?'tongue pressed up (iṭbāq)':'tongue open (infitāḥ)'];
+const OWN=[['قطبجد','bounces (qalqalah)'],['لر','leans (inḥirāf)'],['ر','can tremble (takrīr)'],['ش','air spreads (tafashshī)'],['نم','hums (ghunnah)']];
+const NEAR=['قك','لر','نر','نل'];
+function compare(p){const [a,b]=p;if(a===b)return ['The same','The same, because it is one letter twice'];
+  const place=AT[a]===AT[b]?`The same: ${PL[AT[a]]}`:`${NEAR.includes(p)?'Next to each other':'Not the same'}. ${a}: ${PL[AT[a]]}. ${b}: ${PL[AT[b]]}`;
+  const of=(c,o)=>[...QUAL.filter(f=>f(c)!==f(o)).map(f=>f(c)),...OWN.filter(([s])=>has(s,c)&&!has(s,o)).map(e=>e[1])].join(', ');
+  const A=of(a,b),B=of(b,a);return [place,A||B?`${QUAL.some(f=>f(a)!==f(b))?'They differ':'Almost the same'}. ${[A&&`${a}: ${A}`,B&&`${b}: ${B}`].filter(Boolean).join('. ')}`:'The same in all of them, and both hum (ghunnah)']}
+const chk=x=>{if(!RULES[x.r].sum)return '';const [p,s]=compare(x.p);return `<dl class="chk"><div><dt>Place</dt><dd>${mix(p)}.</dd></div><div><dt>Quality</dt><dd>${mix(s)}.</dd></div></dl>`};
+const tag=x=>{const r=RULES[x.r];return r?`<p class="ty"><b>${r.n}</b><span>${r.ts||r.tl}</span>${ar(r.as||r.a)}${x.b?`<small>Book, page ${x.b}</small>`:''}</p>`:''};
+const lists=(k,xs)=>{const b=BK(k),ids=b.map(x=>x.a),more=xs.filter(x=>!ids.includes(x.a)),part=(h,l,key)=>l.length?`<div class="exh"><h3>${l.length} ${h}</h3><button class="btn" data-all="${key}"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg><span>Play all</span></button></div><div class="list">${l.map(card).join('')}</div>`:'';
+  return part('examples from the book',b,k+'-book')+part(`${b.length?'more ':''}example${more.length>1?'s':''}`,more,k)};
 const src=p=>p?`<p class="src"><a href="https://archive.org/details/20211029_20211029_1751">Hidāyat al-Mustafīd</a>, page ${p}</p>`:'<p class="src">Hidāyat al-Mustafīd has no separate section on this. It is added from al-Marṣafī’s Hidāyat al-Qārī.</p>';
-const other=x=>`Grouped as in the book. Many other books call it “${x.r==='jins'?'close letters':'same place'}”.`;
+const other=x=>!x.x?(x.r!=='close'||x.p==='قك'?'':`The book teaches this with ${x.p[0]==='ن'?'the noon rules (page 8)':'the lām of “al-” (page 13)'} and does not name its type. Other books count it as close letters.`):x.r==='jins'?'The book lists this pair under same place. The two places are next to each other, so many other books call it close letters.':'The book lists this pair under close letters. The place is the same, so many other books call it same place.';
 const card=x=>`<article class="ex" style="--t:var(--${x.r})"><button class="say" data-a="${x.a}" aria-label="Play ${x.q.join(' ').trim()}"><span class="play">${PLAY}</span><span class="q" lang="ar">${q(x)}</span></button>
-  <div class="meta"><p class="why">${meets(x)}${x.say&&!x.y?`, said <i>${x.say}</i>`:''}</p><small>“${x.m}”, ${x.s}</small>${x.x?`<small>${other(x)}</small>`:''}<p class="err" data-err="${x.a}" role="status"></p></div>
+  <div class="meta">${tag(x)}<p class="why">${meets(x)}${x.say&&!x.y?`, said <i>${x.say}</i>`:''}</p><small>“${x.m}”, ${x.s}</small>${chk(x)}${other(x)?`<small>${other(x)}</small>`:''}<p class="err" data-err="${x.a}" role="status"></p></div>
   <div class="irab">${x.i.map(([a,e],k)=>`<div><p lang="ar" dir="rtl"><b>${x.w[k]}:</b> ${a}</p><p>${mix(e[0].toUpperCase()+e.slice(1))}.</p></div>`).join('')}</div></article>`;
 const row=(p,where,note)=>`<tr><th>${ar(p[0])} into ${ar(p[1])}</th><td data-l="Made at">${where}</td><td data-l="In the Qurʼan">${places(TIMES[p])}</td><td data-l="Note">${mix(note)}</td></tr>`;
 const T1='Tip of the tongue, roots of the top front teeth',T2='Tip of the tongue, edges of the top front teeth';
@@ -338,25 +375,28 @@ const EXTRA={
  clear:()=>`<h3 style="margin-top:26px">Ḥafṣ also reads these clearly</h3><p style="max-width:70ch;margin:0">Other readers merge these, and students often copy them by mistake. In Ḥafṣ, give the first letter its full sukūn.</p><ul class="chips">${APART.map(([w,s])=>`<li>${ar(w)}<small>${s}</small></li>`).join('')}</ul>
   <p class="more" style="margin:18px 0 0">For words like ${ar('ٱلدُّنْيَا')}, see <a href="tajweed.html#special">iẓhār muṭlaq in the noon lesson</a>.</p>`};
 $('rules').innerHTML=Object.entries(RULES).map(([k,r])=>{const xs=EX.filter(x=>x.r===k);
-  return `<section class="rule" id="${k}" style="--t:var(--${k})"><div class="top"><div class="in"><h2>${r.n} ${ar(r.a)}</h2></div></div>
-  <div class="in"><p class="def" lang="ar" dir="rtl" style="max-width:none">${r.def}</p>${src(r.p)}<div class="pair"><div><h3>How to say it</h3><p>${mix(r.say)}</p><h3>Why</h3><p>${mix(r.why)}</p></div><div><h3>Take care</h3><p>${mix(r.care)}</p><h3>In the muṣḥaf</h3><p>${mix(r.mark)}</p></div></div>
+  return `<section class="rule" id="${k}" style="--t:var(--${k})"><div class="top"><div class="in"><h2>${r.n} ${ar(r.a)}<span class="tl">${r.tl}</span></h2></div></div>
+  <div class="in"><p class="def" lang="ar" dir="rtl" style="max-width:none">${r.def}</p><p class="tr">“${r.tr}”</p>${src(r.p)}${r.sum?`<div class="sum">${r.sum.map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join('')}</div>`:''}<div class="pair"><div><h3>How to say it</h3><p>${mix(r.say)}</p><h3>Why</h3><p>${mix(r.why)}</p></div><div><h3>Take care</h3><p>${mix(r.care)}</p><h3>In the muṣḥaf</h3><p>${mix(r.mark)}</p></div></div>
   ${r.poem?`<div class="poem"><p lang="ar" dir="rtl">${r.poem.map(v=>v.map(h=>`<span>${h}</span>`).join(' ')).join('<br>')}</p><p>${r.en} From Tuḥfat al-Aṭfāl by Sulaymān al-Jamzūrī.</p></div>`:''}${EXTRA[k]?EXTRA[k]():''}
-  ${bk(k)}<div class="exh"><h3>${xs.length} ${BOOK[k]?"examples with iʻrāb":"examples"}</h3><button class="btn" data-all="${k}"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg><span>Play all</span></button></div><div class="list">${xs.map(card).join('')}</div></div></section>`}).join('');
+  ${lists(k,xs)}</div></section>`}).join('');
 
+/* the three types side by side */
+$('kinds').innerHTML=[['same','بب','Always, unless the first is a long vowel'],['close','قك','Only certain pairs'],['jins','تد','Only certain pairs']].map(([k,p,m])=>{const x=EX.find(x=>x.r===k&&x.p===p),R=RULES[k];
+  return `<tr style="--t:var(--${k})"><th><b>${R.n}</b><small>${R.ts}</small> ${ar(R.as)}</th><td data-l="Place">${R.sum[0][1]}</td><td data-l="Quality">${R.sum[1][1]}</td><td data-l="Example"><button class="bt" data-a="${x.a}"><span class="ico">${PLAY}</span><span>${ar(x.q[1])}</span></button></td><td data-l="Merges">${m}</td></tr>`}).join('')+`<tr><th><b>Far apart</b><small>mutabāʻidān</small> ${ar('مُتَبَاعِدَانِ')}</th><td data-l="Place">Far from each other</td><td data-l="Quality">Any</td><td data-l="Example">${ar('مَنْ ءَامَنَ')}</td><td data-l="Merges">Never. This fourth name is not in the book’s list</td></tr>`;
 /* opening: pairs and arch */
 const TYPES=['same','close','jins'];let pick=EX.find(x=>x.p==='تد');
 $('wall').innerHTML=TYPES.map(k=>{const seen=new Set(),xs=EX.filter(x=>x.r===k&&!seen.has(x.p)&&seen.add(x.p));
-  return `<div class="group" style="--t:var(--${k})" role="group" aria-label="${NAME[k]}"><h2>${NAME[k]} <small>${RULES[k].short}</small></h2><div class="tiles">${xs.map(x=>`<button data-p="${x.a}" aria-label="${LET[x.p[0]]} into ${LET[x.p[1]]}"><i lang="ar">${x.p[0]}</i><i lang="ar">${x.p[1]}</i></button>`).join('')}</div></div>`}).join('');
+  return `<div class="group" style="--t:var(--${k})" role="group" aria-label="${NAME[k]}"><h2>${NAME[k]} <em>${RULES[k].ts}</em> <small>${RULES[k].short}</small></h2><div class="tiles">${xs.map(x=>`<button data-p="${x.a}" aria-label="${LET[x.p[0]]} into ${LET[x.p[1]]}"><i lang="ar">${x.p[0]}</i><i lang="ar">${x.p[1]}</i></button>`).join('')}</div></div>`}).join('');
 const size=x=>{const n=x.q.join('').replace(/[^\u0621-\u064A\u0671]/g,'').length;return n>22?' longer':n>9?' long':''};
 function arch(sound){const x=pick;document.querySelectorAll('.tiles button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===x.a));
   $('show').style.setProperty('--t',`var(--${x.r})`);
-  $('show').innerHTML=`<p class="q${size(x)}" lang="ar" dir="rtl">${q(x)}</p><p class="r">${NAME[x.r]}${x.say?`: <i>${x.say}</i>`:''}</p><p class="m">${meets(x)}. ${x.s}${x.x?`<br>${other(x)}`:''}</p><button class="play1" data-a="${x.a}"><span class="ico" style="width:18px;height:18px;display:grid;fill:currentColor">${PLAY}</span>Listen</button><p class="err" data-err="${x.a}" role="status" style="margin:0"></p>`;
+  $('show').innerHTML=`<p class="q${size(x)}" lang="ar" dir="rtl">${q(x)}</p><p class="r">${NAME[x.r]}, ${RULES[x.r].ts}</p><p class="m">${meets(x)}${x.say?`: <i>${x.say}</i>`:''}. ${x.s}</p>${chk(x)}${other(x)?`<p class="m" style="font-size:14px">${other(x)}</p>`:''}<button class="play1" data-a="${x.a}"><span class="ico" style="width:18px;height:18px;display:grid;fill:currentColor">${PLAY}</span>Listen</button><p class="err" data-err="${x.a}" role="status" style="margin:0"></p>`;
   if(sound)play(x.a)}
 $('wall').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){pick=EX.find(x=>x.a===b.dataset.p);arch(true)}});
 
 /* quiz: which type, and merge or clear, asked as separate questions */
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const ASK={type:{t:'How are the two letters related?',o:TYPES.map(k=>NAME[k]),a:x=>TYPES.indexOf(x.r)},merge:{t:'Do the two letters merge?',o:['Yes, merge them','No, keep both clear'],a:x=>x.r==='clear'?1:0}};
+const ASK={type:{t:'How are the two letters related?',o:TYPES.map(k=>`${NAME[k]} (${RULES[k].ts})`),a:x=>TYPES.indexOf(x.r)},merge:{t:'Do the two letters merge?',o:['Yes, merge them','No, keep both clear'],a:x=>x.r==='clear'?1:0}};
 let Z;
 function fresh(){const by=k=>shuffle(EX.filter(x=>x.r===k&&!x.x)),m=TYPES.map(by),c=by('clear');
   Z={qs:shuffle([...m.flatMap(l=>l.slice(0,2).map(x=>({x,k:'type'}))),...[...shuffle(m.map(l=>l[2])).slice(0,2),...c.slice(0,2)].map(x=>({x,k:'merge'}))]),i:0,m:[],p:null}}
@@ -366,7 +406,7 @@ function quiz(focus){const now=Z.qs[Z.i],n=Z.qs.length;
   const {x,k}=now,done=Z.p!==null,A=ASK[k].a(x),OPT=ASK[k].o;
   $('ask').style.setProperty('--t',done?`var(--${x.r})`:'light-dark(#c2185b,#ffc93f)');
   $('ask').innerHTML=`<p class="ask">${ASK[k].t}</p><span class="q" lang="ar">${q(x)}</span><button class="btn sun" data-a="${x.a}"><span class="ico" style="width:18px;height:18px;display:grid;fill:currentColor">${PLAY}</span>Listen</button><p class="err" data-err="${x.a}" role="status" style="margin:0"></p>`;
-  $('answer').innerHTML=`<div class="opts">${OPT.map((o,i)=>`<button data-o="${i}"${done?' disabled':''} class="${done?(i===A?'right':i===Z.p?'wrong':''):''}">${o}${done&&i===A?'<small>Right answer</small>':done&&i===Z.p?'<small>Your answer</small>':''}</button>`).join('')}</div>${done?`<p class="tell"><b>${Z.p===A?'Correct.':'Not quite.'}</b> ${x.y?'':`${NAME[x.r]}: `}${meets(x)}.</p><button class="btn sun" id="go">${Z.i+1<n?'Next question':'See result'}</button>`:''}`;
+  $('answer').innerHTML=`<div class="opts">${OPT.map((o,i)=>`<button data-o="${i}"${done?' disabled':''} class="${done?(i===A?'right':i===Z.p?'wrong':''):''}">${o}${done&&i===A?'<small>Right answer</small>':done&&i===Z.p?'<small>Your answer</small>':''}</button>`).join('')}</div>${done?`<p class="tell"><b>${Z.p===A?'Correct.':'Not quite.'}</b> ${x.y?'':`${NAME[x.r]}: `}${meets(x)}.</p>${chk(x)}<button class="btn sun" id="go">${Z.i+1<n?'Next question':'See result'}</button>`:''}`;
   document.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{Z.p=+b.dataset.o;Z.m[Z.i]=Z.p===A;quiz();$('go').focus({preventScroll:true})});
   if(done)$('go').onclick=()=>{stop();Z.i++;Z.p=null;quiz(true)};else if(focus)document.querySelector('.opts button').focus({preventScroll:true})}
 arch(false);fresh();quiz();

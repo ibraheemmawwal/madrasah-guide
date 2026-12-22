@@ -63,11 +63,8 @@ h1{margin:0;font-size:clamp(32px,4.6vw,54px);line-height:1.06;font-weight:800;le
 .more{font-weight:500}.more a{color:inherit}
 
 .src{margin:0 0 16px;color:var(--soft);font-size:14px}.src a{color:inherit}
-.bks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px}
-.bk{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px;align-items:center;padding:8px 14px;border-radius:14px;background:var(--tint);text-align:start;min-height:64px}
-.bk .ico{width:34px;height:34px;display:grid;place-items:center;clip-path:var(--star);background:var(--t);color:#fff}.bk .ico svg{width:14px;height:14px;fill:currentColor}
-.bk [lang=ar]{display:block;font-size:27px;line-height:1.6;text-align:right;font-weight:500}.bk small{display:block;font-size:13.5px;line-height:1.4;color:var(--soft)}
-.bk.on{box-shadow:0 0 0 2px var(--t)}.bk.on .ico{background:var(--sun);color:var(--sun-ink)}
+.tr{margin:0 0 4px!important;font-weight:500}.top h2 .tl{flex:1 0 100%;font-size:19px;font-weight:500;line-height:1.4;letter-spacing:0}
+.ty{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:center;margin:0 0 8px!important;font-size:14px}.ty b{background:var(--t);color:#fff;padding:3px 12px;border-radius:99px}.ty [lang=ar]{font-size:22px;line-height:1.4}.ty small{margin-left:auto;font-size:13px}
 /* toolbar */
 .tools{position:sticky;top:0;z-index:5;background:var(--plaster);border-bottom:1px solid var(--line)}
 .tools .in{display:flex;align-items:center;gap:6px 18px;min-height:60px}
@@ -250,34 +247,34 @@ const EX=/*examples*/[
 {"a":"meem/112_3_1","l":"ي","q":["","لَمْ يَلِدْ","وَلَمْ يُولَدْ"],"m":"He does not beget","s":"Al-Ikhlas 112:3","w":["لَمْ","يَلِدْ"],"i":[["حرف نفي وجزم وقلب","negates the verb and makes it jussive"],["فعل مضارع مجزوم بـ«لم» وعلامة جزمه السكون، وفاعله مستتر","present verb, jussive after lam, shown by its sukūn; hidden subject"]],"r":"clear","c":"Meem","h":[2,4]},
 {"a":"meem/109_6_1","l":"د","q":["","لَكُمْ دِينُكُمْ","وَلِىَ دِينِ"],"m":"for you is your religion","s":"Al-Kafirun 109:6","w":["لَكُمْ","دِينُكُمْ"],"i":[["جار ومجرور خبر مقدَّم","preposition with its pronoun, the predicate placed first"],["مبتدأ مؤخَّر مرفوع، و«كم» مضاف إليه","subject placed last, nominative; kum is second in the iḍāfah"]],"r":"clear","c":"Meem","h":[4,6]}
 ]/*end*/;
-const BOOK=/*book*/{"shaddah":[["ghunnah/114_6_2","ٱلْجِنَّةِ","the jinn (and mankind)","An-Nas 114:6",12],["ghunnah/102_4_1","ثُمَّ","then","At-Takathur 102:4",12],["book/12_22_1","وَلَمَّا","and when","Yusuf 12:22",12]]}/*end*/;
+const BOOK=/*book*/{"shaddah":[{"a":"ghunnah/114_6_2","b":12},{"a":"ghunnah/102_4_1","b":12},{"a":"book/12_22_1","b":12,"q":["","وَلَمَّا","بَلَغَ أَشُدَّهُۥٓ"],"m":"and when","s":"Yusuf 12:22","say":"wa-lammā","w":["وَلَمَّا"],"i":[["الواو استئنافية، و«لمَّا» ظرف زمان يتضمن معنى الشرط","wāw starts a new sentence; lammā, “when”, is an adverb of time with the sense of a condition"]],"c":"Meem","l":"","h":[4,7]}]}/*end*/;
 const ar=(t,c='')=>`<span lang="ar" dir="rtl" class="${c}">${t}</span>`;
 const RULES={
- shaddah:{n:'With a shaddah',a:'المُشَدَّدُ',l:'نم',short:'strongest hum, two counts',id:'shaddah',
+ shaddah:{tl:'al-mushaddad',tr:'The rule of meem and noon with a shaddah is to make their ghunnah heard while they are doubled. The ghunnah is always part of them.',n:'With a shaddah',a:'المُشَدَّدُ',l:'نم',short:'strongest hum, two counts',id:'shaddah',
   p:12,def:'حُكْمُ المِيمِ وَالنُّونِ المُشَدَّدَتَيْنِ: إِظْهَارُ غُنَّتِهِمَا حَالَ تَشْدِيدِهِمَا، فَالغُنَّةُ لَازِمَةٌ لَهُمَا.',
   say:'Go into the letter, hold it, and hum through the nose for two counts. Then release it on its vowel. For ن the tip of the tongue stays up. For م the lips stay closed.',
   why:'A letter with a shaddah is really two: the first without a vowel, the second with one. Holding both gives the hum its fullest room.',
   care:'Do not rush it, and do not stretch the vowel before it: إِنَّ is not “iinna”. Do not let the hum grow longer than two counts.',
   mark:'Look for the shaddah on ن or م. It is also there when a ن or م without a vowel has merged into another ن or م, as in the last two examples.'},
- merged:{n:'Merged',a:'المُدْغَمُ',l:'يو',short:'full hum, two counts',id:'merged',
+ merged:{tl:'al-mudgham',tr:'It is noon sākinah or tanween when merged into yāʼ or wāw: an incomplete merging, in which the ghunnah stays.',n:'Merged',a:'المُدْغَمُ',l:'يو',short:'full hum, two counts',id:'merged',
   def:'هُوَ النُّونُ السَّاكِنَةُ أَوِ التَّنْوِينُ إِذَا أُدْغِمَا فِي اليَاءِ أَوِ الوَاوِ إِدْغَامًا نَاقِصًا مَعَ بَقَاءِ الغُنَّةِ.',
   say:'The noon goes into the ي or و, but its hum stays behind for two counts.',
   why:'The merging is not complete (nāqiṣ), so the hum is a little less full than with a shaddah.',
   care:'Let the hum come through the nose while the mouth is already shaped for ي or و.',
   mark:'The noon has no sign on it, and the ي or و has no shaddah.',more:'<a href="tajweed.html#idgham">Idghām with ghunnah</a> in the noon lesson'},
- hidden:{n:'Hidden',a:'المُخْفَى',l:'صذثكجشقسدطزفتضظب',short:'full hum, two counts',id:'hidden',
+ hidden:{tl:'al-mukhfā',tr:'It is noon sākinah and tanween in ikhfāʼ and iqlāb, and meem sākinah before bāʼ.',n:'Hidden',a:'المُخْفَى',l:'صذثكجشقسدطزفتضظب',short:'full hum, two counts',id:'hidden',
   def:'هُوَ النُّونُ السَّاكِنَةُ وَالتَّنْوِينُ عِنْدَ الإِخْفَاءِ وَالإِقْلَابِ، وَالمِيمُ السَّاكِنَةُ عِنْدَ البَاءِ.',
   say:'For ikhfāʼ of noon, do not let the tongue close on the place of noon. For iqlāb and ikhfāʼ shafawī, bring the lips together lightly. Hum for two counts, then say the next letter.',
   why:'Only the hum is left to stand for the hidden letter, so you must give it its full time.',
   care:'The hum can be heavy or light here, depending on the next letter. See “Heavy and light” below.',
   mark:'The noon or meem has no sukūn sign. In iqlāb a small meem is printed.',more:'<a href="tajweed.html#ikhfa">Ikhfāʼ</a> and <a href="tajweed.html#iqlab">iqlāb</a> in the noon lesson, and <a href="meem.html#ikhfa">ikhfāʼ shafawī</a> in the meem lesson'},
- clear:{n:'Clear',a:'السَّاكِنُ المُظْهَرُ',l:'',short:'light hum, not stretched',id:'clear',
+ clear:{tl:'al-sākin al-muẓhar',tr:'It is noon sākinah, tanween and meem sākinah in iẓhār. It has the root of the ghunnah, not its full form.',n:'Clear',a:'السَّاكِنُ المُظْهَرُ',l:'',short:'light hum, not stretched',id:'clear',
   def:'هُوَ النُّونُ السَّاكِنَةُ وَالتَّنْوِينُ وَالمِيمُ السَّاكِنَةُ عِنْدَ الإِظْهَارِ، وَفِيهِ أَصْلُ الغُنَّةِ لَا كَمَالُهَا.',
   say:'Say the noon or meem clearly and move on. The small hum inside the letter is enough.',
   why:'The letter keeps its own place and sound, so nothing needs a longer hum.',
   care:'Do not stretch it. A two-count hum here is a common mistake, especially on م before و and ف.',
   mark:'The noon or meem has a sukūn sign, and the two tanween marks sit level.',more:'<a href="tajweed.html#izhar">Iẓhār</a> in the noon lesson and <a href="meem.html#izhar">iẓhār shafawī</a> in the meem lesson'},
- vowelled:{n:'With a vowel',a:'المُتَحَرِّكُ',l:'',short:'lightest hum, not stretched',id:'vowelled',
+ vowelled:{tl:'al-mutaḥarrik',tr:'It is noon and meem with a vowel and no shaddah. Their ghunnah is the least it can be.',n:'With a vowel',a:'المُتَحَرِّكُ',l:'',short:'lightest hum, not stretched',id:'vowelled',
   def:'هُوَ النُّونُ وَالمِيمُ المُتَحَرِّكَتَانِ بِلَا تَشْدِيدٍ، وَغُنَّتُهُمَا أَنْقَصُ مَا تَكُونُ.',
   say:'Say the letter with its vowel as normal.',
   why:'The hum belongs to the body of noon and meem, so a trace is always there. That is why a blocked nose changes how they sound.',
@@ -305,21 +302,25 @@ P.addEventListener('ended',()=>{const [n,...r]=queue;if(n){play(n,r);document.qu
 P.addEventListener('error',()=>{if(now){fail(now);stop()}});
 const bulk=()=>document.querySelectorAll('[data-all]').forEach(b=>{const on=queue.length&&b.dataset.all===b.dataset.live;if(!queue.length)b.dataset.live='';b.lastChild.textContent=on?'Stop':'Play all'});
 document.addEventListener('click',e=>{
-  const all=e.target.closest('[data-all]');if(all){if(all.dataset.live){stop();return}stop();const l=EX.filter(x=>x.r===all.dataset.all&&!x.v).map(x=>x.a);all.dataset.live=all.dataset.all;play(l[0],l.slice(1));return}
+  const all=e.target.closest('[data-all]');if(all){if(all.dataset.live){stop();return}stop();const l=[...new Set([...all.closest('.exh').nextElementSibling.querySelectorAll('.say')].map(b=>b.dataset.a))];all.dataset.live=all.dataset.all;play(l[0],l.slice(1));return}
   const b=e.target.closest('[data-a]');if(b)b.dataset.a===now?stop():play(b.dataset.a)});
 $('slow').addEventListener('change',()=>{P.playbackRate=P.defaultPlaybackRate=$('slow').checked?.75:1});
 $('irab').addEventListener('change',e=>document.body.classList.toggle('noirab',!e.target.checked));
 
-const bk=k=>BOOK[k]?`<div class="exh"><h3>${BOOK[k].length} examples from the book</h3></div><div class="bks">${BOOK[k].map(([a,t,m,s])=>`<button class="bk" data-a="${a}"><span class="ico">${PLAY}</span><span>${ar(t)}<small>“${m}”, ${s}</small></span></button>`).join('')}</div>`:'';
+/* the book's own examples come first, then the others */
+const BK=k=>(BOOK[k]||[]).map(b=>b.q?{...b,r:k}:{...EX.find(x=>x.a===b.a),b:b.b});
+const tag=x=>{const r=RULES[x.r];return r?`<p class="ty"><b>${r.n}</b><span>${r.ts||r.tl}</span>${ar(r.as||r.a)}${x.b?`<small>Book, page ${x.b}</small>`:''}</p>`:''};
+const lists=(k,xs)=>{const b=BK(k),ids=b.map(x=>x.a),more=xs.filter(x=>!ids.includes(x.a)),part=(h,l,key)=>l.length?`<div class="exh"><h3>${l.length} ${h}</h3><button class="btn" data-all="${key}"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg><span>Play all</span></button></div><div class="list">${l.map(card).join('')}</div>`:'';
+  return part('examples from the book',b,k+'-book')+part(`${b.length?'more ':''}example${more.length>1?'s':''}`,more,k)};
 const src=p=>p?`<p class="src"><a href="https://archive.org/details/20211029_20211029_1751">Hidāyat al-Mustafīd</a>, page ${p}</p>`:'<p class="src">Hidāyat al-Mustafīd has no separate section on this. It is added from al-Marṣafī’s Hidāyat al-Qārī.</p>';
 const card=x=>`<article class="ex" style="--t:var(--${x.r})"><button class="say" data-a="${x.a}" aria-label="Play ${x.q.join(' ').trim()}"><span class="play">${PLAY}</span><span class="q" lang="ar">${q(x)}</span></button>
-  <div class="meta"><p class="why">${meets(x)}${x.say?`, said <i>${x.say}</i>`:''}</p><small>“${x.m}”, ${x.s}</small><p class="err" data-err="${x.a}" role="status"></p></div>
+  <div class="meta">${tag(x)}<p class="why">${meets(x)}${x.say?`, said <i>${x.say}</i>`:''}</p><small>“${x.m}”, ${x.s}</small><p class="err" data-err="${x.a}" role="status"></p></div>
   <div class="irab">${x.i.map(([a,e],k)=>`<div><p lang="ar" dir="rtl"><b>${x.w[k]}:</b> ${a}</p><p>${mix(e[0].toUpperCase()+e.slice(1))}.</p></div>`).join('')}</div></article>`;
 $('rules').innerHTML=Object.entries(RULES).map(([k,r])=>{const l=[...r.l],xs=EX.filter(x=>x.r===k&&!x.v);
-  return `<section class="rule" id="${r.id}" style="--t:var(--${k})"><div class="top"><div class="in"><h2>${r.n} ${ar(r.a)}</h2><div class="stars">${l.map(c=>`<span lang="ar">${c}</span>`).join('')}</div></div></div>
-  <div class="in"><p class="def" lang="ar" dir="rtl" style="max-width:none">${r.def}</p>${src(r.p)}<div class="pair"><div><h3>How to say it</h3><p>${mix(r.say)}</p><h3>Why</h3><p>${mix(r.why)}</p></div><div><h3>Take care</h3><p>${mix(r.care)}</p><h3>In the muṣḥaf</h3><p>${mix(r.mark)}</p></div></div>
+  return `<section class="rule" id="${r.id}" style="--t:var(--${k})"><div class="top"><div class="in"><h2>${r.n} ${ar(r.a)}<span class="tl">${r.tl}</span></h2><div class="stars">${l.map(c=>`<span lang="ar">${c}</span>`).join('')}</div></div></div>
+  <div class="in"><p class="def" lang="ar" dir="rtl" style="max-width:none">${r.def}</p><p class="tr">“${r.tr}”</p>${src(r.p)}<div class="pair"><div><h3>How to say it</h3><p>${mix(r.say)}</p><h3>Why</h3><p>${mix(r.why)}</p></div><div><h3>Take care</h3><p>${mix(r.care)}</p><h3>In the muṣḥaf</h3><p>${mix(r.mark)}</p></div></div>
   ${r.more?`<p class="more" style="margin-top:14px">Learn the full rule: ${r.more}.</p>`:''}
-  ${bk(k)}<div class="exh"><h3>${xs.length} ${BOOK[k]?"examples with iʻrāb":"examples"}</h3><button class="btn" data-all="${k}"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg><span>Play all</span></button></div><div class="list">${xs.map(card).join('')}</div></div></section>`}).join('');
+  ${lists(k,xs)}</div></section>`}).join('');
 $('speciallist').innerHTML=['heavy','light','stop'].flatMap(v=>EX.filter(x=>x.v===v)).map(card).join('');
 
 /* opening ladder */
